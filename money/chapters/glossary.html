@@ -93,8 +93,6 @@
   .fq-weak li a { font-weight: 700; }
   .fq-weak li span { color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -179,9 +177,9 @@
         <div class="sim-head"><span class="sim-tag">CALC</span><h3>72의 법칙</h3></div>
         <div class="sim-controls">
           <div class="seg" id="r72-mode"><button data-value="grow" class="on">수익률: 두 배</button><button data-value="infl">물가: 반값</button></div>
-          <label class="ctrl"><span>연 비율 <output id="r72-r-out"></output></span><input type="range" id="r72-r" min="1" max="15" step="0.5" value="6"></label>
+          <label class="ctrl" for="r72-r"><span>연 비율 <output id="r72-r-out"></output></span><input type="range" id="r72-r" min="1" max="15" step="0.5" value="6"></label>
         </div>
-        <div class="sim-view"><canvas id="r72-cv"></canvas></div>
+        <div class="sim-view"><canvas id="r72-cv" role="img" aria-label="72의 법칙"></canvas></div>
         <div class="sim-readout">
           <div class="stat"><span class="k">72 ÷ 비율</span><span class="v" id="r72-o-rule">—</span></div>
           <div class="stat"><span class="k">정확한 값</span><span class="v" id="r72-o-exact">—</span></div>
@@ -191,7 +189,7 @@
       <div class="sim" id="sim-pay">
         <div class="sim-head"><span class="sim-tag">CALC</span><h3>연봉 → 월 실수령액</h3></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 연봉 <output id="pay-s-out"></output></span><input type="range" id="pay-s" min="24" max="500" step="1" value="36"></label>
+          <label class="ctrl" for="pay-s"><span>세전 연봉 <output id="pay-s-out"></output></span><input type="range" id="pay-s" min="24" max="500" step="1" value="36"></label>
         </div>
         <div class="slip" id="pay-slip"></div>
         <div class="sim-readout">
@@ -204,11 +202,11 @@
         <div class="sim-head"><span class="sim-tag">CALC</span><h3>대출 월 상환액</h3></div>
         <div class="sim-controls">
           <div class="seg" id="ln-type"><button data-value="annuity" class="on">원리금균등</button><button data-value="linear">원금균등</button><button data-value="bullet">만기일시</button></div>
-          <label class="ctrl"><span>대출 원금 <output id="ln-p-out"></output></span><input type="range" id="ln-p" min="1" max="200" step="0.5" value="10"></label>
-          <label class="ctrl"><span>연 금리 <output id="ln-r-out"></output></span><input type="range" id="ln-r" min="1" max="12" step="0.1" value="5"></label>
-          <label class="ctrl"><span>기간 <output id="ln-y-out"></output></span><input type="range" id="ln-y" min="1" max="40" step="1" value="20"></label>
+          <label class="ctrl" for="ln-p"><span>대출 원금 <output id="ln-p-out"></output></span><input type="range" id="ln-p" min="1" max="200" step="0.5" value="10"></label>
+          <label class="ctrl" for="ln-r"><span>연 금리 <output id="ln-r-out"></output></span><input type="range" id="ln-r" min="1" max="12" step="0.1" value="5"></label>
+          <label class="ctrl" for="ln-y"><span>기간 <output id="ln-y-out"></output></span><input type="range" id="ln-y" min="1" max="40" step="1" value="20"></label>
         </div>
-        <div class="sim-view"><canvas id="ln-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ln-cv" role="img" aria-label="대출 월 상환액"></canvas></div>
         <div class="legend"><span><i style="background:var(--accent-2)"></i>월 상환액</span><span><i style="background:var(--bad)"></i>그중 이자</span></div>
         <div class="sim-readout">
           <div class="stat"><span class="k">첫 달 상환액</span><span class="v" id="ln-o-first">—</span></div>
@@ -219,9 +217,9 @@
       <div class="sim" id="sim-sav">
         <div class="sim-head"><span class="sim-tag">CALC</span><h3>적금 세후 이자</h3></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>월 납입액 <output id="sv-m-out"></output></span><input type="range" id="sv-m" min="10" max="300" step="10" value="50"></label>
-          <label class="ctrl"><span>표시 연이율 <output id="sv-r-out"></output></span><input type="range" id="sv-r" min="1" max="8" step="0.1" value="3.5"></label>
-          <label class="ctrl"><span>기간 <output id="sv-n-out"></output></span><input type="range" id="sv-n" min="6" max="36" step="6" value="12"></label>
+          <label class="ctrl" for="sv-m"><span>월 납입액 <output id="sv-m-out"></output></span><input type="range" id="sv-m" min="10" max="300" step="10" value="50"></label>
+          <label class="ctrl" for="sv-r"><span>표시 연이율 <output id="sv-r-out"></output></span><input type="range" id="sv-r" min="1" max="8" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="sv-n"><span>기간 <output id="sv-n-out"></output></span><input type="range" id="sv-n" min="6" max="36" step="6" value="12"></label>
         </div>
         <div class="slip" id="sv-slip"></div>
         <div class="sim-readout">

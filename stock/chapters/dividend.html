@@ -34,8 +34,6 @@
   figure.diagram svg { max-width: 520px; margin: 0 auto; }
   figure.diagram svg .t-mono { font-size: 12.5px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -98,7 +96,7 @@
     <div class="sim" id="sim-split">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>이익의 갈림길: 800억원을 세 갈래로 나누기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="ps-cv"></canvas><span class="hint">막대의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="ps-cv" role="img" aria-label="이익의 갈림길: 800억원을 세 갈래로 나누기"></canvas><span class="hint">막대의 손잡이를 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">주당배당금(DPS)</span><span class="v" id="ps-o-dps">—</span></div>
@@ -121,9 +119,9 @@
     <div class="sim" id="sim-ex">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당락: 금고의 현금이 주주에게 옮겨 간다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ex-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ex-cv" role="img" aria-label="배당락: 금고의 현금이 주주에게 옮겨 간다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1주당 배당 <output id="ex-d-out"></output></span><input type="range" id="ex-d" min="0" max="6000" step="100" value="1900"></label>
+          <label class="ctrl" for="ex-d"><span>1주당 배당 <output id="ex-d-out"></output></span><input type="range" id="ex-d" min="0" max="6000" step="100" value="1900"></label>
           <label class="check"><input type="checkbox" id="ex-tax"> 배당소득세 15.4% 떼기</label>
           <div class="btn-row"><button class="btn primary" id="ex-go">배당락 진행</button><button class="btn" id="ex-re">처음으로</button></div>
         </div>
@@ -169,7 +167,7 @@
     <div class="sim" id="sim-cal">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당 달력: 매수일을 끌어 배당을 받는지 확인하기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="cal-cv"></canvas><span class="hint">B·S 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="cal-cv" role="img" aria-label="배당 달력: 매수일을 끌어 배당을 받는지 확인하기"></canvas><span class="hint">B·S 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>배당 절차</span>
             <div class="seg" id="cal-mode"><button data-value="old" class="on">옛 방식(12월 기준일)</button><button data-value="new">개선 방식(금액 먼저)</button></div>
@@ -206,12 +204,12 @@
     <div class="sim" id="sim-calc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당 계산기: 세전과 세후</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="배당 계산기: 세전과 세후"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>회사</span>
             <div class="seg" id="dc-co"><button data-value="nuri" class="on">누리식품</button><button data-value="daon">다온은행</button><button data-value="hanbit">한빛반도체</button><button data-value="moa">모아플랫폼</button></div>
           </div>
-          <label class="ctrl"><span>보유 주식 수 <output id="dc-n-out"></output></span><input type="range" id="dc-n" min="10" max="3000" step="10" value="100"></label>
+          <label class="ctrl" for="dc-n"><span>보유 주식 수 <output id="dc-n-out"></output></span><input type="range" id="dc-n" min="10" max="3000" step="10" value="100"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -229,7 +227,7 @@
     <div class="sim" id="sim-capture">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>배당 따먹기 실험: 사서, 받고, 판다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dt-cv" role="img" aria-label="배당 따먹기 실험: 사서, 받고, 판다"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="dt-one">한 번 해 보기</button><button class="btn" id="dt-many">100번 해 보기</button><button class="btn" id="dt-re">처음부터</button></div>
           <label class="check"><input type="checkbox" id="dt-notax"> 세금이 없다면</label>
@@ -255,10 +253,10 @@
     <div class="sim" id="sim-reinv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당 재투자 vs 현금 수령: 30년</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rv-cv"></canvas><span class="hint">그래프를 끌어 연도를 고른다</span></div>
+        <div class="sim-view"><canvas id="rv-cv" role="img" aria-label="배당 재투자 vs 현금 수령: 30년"></canvas><span class="hint">그래프를 끌어 연도를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>배당수익률 <output id="rv-y-out"></output></span><input type="range" id="rv-y" min="0" max="0.08" step="0.005" value="0.05"></label>
-          <label class="ctrl"><span>주가·배당 성장률(연) <output id="rv-g-out"></output></span><input type="range" id="rv-g" min="0" max="0.08" step="0.005" value="0.03"></label>
+          <label class="ctrl" for="rv-y"><span>배당수익률 <output id="rv-y-out"></output></span><input type="range" id="rv-y" min="0" max="0.08" step="0.005" value="0.05"></label>
+          <label class="ctrl" for="rv-g"><span>주가·배당 성장률(연) <output id="rv-g-out"></output></span><input type="range" id="rv-g" min="0" max="0.08" step="0.005" value="0.03"></label>
           <div class="ctrl"><span>배당 주기</span><div class="seg" id="rv-f"><button data-value="1" class="on">연 1회</button><button data-value="4">분기</button></div></div>
           <label class="check"><input type="checkbox" id="rv-tax" checked> 배당소득세 15.4%</label>
         </div>
@@ -278,7 +276,7 @@
     <div class="sim" id="sim-tr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가격 수익 vs 총수익: 누리식품 10년(가상 시장)</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="tr-cv"></canvas><span class="hint">그래프를 끌어 날짜를 고른다</span></div>
+        <div class="sim-view"><canvas id="tr-cv" role="img" aria-label="가격 수익 vs 총수익: 누리식품 10년(가상 시장)"></canvas><span class="hint">그래프를 끌어 날짜를 고른다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>재투자 방식</span><div class="seg" id="tr-tax"><button data-value="pre" class="on">세전 재투자</button><button data-value="post">세후 재투자</button></div></div>
           <label class="check"><input type="checkbox" id="tr-log"> 로그 축</label>
@@ -304,7 +302,7 @@
     <div class="sim" id="sim-trap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당수익률 함정: 주가가 빠지면 수익률이 오른다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="yt-cv"></canvas><span class="hint">차트 끝의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="yt-cv" role="img" aria-label="배당수익률 함정: 주가가 빠지면 수익률이 오른다"></canvas><span class="hint">차트 끝의 손잡이를 위아래로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">화면 속 배당수익률</span><span class="v" id="yt-o-dy">—</span></div>
@@ -326,10 +324,10 @@
     <div class="sim" id="sim-payout">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당성향과 지속 가능성: 15년 동안 배당을 지킬 수 있을까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="po-cv"></canvas></div>
+        <div class="sim-view"><canvas id="po-cv" role="img" aria-label="배당성향과 지속 가능성: 15년 동안 배당을 지킬 수 있을까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>첫해 배당성향 <output id="po-p-out"></output></span><input type="range" id="po-p" min="0.2" max="1.2" step="0.05" value="0.45"></label>
-          <label class="ctrl"><span>이익의 출렁임(연) <output id="po-v-out"></output></span><input type="range" id="po-v" min="0.05" max="0.5" step="0.05" value="0.2"></label>
+          <label class="ctrl" for="po-p"><span>첫해 배당성향 <output id="po-p-out"></output></span><input type="range" id="po-p" min="0.2" max="1.2" step="0.05" value="0.45"></label>
+          <label class="ctrl" for="po-v"><span>이익의 출렁임(연) <output id="po-v-out"></output></span><input type="range" id="po-v" min="0.05" max="0.5" step="0.05" value="0.2"></label>
           <div class="btn-row"><button class="btn" id="po-re">다른 15년 뽑기</button></div>
         </div>
       </div>
@@ -350,11 +348,11 @@
     <div class="sim" id="sim-growth">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고배당주 vs 배당 성장주: 25년의 배당 흐름</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gr-cv" role="img" aria-label="고배당주 vs 배당 성장주: 25년의 배당 흐름"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>고배당 회사의 배당성향 <output id="gr-a-out"></output></span><input type="range" id="gr-a" min="0.5" max="1" step="0.05" value="0.9"></label>
-          <label class="ctrl"><span>배당 성장 회사의 배당성향 <output id="gr-b-out"></output></span><input type="range" id="gr-b" min="0" max="0.5" step="0.05" value="0.3"></label>
-          <label class="ctrl"><span>두 회사의 ROE <output id="gr-roe-out"></output></span><input type="range" id="gr-roe" min="0.02" max="0.25" step="0.005" value="0.125"></label>
+          <label class="ctrl" for="gr-a"><span>고배당 회사의 배당성향 <output id="gr-a-out"></output></span><input type="range" id="gr-a" min="0.5" max="1" step="0.05" value="0.9"></label>
+          <label class="ctrl" for="gr-b"><span>배당 성장 회사의 배당성향 <output id="gr-b-out"></output></span><input type="range" id="gr-b" min="0" max="0.5" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="gr-roe"><span>두 회사의 ROE <output id="gr-roe-out"></output></span><input type="range" id="gr-roe" min="0.02" max="0.25" step="0.005" value="0.125"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -377,10 +375,10 @@
     <div class="sim" id="sim-bb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>자사주 매입: 주식 수가 줄면 1주의 몫이 커진다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bb-cv" role="img" aria-label="자사주 매입: 주식 수가 줄면 1주의 몫이 커진다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>매입 비율(발행 주식 대비) <output id="bb-q-out"></output></span><input type="range" id="bb-q" min="0" max="0.3" step="0.01" value="0.1"></label>
-          <label class="ctrl"><span>매입 가격(적정 가치 대비) <output id="bb-px-out"></output></span><input type="range" id="bb-px" min="0.6" max="1.6" step="0.05" value="1"></label>
+          <label class="ctrl" for="bb-q"><span>매입 비율(발행 주식 대비) <output id="bb-q-out"></output></span><input type="range" id="bb-q" min="0" max="0.3" step="0.01" value="0.1"></label>
+          <label class="ctrl" for="bb-px"><span>매입 가격(적정 가치 대비) <output id="bb-px-out"></output></span><input type="range" id="bb-px" min="0.6" max="1.6" step="0.05" value="1"></label>
           <div class="ctrl"><span>사들인 주식</span><div class="seg" id="bb-mode"><button data-value="burn" class="on">소각</button><button data-value="hold">금고에 보유</button></div></div>
           <div class="btn-row"><button class="btn" id="bb-sell">보유한 자사주 다시 팔기</button></div>
         </div>
@@ -429,10 +427,10 @@
     <div class="sim" id="sim-dvb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 현금, 배당 vs 자사주 매입: 세후 결과</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dv-cv" role="img" aria-label="같은 현금, 배당 vs 자사주 매입: 세후 결과"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주주환원율(회사 가치 대비, 연) <output id="dv-r-out"></output></span><input type="range" id="dv-r" min="0.01" max="0.1" step="0.005" value="0.05"></label>
-          <label class="ctrl"><span>기간 <output id="dv-n-out"></output></span><input type="range" id="dv-n" min="1" max="30" step="1" value="20"></label>
+          <label class="ctrl" for="dv-r"><span>주주환원율(회사 가치 대비, 연) <output id="dv-r-out"></output></span><input type="range" id="dv-r" min="0.01" max="0.1" step="0.005" value="0.05"></label>
+          <label class="ctrl" for="dv-n"><span>기간 <output id="dv-n-out"></output></span><input type="range" id="dv-n" min="1" max="30" step="1" value="20"></label>
           <label class="check"><input type="checkbox" id="dv-cg"> 매도 차익에도 22% 과세된다면</label>
         </div>
       </div>
@@ -455,10 +453,10 @@
     <div class="sim" id="sim-ar">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>배당 귀족 게임: 25년 연속 증가에 살아남는 회사는?</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ar-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ar-cv" role="img" aria-label="배당 귀족 게임: 25년 연속 증가에 살아남는 회사는?"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한 해에 배당을 늘릴 확률 <output id="ar-p-out"></output></span><input type="range" id="ar-p" min="0.8" max="0.99" step="0.01" value="0.92"></label>
-          <label class="ctrl"><span>내 예상(100곳 중) <output id="ar-g-out"></output></span><input type="range" id="ar-g" min="0" max="100" step="1" value="50"></label>
+          <label class="ctrl" for="ar-p"><span>한 해에 배당을 늘릴 확률 <output id="ar-p-out"></output></span><input type="range" id="ar-p" min="0.8" max="0.99" step="0.01" value="0.92"></label>
+          <label class="ctrl" for="ar-g"><span>내 예상(100곳 중) <output id="ar-g-out"></output></span><input type="range" id="ar-g" min="0" max="100" step="1" value="50"></label>
           <div class="btn-row"><button class="btn primary" id="ar-go">25년 돌리기</button><button class="btn" id="ar-re">다시</button></div>
         </div>
       </div>
@@ -482,10 +480,10 @@
     <div class="sim" id="sim-mo">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>종합: 배당 포트폴리오로 매달 받는 돈 만들기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mo-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mo-cv" role="img" aria-label="종합: 배당 포트폴리오로 매달 받는 돈 만들기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>목표 월 배당(세후) <output id="mo-t-out"></output></span><input type="range" id="mo-t" min="100000" max="3000000" step="50000" value="500000"></label>
-          <label class="ctrl"><span>포트폴리오 배당수익률 <output id="mo-y-out"></output></span><input type="range" id="mo-y" min="0.02" max="0.08" step="0.005" value="0.045"></label>
+          <label class="ctrl" for="mo-t"><span>목표 월 배당(세후) <output id="mo-t-out"></output></span><input type="range" id="mo-t" min="100000" max="3000000" step="50000" value="500000"></label>
+          <label class="ctrl" for="mo-y"><span>포트폴리오 배당수익률 <output id="mo-y-out"></output></span><input type="range" id="mo-y" min="0.02" max="0.08" step="0.005" value="0.045"></label>
           <div class="ctrl"><span>종목 구성</span><div class="seg" id="mo-mix"><button data-value="annual">연 1회 배당만</button><button data-value="quarter" class="on">분기 배당 3종목</button></div></div>
           <label class="check"><input type="checkbox" id="mo-re" checked> 모으는 동안 배당 재투자</label>
         </div>

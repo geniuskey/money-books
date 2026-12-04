@@ -54,8 +54,6 @@
   .ex-list .check.core span::after { content: " 핵심"; font-size: 11px; color: var(--bad); font-weight: 700; }
   .ex-list .check.na { opacity: .45; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -173,12 +171,12 @@
       <div class="sim-body side">
         <div class="sim-view"><div class="su-list" id="su-list"></div></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>나이 <output id="su-age-out"></output></span><input type="range" id="su-age" min="20" max="75" step="1" value="32"></label>
-          <label class="ctrl"><span>가구 월 실수령 <output id="su-inc-out"></output></span><input type="range" id="su-inc" min="1500000" max="15000000" step="100000" value="5900000"></label>
+          <label class="ctrl" for="su-age"><span>나이 <output id="su-age-out"></output></span><input type="range" id="su-age" min="20" max="75" step="1" value="32"></label>
+          <label class="ctrl" for="su-inc"><span>가구 월 실수령 <output id="su-inc-out"></output></span><input type="range" id="su-inc" min="1500000" max="15000000" step="100000" value="5900000"></label>
           <div class="seg" id="su-dep"><button data-value="none">부양가족 없음</button><button data-value="spouse">배우자</button><button data-value="child" class="on">배우자+자녀(계획)</button></div>
-          <label class="ctrl"><span>이미 있는 사망보장 <output id="su-life-out"></output></span><input type="range" id="su-life" min="0" max="500000000" step="10000000" value="100000000"></label>
+          <label class="ctrl" for="su-life"><span>이미 있는 사망보장 <output id="su-life-out"></output></span><input type="range" id="su-life" min="0" max="500000000" step="10000000" value="100000000"></label>
           <div class="seg" id="su-cov"><button data-value="none">기존 보장 없음</button><button data-value="silson">실손만</button><button data-value="both" class="on">실손+진단비</button></div>
-          <label class="ctrl"><span>추가 보험료 예산(월) <output id="su-bud-out"></output></span><input type="range" id="su-bud" min="10000" max="1000000" step="10000" value="200000"></label>
+          <label class="ctrl" for="su-bud"><span>추가 보험료 예산(월) <output id="su-bud-out"></output></span><input type="range" id="su-bud" min="10000" max="1000000" step="10000" value="200000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -202,7 +200,7 @@
     <div class="sim" id="sim-ex">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>설명의무 완성도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ex-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ex-cv" role="img" aria-label="설명의무 완성도"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ex-type"><button data-value="renew" class="on">갱신형 진단비</button><button data-value="nolapse">무해지 종신</button><button data-value="variable">변액보험</button></div>
           <div class="ex-list" id="ex-list"></div>
@@ -227,10 +225,10 @@
     <div class="sim" id="sim-rt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>청약 후 며칠째인가: 열려 있는 권리</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rt-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="rt-cv" role="img" aria-label="청약 후 며칠째인가: 열려 있는 권리"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>오늘(청약 후) <output id="rt-day-out"></output></span><input type="range" id="rt-day" min="0" max="2000" step="1" value="10"></label>
-          <label class="ctrl"><span>고객이 위반을 안 날 <output id="rt-know-out"></output></span><input type="range" id="rt-know" min="0" max="1800" step="10" value="400"></label>
+          <label class="ctrl" for="rt-day"><span>오늘(청약 후) <output id="rt-day-out"></output></span><input type="range" id="rt-day" min="0" max="2000" step="1" value="10"></label>
+          <label class="ctrl" for="rt-know"><span>고객이 위반을 안 날 <output id="rt-know-out"></output></span><input type="range" id="rt-know" min="0" max="1800" step="10" value="400"></label>
           <label class="check"><input type="checkbox" id="rt-viol" checked> 판매원칙 위반이 있었다(설명 누락 등)</label>
         </div>
       </div>
@@ -260,7 +258,7 @@
       <div class="sim-body side">
         <div class="sim-view">
           <div class="dg-chat" id="dg-chat"></div>
-          <canvas id="dg-cv"></canvas>
+          <canvas id="dg-cv" role="img" aria-label="대화로 보는 상담: 공포 vs 질문"></canvas>
         </div>
         <div class="sim-controls">
           <div class="dg-opts" id="dg-opts"></div>
@@ -317,12 +315,12 @@
     <div class="sim" id="sim-ec">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>두 설계사의 10년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ec-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ec-cv" role="img" aria-label="두 설계사의 10년"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ec-view"><button data-value="year" class="on">해마다 수수료</button><button data-value="cum">누적 수수료</button></div>
-          <label class="ctrl"><span>A의 첫해 신계약(월) <output id="ec-n-out"></output></span><input type="range" id="ec-n" min="2" max="12" step="1" value="6"></label>
-          <label class="ctrl"><span>A의 해지 경향(평균 대비) <output id="ec-pow-out"></output></span><input type="range" id="ec-pow" min="1" max="2.5" step="0.1" value="1.6"></label>
-          <label class="ctrl"><span>B의 소개율(유지 고객당 연) <output id="ec-ref-out"></output></span><input type="range" id="ec-ref" min="0" max="0.2" step="0.01" value="0.1"></label>
+          <label class="ctrl" for="ec-n"><span>A의 첫해 신계약(월) <output id="ec-n-out"></output></span><input type="range" id="ec-n" min="2" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="ec-pow"><span>A의 해지 경향(평균 대비) <output id="ec-pow-out"></output></span><input type="range" id="ec-pow" min="1" max="2.5" step="0.1" value="1.6"></label>
+          <label class="ctrl" for="ec-ref"><span>B의 소개율(유지 고객당 연) <output id="ec-ref-out"></output></span><input type="range" id="ec-ref" min="0" max="0.2" step="0.01" value="0.1"></label>
           <div class="btn-row"><button class="btn primary" id="ec-play">재생</button><button class="btn" id="ec-re">처음부터</button></div>
         </div>
       </div>
@@ -347,7 +345,7 @@
     <div class="sim" id="sim-dl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>딜레마 카드</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dl-cv"></canvas><div class="dl-text" id="dl-text"></div></div>
+        <div class="sim-view"><canvas id="dl-cv" role="img" aria-label="딜레마 카드"></canvas><div class="dl-text" id="dl-text"></div></div>
         <div class="sim-controls">
           <div class="seg" id="dl-case"><button data-value="0" class="on">시책 기간</button><button data-value="1">지인 영업</button><button data-value="2">절판 마케팅</button><button data-value="3">원하지만 맞지 않는 상품</button></div>
           <div class="dg-opts" id="dl-opts"></div>

@@ -36,8 +36,6 @@
   #pp-opts .btn { flex: 1 1 auto; min-width: 0; }
   figure.diagram svg { max-width: 560px; margin: 0 auto; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -110,9 +108,9 @@
     <div class="sim" id="sim-dom">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준금리 도미노: 무엇이, 어느 쪽으로, 언제</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dm-cv" role="img" aria-label="기준금리 도미노: 무엇이, 어느 쪽으로, 언제"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기준금리 변경 <output id="dm-d-out"></output></span><input type="range" id="dm-d" min="-1.5" max="1.5" step="0.25" value="0.5"></label>
+          <label class="ctrl" for="dm-d"><span>기준금리 변경 <output id="dm-d-out"></output></span><input type="range" id="dm-d" min="-1.5" max="1.5" step="0.25" value="0.5"></label>
           <div class="btn-row"><button class="btn primary" id="dm-go">다시 넘어뜨리기</button></div>
         </div>
       </div>
@@ -147,10 +145,10 @@
     <div class="sim" id="sim-fv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 대출, 다른 금리 방식: 1년 뒤 금리가 바뀌면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fv-cv"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="fv-cv" role="img" aria-label="같은 대출, 다른 금리 방식: 1년 뒤 금리가 바뀌면"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>대출 원금 <output id="fv-p-out"></output></span><input type="range" id="fv-p" min="1" max="10" step="0.5" value="3"></label>
-          <label class="ctrl"><span>처음 금리 <output id="fv-r-out"></output></span><input type="range" id="fv-r" min="2" max="7" step="0.1" value="4"></label>
+          <label class="ctrl" for="fv-p"><span>대출 원금 <output id="fv-p-out"></output></span><input type="range" id="fv-p" min="1" max="10" step="0.5" value="3"></label>
+          <label class="ctrl" for="fv-r"><span>처음 금리 <output id="fv-r-out"></output></span><input type="range" id="fv-r" min="2" max="7" step="0.1" value="4"></label>
           <div class="seg" id="fv-pre"><button data-value="0">그대로</button><button data-value="1" class="on">+1%p</button><button data-value="2">+2%p</button><button data-value="-1">−1%p</button></div>
         </div>
       </div>
@@ -185,9 +183,9 @@
     <div class="sim" id="sim-ap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리가 바뀔 때 자산별 '이론상' 변화</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ap-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ap-cv" role="img" aria-label="금리가 바뀔 때 자산별 &#x27;이론상&#x27; 변화"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>금리 변화 <output id="ap-d-out"></output></span><input type="range" id="ap-d" min="-2" max="3" step="0.25" value="1"></label>
+          <label class="ctrl" for="ap-d"><span>금리 변화 <output id="ap-d-out"></output></span><input type="range" id="ap-d" min="-2" max="3" step="0.25" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -243,7 +241,7 @@
     <div class="sim" id="sim-cy">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경기 파동 위의 한 점: 지금은 어느 국면인가</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="cy-cv"></canvas><span class="hint">파동 위의 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="cy-cv" role="img" aria-label="경기 파동 위의 한 점: 지금은 어느 국면인가"></canvas><span class="hint">파동 위의 점을 좌우로 끈다</span></div>
       </div>
       <div class="sim-controls">
         <div class="btn-row"><button class="btn primary" id="cy-play">자동 재생</button><button class="btn" id="cy-re">처음으로</button></div>
@@ -280,7 +278,7 @@
     <div class="sim" id="sim-tr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>테일러 준칙 지도: 이 경제라면 금리는 몇 %?</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tr-cv"></canvas><span class="hint">점을 끈다</span></div>
+        <div class="sim-view"><canvas id="tr-cv" role="img" aria-label="테일러 준칙 지도: 이 경제라면 금리는 몇 %?"></canvas><span class="hint">점을 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="tr-pre"><button data-value="calm" class="on">안정</button><button data-value="hot">과열</button><button data-value="cold">침체</button><button data-value="stag">스태그플레이션</button></div>
         </div>
@@ -304,10 +302,10 @@
     <div class="sim" id="sim-fx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>환율 계산기: 같은 1달러, 다른 원화 값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fx-cv"></canvas><span class="hint">환율 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="fx-cv" role="img" aria-label="환율 계산기: 같은 1달러, 다른 원화 값"></canvas><span class="hint">환율 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>원/달러 환율 <output id="fx-r-out"></output></span><input type="range" id="fx-r" min="1000" max="1700" step="10" value="1450"></label>
-          <label class="ctrl"><span>물건의 달러 가격 <output id="fx-u-out"></output></span><input type="range" id="fx-u" min="10" max="2000" step="10" value="100"></label>
+          <label class="ctrl" for="fx-r"><span>원/달러 환율 <output id="fx-r-out"></output></span><input type="range" id="fx-r" min="1000" max="1700" step="10" value="1450"></label>
+          <label class="ctrl" for="fx-u"><span>물건의 달러 가격 <output id="fx-u-out"></output></span><input type="range" id="fx-u" min="10" max="2000" step="10" value="100"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -353,7 +351,7 @@
     <div class="sim" id="sim-os">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>해외 주식의 원화 수익 지도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="os-cv"></canvas><span class="hint">점을 끈다</span></div>
+        <div class="sim-view"><canvas id="os-cv" role="img" aria-label="해외 주식의 원화 수익 지도"></canvas><span class="hint">점을 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="os-pre"><button data-value="both" class="on">둘 다 오름</button><button data-value="cancel">서로 상쇄</button><button data-value="fx">환율 덕</button><button data-value="double">이중 손실</button></div>
           <label class="check"><input type="checkbox" id="os-h"> 환헤지(환율 효과를 없앰)</label>
@@ -379,10 +377,10 @@
     <div class="sim" id="sim-rd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>두 나라 금리와 자금의 흐름</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="두 나라 금리와 자금의 흐름"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한국 금리 <output id="rd-kr-out"></output></span><input type="range" id="rd-kr" min="0" max="6" step="0.25" value="2.5"></label>
-          <label class="ctrl"><span>미국 금리 <output id="rd-us-out"></output></span><input type="range" id="rd-us" min="0" max="6" step="0.25" value="4"></label>
+          <label class="ctrl" for="rd-kr"><span>한국 금리 <output id="rd-kr-out"></output></span><input type="range" id="rd-kr" min="0" max="6" step="0.25" value="2.5"></label>
+          <label class="ctrl" for="rd-us"><span>미국 금리 <output id="rd-us-out"></output></span><input type="range" id="rd-us" min="0" max="6" step="0.25" value="4"></label>
           <label class="check"><input type="checkbox" id="rd-risk"> 위험 회피(세계 경제 불안)</label>
         </div>
       </div>
@@ -408,10 +406,10 @@
     <div class="sim" id="sim-pp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>%p와 %: 같은 변화, 두 개의 제목</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pp-cv" role="img" aria-label="%p와 %: 같은 변화, 두 개의 제목"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>이전 값 <output id="pp-a-out"></output></span><input type="range" id="pp-a" min="0.5" max="10" step="0.1" value="2"></label>
-          <label class="ctrl"><span>이후 값 <output id="pp-b-out"></output></span><input type="range" id="pp-b" min="0.5" max="10" step="0.1" value="3"></label>
+          <label class="ctrl" for="pp-a"><span>이전 값 <output id="pp-a-out"></output></span><input type="range" id="pp-a" min="0.5" max="10" step="0.1" value="2"></label>
+          <label class="ctrl" for="pp-b"><span>이후 값 <output id="pp-b-out"></output></span><input type="range" id="pp-b" min="0.5" max="10" step="0.1" value="3"></label>
           <div class="btn-row"><button class="btn primary" id="pp-q">문제 내기</button></div>
           <div class="pp-q" id="pp-qt">문제 내기를 누르면 뉴스 문장이 하나 나온다.</div>
           <div class="btn-row" id="pp-opts"><button class="btn sm" id="pp-o0" disabled>—</button><button class="btn sm" id="pp-o1" disabled>—</button><button class="btn sm" id="pp-o2" disabled>—</button></div>
@@ -460,7 +458,7 @@
     <div class="sim" id="sim-be">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기저효과: 작년의 구멍이 올해의 급등이 된다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="be-cv"></canvas><span class="hint">2025년의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="be-cv" role="img" aria-label="기저효과: 작년의 구멍이 올해의 급등이 된다"></canvas><span class="hint">2025년의 손잡이를 끈다</span></div>
       </div>
       <div class="sim-controls">
         <div class="btn-row"><button class="btn primary" id="be-play">한 달씩 훑기</button><button class="btn" id="be-re">작년을 평탄하게</button></div>
@@ -498,10 +496,10 @@
     <div class="sim" id="sim-hg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결과 선배의 1년: 금리와 환율이 바뀌면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hg-cv" role="img" aria-label="한결과 선배의 1년: 금리와 환율이 바뀌면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기준금리 변화 <output id="hg-d-out"></output></span><input type="range" id="hg-d" min="-1" max="2" step="0.25" value="1"></label>
-          <label class="ctrl"><span>원/달러 환율 <output id="hg-fx-out"></output></span><input type="range" id="hg-fx" min="1100" max="1700" step="10" value="1450"></label>
+          <label class="ctrl" for="hg-d"><span>기준금리 변화 <output id="hg-d-out"></output></span><input type="range" id="hg-d" min="-1" max="2" step="0.25" value="1"></label>
+          <label class="ctrl" for="hg-fx"><span>원/달러 환율 <output id="hg-fx-out"></output></span><input type="range" id="hg-fx" min="1100" max="1700" step="10" value="1450"></label>
         </div>
       </div>
       <div class="sim-readout">

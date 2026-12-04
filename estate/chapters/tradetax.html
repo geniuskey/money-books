@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -124,12 +122,12 @@
     <div class="sim" id="sim-fl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>양도세 계단 내려가기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fl-cv" role="img" aria-label="양도세 계단 내려가기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="fl-h"><button data-value="one">1주택(거주)</button><button data-value="two" class="on">2주택·비조정</button><button data-value="tworeg">2주택·조정</button><button data-value="three">3주택+·조정</button></div>
-          <label class="ctrl"><span>취득가 <output id="fl-b-out"></output></span><input type="range" id="fl-b" min="2" max="20" step="0.1" value="6.2"></label>
-          <label class="ctrl"><span>양도가 <output id="fl-s-out"></output></span><input type="range" id="fl-s" min="2" max="30" step="0.1" value="8"></label>
-          <label class="ctrl"><span>보유 기간 <output id="fl-y-out"></output></span><input type="range" id="fl-y" min="0.5" max="20" step="0.5" value="8"></label>
+          <label class="ctrl" for="fl-b"><span>취득가 <output id="fl-b-out"></output></span><input type="range" id="fl-b" min="2" max="20" step="0.1" value="6.2"></label>
+          <label class="ctrl" for="fl-s"><span>양도가 <output id="fl-s-out"></output></span><input type="range" id="fl-s" min="2" max="30" step="0.1" value="8"></label>
+          <label class="ctrl" for="fl-y"><span>보유 기간 <output id="fl-y-out"></output></span><input type="range" id="fl-y" min="0.5" max="20" step="0.5" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -174,10 +172,10 @@
     <div class="sim" id="sim-cap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>12억원 선을 넘으면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cap-cv"></canvas><span class="hint">위쪽 손잡이를 끌어 양도가를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="cap-cv" role="img" aria-label="12억원 선을 넘으면"></canvas><span class="hint">위쪽 손잡이를 끌어 양도가를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>취득가 <output id="cap-b-out"></output></span><input type="range" id="cap-b" min="3" max="30" step="0.1" value="9"></label>
-          <label class="ctrl"><span>보유·거주 기간 <output id="cap-y-out"></output></span><input type="range" id="cap-y" min="2" max="15" step="1" value="10"></label>
+          <label class="ctrl" for="cap-b"><span>취득가 <output id="cap-b-out"></output></span><input type="range" id="cap-b" min="3" max="30" step="0.1" value="9"></label>
+          <label class="ctrl" for="cap-y"><span>보유·거주 기간 <output id="cap-y-out"></output></span><input type="range" id="cap-y" min="2" max="15" step="1" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -186,11 +184,11 @@
         <div class="stat"><span class="k">세금 합계</span><span class="v" id="cap-o-x">—</span></div>
         <div class="stat"><span class="k">차익 중 세금</span><span class="v" id="cap-o-e">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 양도가를 12억원 아래에 둔다. 차익이 얼마든 세금은 0이다. ② 손잡이를 15억원에 둔다. 차익 중 5분의 1만 과세 대상으로 남고, 10년 보유·거주한 1주택이라 장기보유특별공제 80%까지 받아 세금이 약 190만원, 차익의 0.3% 남짓에 그친다. ③ 보유·거주 기간을 2년으로 줄이고 양도가를 30억원까지 끈다. 과세 비율이 60%로 커지고 공제가 거의 없어져 아래 곡선이 가파르게 올라간다. ④ 취득가를 15억원, 보유·거주 기간을 10년으로 두고 손잡이를 40억원(2026년 서울 강남권 84㎡ 거래 수준)으로 끈다. 과세 비율은 70%까지 커지지만 공제 80%가 그 대부분을 지워, 차익 약 24억원에 세금은 약 1억 2,000만원(차익의 5% 남짓)이다. 12억원 기준은 "비싼 집일수록 비과세 혜택을 덜 준다"는 장치다. (취득 시 비규제지역, 1세대 1주택 요건을 채운 것으로 본다. 필요경비는 취득세와 중개보수만.)</div>
+      <div class="sim-note">해볼 것: ① 양도가를 12억원 아래에 둔다. 차익이 얼마든 세금은 0이다. ② 손잡이를 15억원에 둔다. 차익 중 5분의 1만 과세 대상으로 남고, 10년 보유·거주한 1주택이라 장기보유특별공제 80%까지 받아 세금이 약 190만원, 차익의 0.3% 남짓에 그친다. ③ 보유·거주 기간을 2년으로 줄이고 양도가를 30억원까지 끈다. 과세 비율이 60%로 커지고 공제가 거의 없어져 아래 곡선이 가파르게 올라간다. ④ 취득가를 15억원, 보유·거주 기간을 10년으로 두고 손잡이를 40억원(2026년 서울 강남권 84㎡ 거래 수준)으로 끈다. 과세 비율은 70%까지 커지지만 공제 80%가 그 대부분을 지워, 차익 약 24억원에 세금은 약 1억 2,000만원(차익의 약 5%)이다. 12억원 기준은 "비싼 집일수록 비과세 혜택을 덜 준다"는 장치다. (취득 시 비규제지역, 1세대 1주택 요건을 채운 것으로 본다. 필요경비는 취득세와 중개보수만.)</div>
     </div>
 
     <p>곡선은 12억원에서 갑자기 뛰지 않는다. 12억원을 조금 넘으면 과세 비율이 아주 작기 때문이다. 이 설계 덕분에 12억원 바로 위에서 파는 사람이 바로 아래에서 파는 사람보다 세금 때문에 손해를 보는 '절벽'은 생기지 않는다. 반대로 보유·거주가 짧은 고가주택은 공제를 거의 못 받아 세금이 빠르게 커진다. 같은 1주택이라도 오래 살수록 유리하게 만든 것이 다음 절의 장기보유특별공제다.</p>
-    <p>2026년의 서울 가격에서 이 두 장치가 얼마나 큰 차이를 만드는지 한 예로 본다. 서울 강남권에서는 2026년에 전용 84㎡가 40억원대에 거래된 사례가 있다. 10년 전 15억원에 사서 줄곧 살아 온 1세대 1주택자가 이 집을 40억원에 판다고 가정한다(취득 당시 비규제지역, 필요경비는 취득세와 중개보수만 넣었다). 양도차익은 약 24억 1,000만원이다. 12억원 초과 비율은 (40 − 12) ÷ 40 = 70%라서 과세 대상 차익은 약 16억 9,000만원으로 줄고, 10년 보유·10년 거주로 장기보유특별공제 80%를 받으면 약 3억 4,000만원만 남는다. 이 책의 모델로 세금은 지방소득세까지 약 1억 2,000만원, 차익의 5% 남짓이다. 같은 집을 10년 가졌어도 2년 넘게 살지 않았다면 1주택 표(80%)를 못 쓰고 일반 표(10년 20%)로 내려와 세금이 약 5억 9,500만원이 되고, 조정대상지역 2주택 상태로 팔았다면 중과(+20%p, 공제 없음)로 약 16억 5,000만원이 된다. 같은 집, 같은 차익이 주택 수와 거주 여부에 따라 1억원대에서 16억원대까지 갈린다. 지금 이 공제를 거주 중심으로 바꾸고 공제액에 상한을 두는 개편안이 논의되는 것도(아래 박스) 고가 1주택에서 이 효과가 커졌기 때문이다.</p>
+    <p>2026년의 서울 가격에서 이 두 장치가 얼마나 큰 차이를 만드는지 한 예로 본다. 서울 강남권에서는 2026년에 전용 84㎡가 40억원대에 거래된 사례가 있다. 10년 전 15억원에 사서 줄곧 살아 온 1세대 1주택자가 이 집을 40억원에 판다고 가정한다(취득 당시 비규제지역, 필요경비는 취득세와 중개보수만 넣었다). 양도차익은 약 24억 1,000만원이다. 12억원 초과 비율은 (40 − 12) ÷ 40 = 70%라서 과세 대상 차익은 약 16억 9,000만원으로 줄고, 10년 보유·10년 거주로 장기보유특별공제 80%를 받으면 약 3억 4,000만원만 남는다. 이 책의 모델로 세금은 지방소득세까지 약 1억 2,000만원, 차익의 약 5%다. 같은 집을 10년 가졌어도 2년 넘게 살지 않았다면 1주택 표(80%)를 못 쓰고 일반 표(10년 20%)로 내려와 세금이 약 5억 9,500만원이 되고, 조정대상지역 2주택 상태로 팔았다면 중과(+20%p, 공제 없음)로 약 16억 5,000만원이 된다. 같은 집, 같은 차익이 주택 수와 거주 여부에 따라 1억원대에서 16억원대까지 갈린다. 2026년 12월 국회가 이 공제를 거주 중심으로 바꾸고 공제액에 상한을 두는 개정안을 통과시킨 것도(아래 박스) 고가 1주택에서 이 효과가 커졌기 때문이다.</p>
 
     <div class="callout buyer">
       <strong>살 때 미리 확인할 비과세 조건</strong>
@@ -216,10 +214,10 @@
     <div class="sim" id="sim-ltd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>오래 살수록 줄어드는 세금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ltd-cv"></canvas><span class="hint">가로축 손잡이를 끌어 보유 기간을 고른다</span></div>
+        <div class="sim-view"><canvas id="ltd-cv" role="img" aria-label="오래 살수록 줄어드는 세금"></canvas><span class="hint">가로축 손잡이를 끌어 보유 기간을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>그중 거주 기간 <output id="ltd-l-out"></output></span><input type="range" id="ltd-l" min="0" max="20" step="1" value="10"></label>
-          <label class="ctrl"><span>과세 대상 차익 <output id="ltd-g-out"></output></span><input type="range" id="ltd-g" min="0.5" max="10" step="0.1" value="3"></label>
+          <label class="ctrl" for="ltd-l"><span>그중 거주 기간 <output id="ltd-l-out"></output></span><input type="range" id="ltd-l" min="0" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="ltd-g"><span>과세 대상 차익 <output id="ltd-g-out"></output></span><input type="range" id="ltd-g" min="0.5" max="10" step="0.1" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -234,8 +232,8 @@
     <p>두 선의 간격이 '거주의 값'이다. 1주택 표는 보유만으로는 최대 40%이고, 나머지 40%는 거주로만 채워진다. 집을 사 두고 전세를 놓은 채 다른 곳에 살면 이 절반을 잃는다. 세법이 "살 집"과 "가진 집"을 구별하려는 장치다.</p>
 
     <div class="callout deep">
-      <strong>장기보유특별공제를 거주 중심으로 바꾸는 개편안(추진 중)</strong>
-      2026년 8월 정부가 발표한 세제개편안에는 1세대 1주택 장기보유특별공제를 보유보다 거주 중심으로 바꾸는 내용이 들어 있다. 보도된 정부안은 2028년부터 보유 몫을 줄이고 거주 몫을 늘려, 이후에는 거주 기간에만 공제를 주는 방향이며, 공제액 상한을 새로 두는 내용도 포함됐다. 2026년 10월 현재 국회 심사 중인 <b>확정 전</b> 안이다. 통과되더라도 시행 시기와 경과 규정에 따라 이미 가진 집에 어떻게 적용될지가 달라지므로, 이 책의 계산은 현행 제도(보유 4% + 거주 4%)를 쓴다.
+      <strong>장기보유특별공제를 거주 중심으로 바꾸는 개정(2026년 12월 국회 통과)</strong>
+      2026년 8월 정부가 발표한 세제개편안에는 1세대 1주택 장기보유특별공제를 보유보다 거주 중심으로 바꾸는 내용이 들어 있다. 보도된 정부안은 2028년부터 보유 몫을 줄이고 거주 몫을 늘려, 이후에는 거주 기간에만 공제를 주는 방향이며, 공제액 상한을 새로 두는 내용도 포함됐다. 이 안은 <b>2026년 12월 2일 국회 본회의를 통과했다</b>(공포 전). 보도된 통과안은 1세대 1주택의 공제율을 2027년 양도분까지 지금처럼 보유 4% + 거주 4%로 두고, 2028년 양도분은 보유 2% + 거주 6%(공제액 한도 20억원), 2029년 양도분부터는 거주 8%만(한도 10억원)으로 바꾼다. 취학·근무·질병처럼 부득이한 사유로 이사한 경우 최대 4년을 거주로 인정하는 특례도 함께 들어갔다. 경과 규정과 세부 요건은 공포된 법률과 시행령으로 확인해야 하므로, 이 책의 계산은 2026년 현행 제도(보유 4% + 거주 4%)를 쓴다.
     </div>
   </section>
 
@@ -247,10 +245,10 @@
     <div class="sim" id="sim-sh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보유 기간의 절벽</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sh-cv"></canvas><span class="hint">아래 손잡이를 끌어 매도 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="sh-cv" role="img" aria-label="보유 기간의 절벽"></canvas><span class="hint">아래 손잡이를 끌어 매도 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sh-h"><button data-value="1" class="on">1주택(비규제에서 취득)</button><button data-value="2">2주택(비규제 집 매도)</button></div>
-          <label class="ctrl"><span>양도차익 <output id="sh-g-out"></output></span><input type="range" id="sh-g" min="1000" max="30000" step="500" value="6000"></label>
+          <label class="ctrl" for="sh-g"><span>양도차익 <output id="sh-g-out"></output></span><input type="range" id="sh-g" min="1000" max="30000" step="500" value="6000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -268,17 +266,17 @@
   <section id="heavy">
     <h2>다주택 중과와 일시적 2주택</h2>
     <p>조정대상지역에 있는 집을 다주택자가 팔면 기본세율에 2주택은 20%p, 3주택 이상은 30%p를 더한다. 이것이 <span class="term">양도세 중과</span><span class="en">(Surcharge on multi-home sales)</span>다. 중과 대상이면 장기보유특별공제도 받지 못한다. 최고세율은 45% + 30%p = 75%이고, 지방소득세 10%를 더하면 82.5%다. 차익 10억원 가운데 8억원 넘게 세금이 될 수 있다는 뜻이다.</p>
-    <p>이 중과는 여러 해 동안 한시적으로 멈춰 있었다(중과 배제 유예). 유예가 2026년 5월 9일로 끝나 <b>5월 10일 양도분부터</b> 중과가 다시 적용되고 있다. 보도에 따르면 유예 종료 직전에 급매물이 몰렸고, 종료 전에 계약을 마친 거래에 대한 경과 규정이 있었다(세부 요건은 확인 필요). 정부가 2026년 8월에 낸 세제개편안에는 2027~2028년에 중과 가산세율을 한시적으로 낮추는 내용도 들어 있다고 보도됐으나, 국회 심사 중인 <b>확정 전</b> 안이다.</p>
+    <p>이 중과는 여러 해 동안 한시적으로 멈춰 있었다(중과 배제 유예). 유예가 2026년 5월 9일로 끝나 <b>5월 10일 양도분부터</b> 중과가 다시 적용되고 있다. 보도에 따르면 유예 종료 직전에 급매물이 몰렸고, 종료 전에 계약을 마친 거래에 대한 경과 규정이 있었다(세부 요건은 확인 필요). 2026년 12월 2일 국회를 통과한 소득세법 개정(공포 전)은 조정대상지역 중과 가산세율을 한시적으로 낮춘다. 보도에 따르면 2주택은 +20%p에서 2027년 양도분 +5%p, 2028년 양도분 +10%p로, 3주택 이상은 +30%p에서 +10%p, +15%p로 내려간다. 2029년 이후는 공포된 법률로 확인한다.</p>
     <p>중과를 정확히 읽으려면 한 가지를 분명히 해야 한다. <b>중과는 "다주택자"에게 붙는 것이 아니라 "다주택자가 양도 시점에 조정대상지역에 있는 집을 팔 때" 그 집의 양도에 붙는다.</b> 2주택자라도 비규제지역의 집을 팔면 중과 없이 기본세율과 일반 장기보유특별공제(최대 30%)가 적용된다. 그리고 주택 수를 셀 때는 수도권·광역시·세종 밖의 공시가격 3억원 이하 주택처럼 중과 판정에서 빠지는 집이 있다(지방 저가주택 예외). 그래서 같은 두 채를 가진 사람도 <b>어느 집을 먼저 파느냐</b>에 따라 세금이 크게 다르다.</p>
 
     <div class="sim" id="sim-ord">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>어느 집을 먼저 팔까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ord-cv"></canvas><span class="hint">아래 막대를 누르면 그 순서를 고른다</span></div>
+        <div class="sim-view"><canvas id="ord-cv" role="img" aria-label="어느 집을 먼저 팔까"></canvas><span class="hint">아래 막대를 누르면 그 순서를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ord-o"><button data-value="AB" class="on">서울 집 먼저</button><button data-value="BA">B시 집 먼저</button></div>
-          <label class="ctrl"><span>서울 A구 집 양도가 <output id="ord-a-out"></output></span><input type="range" id="ord-a" min="8" max="40" step="0.5" value="17"></label>
-          <label class="ctrl"><span>B시 집 양도가 <output id="ord-b-out"></output></span><input type="range" id="ord-b" min="5" max="10" step="0.1" value="8"></label>
+          <label class="ctrl" for="ord-a"><span>서울 A구 집 양도가 <output id="ord-a-out"></output></span><input type="range" id="ord-a" min="8" max="40" step="0.5" value="17"></label>
+          <label class="ctrl" for="ord-b"><span>B시 집 양도가 <output id="ord-b-out"></output></span><input type="range" id="ord-b" min="5" max="10" step="0.1" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -339,7 +337,7 @@
     <div class="sim" id="sim-gi">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 재산, 상속과 증여</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gi-cv"></canvas><span class="hint">가로축 손잡이를 끌어 재산 크기를 고른다</span></div>
+        <div class="sim-view"><canvas id="gi-cv" role="img" aria-label="같은 재산, 상속과 증여"></canvas><span class="hint">가로축 손잡이를 끌어 재산 크기를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="gi-to"><button data-value="adult" class="on">성인 자녀</button><button data-value="minor">미성년 자녀</button><button data-value="spouse">배우자</button></div>
           <label class="check"><input type="checkbox" id="gi-mar"> 혼인·출산 증여공제 1억(자녀)</label>
@@ -400,7 +398,7 @@
 
     <div class="callout warn">
       <strong>제도와 수치는 해마다 바뀐다</strong>
-      이 장의 세율·공제·기한은 2026년 10월 기준이다. 양도세 다주택 중과는 2026년 5월 10일 재개됐고, 일시적 2주택 처분 기한은 2026년 10월 1일부터 바뀌었다. 2026년 8월 정부 세제개편안의 장기보유특별공제 거주 중심 전환과 중과 한시 완화, 국회에 계류된 상속세 과세 방식 개편(유산취득세 전환 등)은 모두 <b>추진 중·확정 전</b>이다. 상속·증여와 양도세는 예외 규정이 많아 한 줄 차이로 결과가 뒤집힌다. 이 장의 계산은 교육용 모델의 결과이며, 실제 세액은 국세청 홈택스·위택스 모의계산이나 세무사에게 확인한다.
+      이 장의 세율·공제·기한은 2026년 10월 기준이다. 양도세 다주택 중과는 2026년 5월 10일 재개됐고, 일시적 2주택 처분 기한은 2026년 10월 1일부터 바뀌었다. 장기보유특별공제 거주 중심 전환(2028년 양도분부터)과 중과 한시 완화(2027~2028년 양도분)는 2026년 12월 2일 국회를 통과했고(공포 전, 계산은 현행 제도), 상속세 과세 방식 개편(유산취득세 전환 등)은 <b>추진 중·확정 전</b>이다. 상속·증여와 양도세는 예외 규정이 많아 한 줄 차이로 결과가 뒤집힌다. 이 장의 계산은 교육용 모델의 결과이며, 실제 세액은 국세청 홈택스·위택스 모의계산이나 세무사에게 확인한다.
     </div>
   </section>
 
@@ -411,10 +409,10 @@
     <div class="sim" id="sim-life">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네 집 한 채의 세금 일생</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="life-cv"></canvas><span class="hint">손잡이를 끌고 기둥을 누른다</span></div>
+        <div class="sim-view"><canvas id="life-cv" role="img" aria-label="하늘네 집 한 채의 세금 일생"></canvas><span class="hint">손잡이를 끌고 기둥을 누른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="life-a"><button data-value="A">서울 A구</button><button data-value="B" class="on">경기 B시</button><button data-value="E">경기 E시</button></div>
-          <label class="ctrl"><span>연 집값 변화(가정) <output id="life-g-out"></output></span><input type="range" id="life-g" min="-3" max="8" step="0.5" value="2"></label>
+          <label class="ctrl" for="life-g"><span>연 집값 변화(가정) <output id="life-g-out"></output></span><input type="range" id="life-g" min="-3" max="8" step="0.5" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -441,7 +439,7 @@
     <ol>
       <li>양도소득세는 양도차익 → 비과세·고가주택 안분 → 장기보유특별공제 → 기본공제 250만원 → 세율 → 지방소득세(10%)의 계단으로 계산한다. 계단마다 주택 수, 보유·거주 기간, 규제지역 여부가 스위치 역할을 한다.</li>
       <li>1세대 1주택은 2년 보유(취득 당시 조정대상지역이면 2년 거주)하면 양도가 12억원까지 비과세이고, 12억원을 넘으면 (양도가 − 12억) ÷ 양도가만큼의 차익만 과세한다.</li>
-      <li>장기보유특별공제는 1주택 거주자가 보유 4% + 거주 4%로 최대 80%, 그 밖의 경우 최대 30%다. 2년 넘게 살지 않은 1주택은 80% 표를 쓰지 못한다. 거주 중심 개편안은 추진 중이다.</li>
+      <li>장기보유특별공제는 1주택 거주자가 보유 4% + 거주 4%로 최대 80%, 그 밖의 경우 최대 30%다. 2년 넘게 살지 않은 1주택은 80% 표를 쓰지 못한다. 2028년 양도분부터 거주 중심으로 바뀐다(2026년 12월 국회 통과).</li>
       <li>2026년 기준 주택을 1년 안에 팔면 70%, 2년 안에 팔면 60%의 단기 세율이다. 보유 기간 하루 차이로 세금이 수천만원 달라질 수 있다.</li>
       <li>다주택 중과(2주택 +20%p, 3주택 이상 +30%p, 최고 82.5%)는 2026년 5월 10일 양도분부터 재개됐다. 중과는 양도 시점에 조정대상지역에 있는 집을 다주택 상태로 팔 때 그 양도에 붙으므로, 비규제지역의 집을 파는 다주택자에게는 붙지 않는다. 파는 순서가 세금을 바꾼다.</li>
       <li>일시적 2주택은 새 집을 산 날부터 3년(둘 다 조정대상지역이면 2026-08-04 이후 신규취득·2026-10-01 이후 양도분부터 2년, 8월 3일까지 취득 또는 계약·계약금 지급은 3년) 안에 종전 집을 팔면 비과세를 받는다.</li>

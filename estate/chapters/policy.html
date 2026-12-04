@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -113,10 +111,10 @@
     <div class="sim" id="sim-zone">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 집, 규제지역 스위치</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="zone-cv"></canvas></div>
+        <div class="sim-view"><canvas id="zone-cv" role="img" aria-label="같은 집, 규제지역 스위치"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="zone-who"><button data-value="none" class="on">무주택</button><button data-value="first">생애최초</button><button data-value="multi">1주택자 추가 구입</button></div>
-          <label class="ctrl"><span>집값 <output id="zone-p-out"></output></span><input type="range" id="zone-p" min="3" max="50" step="0.5" value="10"></label>
+          <label class="ctrl" for="zone-p"><span>집값 <output id="zone-p-out"></output></span><input type="range" id="zone-p" min="3" max="50" step="0.5" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -143,10 +141,10 @@
     <div class="sim" id="sim-gap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>허가제가 막는 것: 갭과 실거주</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gap-cv"></canvas><span class="hint">전세가율 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="gap-cv" role="img" aria-label="허가제가 막는 것: 갭과 실거주"></canvas><span class="hint">전세가율 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 <output id="gap-p-out"></output></span><input type="range" id="gap-p" min="4" max="45" step="0.5" value="17"></label>
-          <label class="ctrl"><span>실거주 LTV <output id="gap-l-out"></output></span><input type="range" id="gap-l" min="0" max="70" step="5" value="40"></label>
+          <label class="ctrl" for="gap-p"><span>집값 <output id="gap-p-out"></output></span><input type="range" id="gap-p" min="4" max="45" step="0.5" value="17"></label>
+          <label class="ctrl" for="gap-l"><span>실거주 LTV <output id="gap-l-out"></output></span><input type="range" id="gap-l" min="0" max="70" step="5" value="40"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -158,7 +156,7 @@
       <div class="sim-note">해볼 것: ① 기본값(서울 A구 84㎡ 17억원, 전세 7억원이라 전세가율 41%, LTV 40%)에서 갭투자는 약 10억원, 실거주는 13억원이 든다. 실거주 쪽은 LTV 40%면 6억 8,000만원이지만 시가 15억원 초과 주택의 한도 4억원에 걸린다. 서울 아파트 전세가율은 2026년 1월 KB 기준 50% 아래로 내려가 있어(송파·용산·서초 40% 안팎) 갭 자체가 크다. ② 전세가율 손잡이를 70% 넘게 올린다. 갭투자에 필요한 돈이 실거주의 절반 아래로 떨어진다. 전세가율이 높은 곳일수록 갭투자가 쉬웠고, 허가제가 막는 문이 크다. ③ 전세가율을 30%대로 내린다. 갭이 커져 갭투자의 매력이 줄고, 허가제의 차이도 작아진다. (전세가율이 높을수록 세입자의 보증금 위험도 커진다는 점은 5장을 본다. 실거주 LTV는 규제지역 무주택 40%, 생애최초 70%. 주담대 한도 6억(15억 초과 4억, 25억 초과 2억)을 적용했다.)</div>
     </div>
 
-    <p>허가제는 집값을 직접 누르지 않는다. 대신 그 지역의 매수자를 "직접 살 사람"으로 좁힌다. 투자 수요가 빠지면 거래가 줄고, 매수자 가운데 대출을 크게 쓸 수 없는 사람도 빠진다. 대가도 있다. 세입자가 사는 집은 사려는 사람이 바로 들어가 살 수 없어서 팔기 어려워진다. 이 문제 때문에 2026년 5월에는 세입자가 있는 집을 무주택자가 사면 기존 임대차가 끝날 때까지 입주를 미뤄 주는 유예 특례가 나왔고, 9월에는 신청 기한을 2027년 말까지 늘리고 세입자의 계약갱신까지 기다릴 수 있게 넓히는 개정이 발표됐다(세부 조건은 확인 필요). 규제는 이렇게 부작용이 드러나면 예외가 붙으며 점점 복잡해진다.</p>
+    <p>허가제는 집값을 직접 누르지 않는다. 대신 그 지역의 매수자를 "직접 살 사람"으로 좁힌다. 투자 수요가 빠지면 거래가 줄고, 매수자 가운데 대출을 크게 쓸 수 없는 사람도 빠진다. 대가도 있다. 세입자가 사는 집은 사려는 사람이 바로 들어가 살 수 없어서 팔기 어려워진다. 이 문제 때문에 2026년 5월에는 세입자가 있는 집을 무주택자가 사면 기존 임대차가 끝날 때까지 입주를 미뤄 주는 유예 특례가 나왔고, 9월에는 신청 기한을 2027년 말까지 늘리고 세입자의 계약갱신 1회(최대 2년)까지 기다릴 수 있게 넓히는 시행령 개정이 10월 1일 시행됐다. 대상은 2026년 10월 1일 당시 임대 중이거나 전세권이 설정된 집이고, 사는 쪽은 2026년 5월 12일부터 허가 신청일까지 계속 무주택이어야 하며, 허가는 2027년 12월 31일까지 신청해야 한다. 허가 신청 전에 기존 세입자와 2년 이내로 갱신하고 그 계약이 이 기한 전에 시작되면 갱신된 계약의 종료일까지 입주를 미룰 수 있고, 그 뒤 2년을 살아야 한다(부동산 거래신고법 시행령 개정, 대통령령 제36740호, 2026년 9월 30일 공포·10월 1일 시행). 규제는 이렇게 부작용이 드러나면 예외가 붙으며 점점 복잡해진다.</p>
 
     <div class="callout buyer">
       <strong>허가구역·규제지역에서 계약하기 전에</strong>
@@ -185,10 +183,10 @@
     <div class="sim" id="sim-dem">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>살 수 있는 사람은 몇 명인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dem-cv"></canvas><span class="hint">가로축 손잡이를 끌어 집값을 고른다</span></div>
+        <div class="sim-view"><canvas id="dem-cv" role="img" aria-label="살 수 있는 사람은 몇 명인가"></canvas><span class="hint">가로축 손잡이를 끌어 집값을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>LTV <output id="dem-l-out"></output></span><input type="range" id="dem-l" min="0" max="80" step="5" value="40"></label>
-          <label class="ctrl"><span>DSR 산정 금리(스트레스 포함) <output id="dem-r-out"></output></span><input type="range" id="dem-r" min="3" max="10" step="0.25" value="7"></label>
+          <label class="ctrl" for="dem-l"><span>LTV <output id="dem-l-out"></output></span><input type="range" id="dem-l" min="0" max="80" step="5" value="40"></label>
+          <label class="ctrl" for="dem-r"><span>DSR 산정 금리(스트레스 포함) <output id="dem-r-out"></output></span><input type="range" id="dem-r" min="3" max="10" step="0.25" value="7"></label>
           <label class="check"><input type="checkbox" id="dem-cap" checked> 주담대 한도(6억·4억·2억)</label>
         </div>
       </div>
@@ -218,10 +216,10 @@
     <div class="sim" id="sim-lag">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>발표에서 입주까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lag-cv"></canvas><span class="hint">입주 세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lag-cv" role="img" aria-label="발표에서 입주까지"></canvas><span class="hint">입주 세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시장의 신뢰도 <output id="lag-c-out"></output></span><input type="range" id="lag-c" min="0" max="100" step="5" value="60"></label>
-          <label class="ctrl"><span>대책 규모(수요 대비 공급) <output id="lag-s-out"></output></span><input type="range" id="lag-s" min="0" max="10" step="0.5" value="5"></label>
+          <label class="ctrl" for="lag-c"><span>시장의 신뢰도 <output id="lag-c-out"></output></span><input type="range" id="lag-c" min="0" max="100" step="5" value="60"></label>
+          <label class="ctrl" for="lag-s"><span>대책 규모(수요 대비 공급) <output id="lag-s-out"></output></span><input type="range" id="lag-s" min="0" max="10" step="0.5" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -230,7 +228,7 @@
         <div class="stat"><span class="k">입주 직전 되돌림</span><span class="v" id="lag-o-r">—</span></div>
         <div class="stat"><span class="k">10년 뒤 효과</span><span class="v" id="lag-o-e">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(신뢰도 60%, 입주 5년 뒤)에서 발표 직후 가격 경로가 대책이 없을 때(회색 점선)보다 아래로 꺾였다가, 입주가 늦어지는 사이 다시 위로 붙는 모습을 본다. ② 입주 세로선을 9년 뒤까지 끈다. 기대가 바래면서 효과가 거의 사라졌다가 입주 때 다시 나타난다. 늦게 도착한 공급은 그때의 시장(금리, 수요)과 만나 엉뚱한 시기에 가격을 누를 수 있다. ③ 신뢰도를 0%로 내린다. 발표 효과가 사라지고 실제 입주가 시작될 때만 효과가 나타난다. 신뢰도를 100%로 올리면 발표 직후 효과가 커지지만 입주가 늦을수록 되돌림도 커진다. (교육용 모형: 대책이 없을 때 연 4% 상승 추세, 기대 효과는 연 25%씩 바래고, 입주 물량은 1년에 걸쳐 들어온다. 수요의 가격탄력성 1로 보았다. 실제 시장 데이터가 아니다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(신뢰도 60%, 입주 5년 뒤)에서 발표 직후 가격 경로가 대책이 없을 때(회색 점선)보다 아래로 꺾였다가, 입주가 늦어지는 사이 다시 위로 붙는 모습을 본다. ② 입주 세로선을 8년 뒤까지 끈다. 기대가 바래면서 효과가 거의 사라졌다가 입주 때 다시 나타난다. 늦게 도착한 공급은 그때의 시장(금리, 수요)과 만나 엉뚱한 시기에 가격을 누를 수 있다. ③ 신뢰도를 0%로 내린다. 발표 효과가 사라지고 실제 입주가 시작될 때만 효과가 나타난다. 신뢰도를 100%로 올리면 발표 직후 효과가 커지지만 입주가 늦을수록 되돌림도 커진다. (교육용 모형: 대책이 없을 때 연 4% 상승 추세, 기대 효과는 연 25%씩 바래고, 입주 물량은 1년에 걸쳐 들어온다. 수요의 가격탄력성 1로 보았다. 실제 시장 데이터가 아니다.)</div>
     </div>
 
     <p>공급 대책을 볼 때 확인할 것은 세 가지다. 언제 입주하는가(발표 연도가 아니라), 어디에 짓는가(수요가 있는 곳과 얼마나 가까운가), 얼마나 확실한가(부지 확보, 사업비, 인허가 단계). 숫자가 큰 발표일수록 이 셋을 따로 따져야 한다. "몇십만 호 공급"이라는 제목의 숫자는 대개 인허가나 착공이 아니라 '계획' 물량이고, 그 가운데 몇 년 안에 실제로 입주하는 물량은 훨씬 적다.</p>
@@ -249,10 +247,10 @@
     <div class="sim" id="sim-bal">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>두 지역 풍선 시뮬레이터</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bal-cv"></canvas><span class="hint">왼쪽 규제 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="bal-cv" role="img" aria-label="두 지역 풍선 시뮬레이터"></canvas><span class="hint">왼쪽 규제 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>대체 가능성 <output id="bal-s-out"></output></span><input type="range" id="bal-s" min="0" max="100" step="5" value="50"></label>
-          <label class="ctrl"><span>옆 지역의 크기(규제 지역 대비) <output id="bal-z-out"></output></span><input type="range" id="bal-z" min="20" max="200" step="10" value="60"></label>
+          <label class="ctrl" for="bal-s"><span>대체 가능성 <output id="bal-s-out"></output></span><input type="range" id="bal-s" min="0" max="100" step="5" value="50"></label>
+          <label class="ctrl" for="bal-z"><span>옆 지역의 크기(규제 지역 대비) <output id="bal-z-out"></output></span><input type="range" id="bal-z" min="20" max="200" step="10" value="60"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -305,11 +303,11 @@
     <div class="sim" id="sim-rent">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갱신 상한의 두 얼굴</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rent-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rent-cv" role="img" aria-label="갱신 상한의 두 얼굴"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시장 임대료 상승(2년마다) <output id="rent-m-out"></output></span><input type="range" id="rent-m" min="0" max="20" step="1" value="10"></label>
-          <label class="ctrl"><span>갱신 상한 <output id="rent-c-out"></output></span><input type="range" id="rent-c" min="0" max="20" step="1" value="5"></label>
-          <label class="ctrl"><span>집주인의 첫 가격 선반영 <output id="rent-f-out"></output></span><input type="range" id="rent-f" min="0" max="100" step="10" value="50"></label>
+          <label class="ctrl" for="rent-m"><span>시장 임대료 상승(2년마다) <output id="rent-m-out"></output></span><input type="range" id="rent-m" min="0" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="rent-c"><span>갱신 상한 <output id="rent-c-out"></output></span><input type="range" id="rent-c" min="0" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="rent-f"><span>집주인의 첫 가격 선반영 <output id="rent-f-out"></output></span><input type="range" id="rent-f" min="0" max="100" step="10" value="50"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -317,7 +315,7 @@
         <div class="stat"><span class="k">새 세입자 첫 2년 부담</span><span class="v" id="rent-o-b">—</span></div>
         <div class="stat"><span class="k">집주인 4년 수입 변화(새 계약)</span><span class="v" id="rent-o-c">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(시장 2년 10% 상승, 상한 5%, 선반영 50%)에서 상한이 있는 세입자(초록)와 없는 경우(회색)의 4년 부담을 비교한다. 이미 계약 중이던 세입자는 갱신 때 덜 낸다. ② 선반영을 100%로 올린다. 새로 계약하는 세입자의 첫 가격이 올라 4년 합계의 이득이 대부분 사라진다. ③ 시장 상승률을 0%로 내린다. 상한이 묶을 것이 없어 제도의 효과도, 선반영의 이유도 사라진다. 임대료가 빠르게 오를 때 제도의 무게가 커지고 논쟁도 커진다. (교육용 모형: 월세로 환산한 기준 임대료 월 150만원, 2년 계약 후 1회 갱신. 선반영은 집주인이 갱신 때 못 받는 몫을 첫 계약에 얹는 비율. 실제 시장 데이터가 아니다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(시장 2년 10% 상승, 상한 5%, 선반영 50%)에서 상한이 있는 세입자(초록)와 없는 경우(회색)의 4년 부담을 비교한다. 이미 계약 중이던 세입자는 갱신 때 덜 낸다. ② 선반영을 100%로 올린다. 새로 계약하는 세입자의 첫 가격이 올라 4년 합계의 이득이 모두 사라진다. ③ 시장 상승률을 0%로 내린다. 상한이 묶을 것이 없어 제도의 효과도, 선반영의 이유도 사라진다. 임대료가 빠르게 오를 때 제도의 무게가 커지고 논쟁도 커진다. (교육용 모형: 월세로 환산한 기준 임대료 월 150만원, 2년 계약 후 1회 갱신. 선반영은 집주인이 갱신 때 못 받는 몫을 첫 계약에 얹는 비율. 실제 시장 데이터가 아니다.)</div>
     </div>
 
     <p>세입자 입장에서 이 제도는 분명한 보호막이다. 아이 학교 때문에 4년을 한 집에 살 수 있다는 것은 금액으로 다 셀 수 없는 가치다. 집주인 입장에서는 계약 기간 동안 시장 가격을 따라갈 수 없고, 그만큼을 처음에 받으려 하거나 임대 대신 매도를 고민하게 된다. 정책을 설계하는 쪽은 이 두 효과의 크기를 견주어야 하고, 시장 상황에 따라 어느 쪽이 커지는지가 달라진다. 계약 기간을 3+3+3년으로 늘리는 법안이 발의된 적이 있으나 2026년 10월 기준 통과된 근거는 없다.</p>
@@ -364,7 +362,7 @@
 
     <div class="callout warn">
       <strong>제도와 수치는 해마다 바뀐다</strong>
-      이 장의 규제지역 목록, LTV·주담대 한도, 토지거래허가구역의 기간과 예외는 2026년 10월 기준이다. 규제지역은 국토교통부 고시로 수시로 지정·해제되고, 대출 규제는 금융위원회 발표 하루 만에 바뀐다. 토지거래허가구역의 2026년 말 만료 이후 연장 여부, 실거주 유예 특례의 세부 요건, 2026 세제개편안(추진 중)은 확인이 필요하다. 계약 전에는 국토교통부·금융위원회 보도자료 원문과 관할 구청, 거래 은행에서 내 거래에 적용되는 규칙을 직접 확인한다. 이 장은 정책의 작동 원리를 설명할 뿐 특정 정책이나 정부를 평가하지 않는다.
+      이 장의 규제지역 목록, LTV·주담대 한도, 토지거래허가구역의 기간과 예외는 2026년 10월 기준이다. 규제지역은 국토교통부 고시로 수시로 지정·해제되고, 대출 규제는 금융위원회 발표 하루 만에 바뀐다. 토지거래허가구역의 2026년 말 만료 이후 연장 여부(12월 결정 예정)는 확인이 필요하고, 종부세·양도세 개정은 2026년 12월 2일 국회를 통과했다(공포 전). 실거주 유예 특례는 2026년 10월 1일 시행 시행령 조문 기준이다. 계약 전에는 국토교통부·금융위원회 보도자료 원문과 관할 구청, 거래 은행에서 내 거래에 적용되는 규칙을 직접 확인한다. 이 장은 정책의 작동 원리를 설명할 뿐 특정 정책이나 정부를 평가하지 않는다.
     </div>
 
     <div class="callout pro">
@@ -380,11 +378,11 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>후보지 세 곳의 규제 지도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">자기 돈 선을 끌고, 기둥을 눌러 고른다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="후보지 세 곳의 규제 지도"></canvas><span class="hint">자기 돈 선을 끌고, 기둥을 눌러 고른다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="case-first" checked> 생애최초(LTV 70%)</label>
           <label class="check"><input type="checkbox" id="case-bz"> B시가 규제지역으로 지정된다면(가정)</label>
-          <label class="ctrl"><span>A구 집값 <output id="case-pa-out"></output></span><input type="range" id="case-pa" min="8" max="45" step="0.5" value="17"></label>
+          <label class="ctrl" for="case-pa"><span>A구 집값 <output id="case-pa-out"></output></span><input type="range" id="case-pa" min="8" max="45" step="0.5" value="17"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -393,14 +391,14 @@
         <div class="stat"><span class="k">필요한 자기 돈(취득세 포함)</span><span class="v" id="case-o-c">—</span></div>
         <div class="stat"><span class="k">바뀌는 규칙</span><span class="v" id="case-o-r" style="font-size:14px;font-family:var(--font);font-weight:500">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값에서 A구 기둥을 누른다. 17억원은 시가 15억원 초과라 주담대 한도가 4억원이다. 생애최초 LTV 70%(11억 9,000만원)도, 생애최초를 끈 LTV 40%(6억 8,000만원)도 모두 이 한도에 걸려 대출은 4억원으로 같고, 취득세 약 5,610만원까지 자기 돈이 약 13억 5,600만원 필요하다. 하늘네 자기 돈 선(2억 4,000만원)의 다섯 배가 넘는다. ② 'B시가 규제지역으로 지정된다면'을 켜고 생애최초를 끈다. B시의 필요 자기 돈이 약 1억 9,000만원에서 약 3억 8,000만원으로 두 배가 된다. 생애최초를 켜면 LTV 70%가 유지되어 그대로다. ③ A구 집값 손잡이를 15억원과 15억 5,000만원 사이에서 오간다. 한도가 6억원에서 4억원으로 꺾여 집값은 5,000만원 오르는데 필요한 자기 돈은 약 9억 5,000만원에서 약 12억원으로 2억 5,000만원 넘게 뛴다. 25억원을 넘기면 한도가 2억원으로 한 번 더 꺾이고, 40억원(2026년 서울 강남권 84㎡ 거래 수준)에서는 자기 돈이 약 39억 3,000만원이다. (규제가 정하는 대출만 보았다. 소득으로 정하는 DSR 한도, 금리, 월 상환액은 <a href="mortgage.html">9장</a>에서 따로 계산한다. 취득세는 1주택·85㎡ 이하·생애최초 감면 반영(12억원 초과는 감면 없음), 중개보수·법무비 제외. 자기 돈 기본값 2억 4,000만원은 순자산에서 비상금을 남긴 교육용 가정.)</div>
+      <div class="sim-note">해볼 것: ① 기본값에서 A구 기둥을 누른다. 17억원은 시가 15억원 초과라 주담대 한도가 4억원이다. 생애최초 LTV 70%(11억 9,000만원)도, 생애최초를 끈 LTV 40%(6억 8,000만원)도 모두 이 한도에 걸려 대출은 4억원으로 같고, 취득세 약 5,610만원까지 자기 돈이 약 13억 5,600만원 필요하다. 하늘네 자기 돈 선(2억 4,000만원)의 다섯 배가 넘는다. ② 'B시가 규제지역으로 지정된다면'을 켜고 생애최초를 끈다. B시의 필요 자기 돈이 약 1억 9,200만원에서 약 3억 8,000만원으로 두 배가 된다. 생애최초를 켜면 LTV 70%가 유지되어 그대로다. ③ A구 집값 손잡이를 15억원과 15억 5,000만원 사이에서 오간다. 한도가 6억원에서 4억원으로 꺾여 집값은 5,000만원 오르는데 필요한 자기 돈은 약 9억 5,000만원에서 약 12억원으로 2억 5,000만원 넘게 뛴다. 25억원을 넘기면 한도가 2억원으로 한 번 더 꺾이고, 40억원(2026년 서울 강남권 84㎡ 거래 수준)에서는 자기 돈이 약 39억 3,000만원이다. (규제가 정하는 대출만 보았다. 소득으로 정하는 DSR 한도, 금리, 월 상환액은 <a href="mortgage.html">9장</a>에서 따로 계산한다. 취득세는 1주택·85㎡ 이하·생애최초 감면 반영(12억원 초과는 감면 없음), 중개보수·법무비 제외. 자기 돈 기본값 2억 4,000만원은 순자산에서 비상금을 남긴 교육용 가정.)</div>
     </div>
 
     <div class="casefile">
       <div class="tag"><b>CASE 하늘네</b><span>집 노트 · 15장</span></div>
       <h4>A구는 대출과 실거주 두 겹으로 막혔고, B시는 아직 열려 있다. 그리고 "옆 동네가 오른다"의 정체</h4>
       <p><b>서울 A구.</b> 2026년 기준 서울 전역이 규제지역이자 토지거래허가구역이라 A구의 84㎡(약 17억원)를 사려면 세 가지가 동시에 걸린다. 첫째 대출이다. LTV는 무주택자 40%(6억 8,000만원), 생애최초 70%(11억 9,000만원)지만, 시가 15억원을 넘는 집은 수도권·규제지역 주담대 한도가 4억원이라 어느 쪽이든 대출은 4억원이다. 이 책의 모델로 계산하면 취득세 약 5,610만원(9억원 초과 3%, 12억원을 넘어 생애최초 감면도 없다)까지 더해 자기 돈이 약 13억 5,600만원 필요하다. 하늘네의 순자산 2억 8,000만원의 다섯 배 가까이다. 둘째, 토지거래허가를 받아야 하고 허가 후 4개월 안에 들어가 2년을 살아야 한다. 먼저 사 두고 전세를 놓은 뒤 나중에 들어가는 길(갭투자)은 막혀 있다. 셋째, 취득 당시 조정대상지역이라 나중에 팔 때 1주택 비과세를 받으려면 2년 거주가 필요하다(<a href="tradetax.html">14장</a>). 소득으로 정해지는 DSR 한도는 아직 계산하지 않았지만, 규제만으로도 A구는 지금의 하늘네에게 닿지 않는 곳이 됐다.</p>
-      <p><b>경기 B시.</b> B시는 비규제지역이다. 생애최초가 아니어도 LTV 70%가 적용되어 6억 2,000만원 집에 대출 4억 3,400만원까지, 필요한 자기 돈은 취득세를 더해 약 1억 9,200만원이다. 허가도 실거주 의무도 없고, 팔 때 비과세는 2년 보유로 충분하다. 다만 B시가 언제까지 비규제일지는 아무도 확정할 수 없다. 만약 지정되면 무주택자 LTV가 40%로 줄어 필요한 자기 돈이 약 3억 7,800만원으로 늘고(생애최초 70%는 유지), 이후 사는 집에는 2년 거주 요건이 붙는다. 태호는 "규제 지정은 그날 이후 계약분부터라, 이미 산 집의 대출이 줄지는 않는다. 대신 다음에 사는 사람의 조건이 바뀌니 그 집을 팔 때 사려는 사람이 줄 수 있다"고 설명했다.</p>
+      <p><b>경기 B시.</b> B시는 비규제지역이다. 생애최초가 아니어도 LTV 70%가 적용되어 6억 2,000만원 집에 대출 4억 3,400만원까지, 필요한 자기 돈은 취득세를 더해 약 1억 9,200만원이다. 허가도 실거주 의무도 없고, 팔 때 비과세는 2년 보유로 충분하다. 다만 B시가 언제까지 비규제일지는 아무도 확정할 수 없다. 만약 지정되면 무주택자 LTV가 40%로 줄어 필요한 자기 돈이 약 3억 8,000만원으로 늘고(생애최초 70%는 유지), 이후 사는 집에는 2년 거주 요건이 붙는다. 태호는 "규제 지정은 그날 이후 계약분부터라, 이미 산 집의 대출이 줄지는 않는다. 대신 다음에 사는 사람의 조건이 바뀌니 그 집을 팔 때 사려는 사람이 줄 수 있다"고 설명했다.</p>
       <p><b>"B시 같은 데가 오른다"의 정체.</b> 남궁현의 말은 풍선 효과의 원리다. 서울 전역과 인근 경기 지역이 묶이면 그곳에서 막힌 수요의 일부는 통근이 가능한 비규제지역으로 옮겨 간다. B시처럼 서울 도심으로 55분이면 닿는 곳은 대체 가능성이 작지 않다. 하지만 원리가 결과를 보장하지는 않는다. 옮겨 오는 수요의 크기는 B시의 크기, 서울과의 대체 가능성, 같은 시기의 입주 물량(<a href="supply.html">4장</a>)과 금리에 따라 달라지고, 옆 지역 가격이 크게 오르면 그 지역도 규제지역으로 지정될 수 있다. 태호는 남궁현에게도, 하늘네에게도 같은 말을 했다. "풍선 효과는 방향을 알려 줄 뿐 크기와 시기는 알려 주지 않습니다. 그걸로 사고팔 시점을 정하는 건 전망에 돈을 거는 겁니다."</p>
       <div class="clue"><div><b>이 장에서 정한 것</b>A구는 규제(15억 초과라 대출 한도 4억, 허가·2년 실거주, 비과세 거주 요건) 때문에 지금 하늘네의 자금으로는 후보에서 사실상 빠진다. B시와 E시는 비규제라 규제가 정하는 필요 자기 돈은 각각 약 1억 9,200만원, 약 1억 5,000만원이다.</div><div><b>아직 남은 문제</b>B시 집값이 오르는 이야기들(풍선 효과, 반등 기사)은 실제 숫자로 무엇을 말하는가? 지수와 실거래가는 왜 다르게 움직이는가?</div><div><b>다음 단계</b>16장: 태호가 보여 준 C아파트 실거래가와 호가, "B시 집값 반등" 기사의 숫자를 거래량과 중위값으로 다시 계산한다.</div></div>
     </div>

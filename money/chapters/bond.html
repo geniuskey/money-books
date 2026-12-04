@@ -35,8 +35,6 @@
   figure.diagram.compact svg { max-width: 560px; margin: 0 auto; }
   .table-wrap table.wide-t { min-width: 600px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -115,11 +113,11 @@
     <div class="sim" id="sim-cf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>현금흐름 타임라인: 미래의 돈을 지금으로 끌어오기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cf-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cf-cv" role="img" aria-label="현금흐름 타임라인: 미래의 돈을 지금으로 끌어오기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>표면금리 <output id="cf-c-out"></output></span><input type="range" id="cf-c" min="0" max="8" step="0.5" value="3"></label>
-          <label class="ctrl"><span>시장금리(할인율) <output id="cf-y-out"></output></span><input type="range" id="cf-y" min="0" max="10" step="0.25" value="4"></label>
-          <label class="ctrl"><span>만기 <output id="cf-n-out"></output></span><input type="range" id="cf-n" min="1" max="30" step="1" value="5"></label>
+          <label class="ctrl" for="cf-c"><span>표면금리 <output id="cf-c-out"></output></span><input type="range" id="cf-c" min="0" max="8" step="0.5" value="3"></label>
+          <label class="ctrl" for="cf-y"><span>시장금리(할인율) <output id="cf-y-out"></output></span><input type="range" id="cf-y" min="0" max="10" step="0.25" value="4"></label>
+          <label class="ctrl" for="cf-n"><span>만기 <output id="cf-n-out"></output></span><input type="range" id="cf-n" min="1" max="30" step="1" value="5"></label>
           <div class="btn-row"><button class="btn" id="cf-re">할인 다시 보기</button></div>
         </div>
       </div>
@@ -143,7 +141,7 @@
     <div class="sim" id="sim-ss">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리–가격 시소: 만기가 길수록 팔이 길다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ss-cv"></canvas><span class="hint">왼쪽 끝을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ss-cv" role="img" aria-label="금리–가격 시소: 만기가 길수록 팔이 길다"></canvas><span class="hint">왼쪽 끝을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>내 채권의 만기(표면금리 3%)</span>
             <div class="seg" id="ss-n"><button data-value="1">1년</button><button data-value="5">5년</button><button data-value="10" class="on">10년</button><button data-value="30">30년</button></div></div>
@@ -174,10 +172,10 @@
     <div class="sim" id="sim-yt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>값을 끌면 만기수익률이 풀린다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="yt-cv"></canvas><span class="hint">가격 막대를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="yt-cv" role="img" aria-label="값을 끌면 만기수익률이 풀린다"></canvas><span class="hint">가격 막대를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>표면금리 <output id="yt-c-out"></output></span><input type="range" id="yt-c" min="0" max="8" step="0.5" value="3"></label>
-          <label class="ctrl"><span>남은 만기 <output id="yt-n-out"></output></span><input type="range" id="yt-n" min="1" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="yt-c"><span>표면금리 <output id="yt-c-out"></output></span><input type="range" id="yt-c" min="0" max="8" step="0.5" value="3"></label>
+          <label class="ctrl" for="yt-n"><span>남은 만기 <output id="yt-n-out"></output></span><input type="range" id="yt-n" min="1" max="20" step="1" value="5"></label>
           <div class="btn-row"><button class="btn" id="yt-re">액면가로</button></div>
         </div>
       </div>
@@ -205,9 +203,9 @@
     <div class="sim" id="sim-pp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>만기가 다가오면 값이 액면가로 모인다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pp-cv"></canvas><span class="hint">시간 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="pp-cv" role="img" aria-label="만기가 다가오면 값이 액면가로 모인다"></canvas><span class="hint">시간 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시장금리(그대로 유지) <output id="pp-y-out"></output></span><input type="range" id="pp-y" min="1" max="6" step="0.25" value="3"></label>
+          <label class="ctrl" for="pp-y"><span>시장금리(그대로 유지) <output id="pp-y-out"></output></span><input type="range" id="pp-y" min="1" max="6" step="0.25" value="3"></label>
           <div class="btn-row"><button class="btn primary" id="pp-go">10년 재생</button></div>
         </div>
       </div>
@@ -231,10 +229,10 @@
     <div class="sim" id="sim-fc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>듀레이션 받침점: 현재가치의 무게중심 찾기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fc-cv"></canvas><span class="hint">받침점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="fc-cv" role="img" aria-label="듀레이션 받침점: 현재가치의 무게중심 찾기"></canvas><span class="hint">받침점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>표면금리 <output id="fc-c-out"></output></span><input type="range" id="fc-c" min="0" max="10" step="0.5" value="3"></label>
-          <label class="ctrl"><span>만기 <output id="fc-n-out"></output></span><input type="range" id="fc-n" min="1" max="30" step="1" value="10"></label>
+          <label class="ctrl" for="fc-c"><span>표면금리 <output id="fc-c-out"></output></span><input type="range" id="fc-c" min="0" max="10" step="0.5" value="3"></label>
+          <label class="ctrl" for="fc-n"><span>만기 <output id="fc-n-out"></output></span><input type="range" id="fc-n" min="1" max="30" step="1" value="10"></label>
           <div class="btn-row"><button class="btn primary" id="fc-go">균형점 찾기</button></div>
         </div>
       </div>
@@ -258,7 +256,7 @@
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리–가격 곡선과 듀레이션 접선</h3></div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>1년</span><span><i style="background:var(--accent)"></i>5년</span><span><i style="background:var(--accent-2)"></i>10년</span><span><i style="background:var(--bad)"></i>30년</span><span>(모두 표면금리 3%)</span></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rp-cv"></canvas><span class="hint">곡선 위 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="rp-cv" role="img" aria-label="금리–가격 곡선과 듀레이션 접선"></canvas><span class="hint">곡선 위 점을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>접선을 그을 채권</span>
             <div class="seg" id="rp-f"><button data-value="1">1년</button><button data-value="5">5년</button><button data-value="10" class="on">10년</button><button data-value="30">30년</button></div></div>
@@ -291,9 +289,9 @@
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가격 손실과 재투자 이익의 줄다리기</h3></div>
       <div class="legend"><span><i style="background:var(--bad)"></i>금리가 오른 경우(내리면 초록)</span><span><i style="background:var(--text-faint)"></i>같은 폭 반대 방향(점선)</span><span><i style="background:var(--accent-2)"></i>듀레이션</span></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hz-cv"></canvas><span class="hint">시간 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="hz-cv" role="img" aria-label="가격 손실과 재투자 이익의 줄다리기"></canvas><span class="hint">시간 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>산 직후 금리 변화 <output id="hz-d-out"></output></span><input type="range" id="hz-d" min="-3" max="3" step="0.25" value="2"></label>
+          <label class="ctrl" for="hz-d"><span>산 직후 금리 변화 <output id="hz-d-out"></output></span><input type="range" id="hz-d" min="-3" max="3" step="0.25" value="2"></label>
           <div class="ctrl"><span>채권 만기</span>
             <div class="seg" id="hz-n"><button data-value="5">5년</button><button data-value="10" class="on">10년</button><button data-value="30">30년</button></div></div>
           <div class="btn-row"><button class="btn primary" id="hz-go">시간 재생</button></div>
@@ -341,11 +339,11 @@
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>회사채 100개를 10년 굴리기: 스프레드 대 부도</h3></div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>국채 3%(점선)</span><span><i style="background:var(--accent-2)"></i>회사채 기대값</span><span><i style="background:var(--accent)"></i>이번 실험</span><span><i style="background:var(--bad)"></i>부도(채운 몫 = 회수율)</span></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cr-cv" role="img" aria-label="회사채 100개를 10년 굴리기: 스프레드 대 부도"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>스프레드(국채 3% 위에) <output id="cr-s-out"></output></span><input type="range" id="cr-s" min="0" max="8" step="0.25" value="2"></label>
-          <label class="ctrl"><span>연 부도 확률 <output id="cr-p-out"></output></span><input type="range" id="cr-p" min="0" max="10" step="0.25" value="2"></label>
-          <label class="ctrl"><span>회수율 <output id="cr-r-out"></output></span><input type="range" id="cr-r" min="0" max="80" step="5" value="40"></label>
+          <label class="ctrl" for="cr-s"><span>스프레드(국채 3% 위에) <output id="cr-s-out"></output></span><input type="range" id="cr-s" min="0" max="8" step="0.25" value="2"></label>
+          <label class="ctrl" for="cr-p"><span>연 부도 확률 <output id="cr-p-out"></output></span><input type="range" id="cr-p" min="0" max="10" step="0.25" value="2"></label>
+          <label class="ctrl" for="cr-r"><span>회수율 <output id="cr-r-out"></output></span><input type="range" id="cr-r" min="0" max="80" step="5" value="40"></label>
           <div class="btn-row"><button class="btn primary" id="cr-go">10년 굴리기</button><button class="btn" id="cr-re">처음으로</button></div>
         </div>
       </div>
@@ -372,7 +370,7 @@
     <div class="sim" id="sim-yc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>수익률 곡선 끌기: 정상, 평탄, 역전</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="yc-cv"></canvas><span class="hint">점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="yc-cv" role="img" aria-label="수익률 곡선 끌기: 정상, 평탄, 역전"></canvas><span class="hint">점을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>모양 예시</span>
             <div class="seg" id="yc-p"><button data-value="normal" class="on">정상</button><button data-value="flat">평탄</button><button data-value="inv">역전</button></div></div>
@@ -398,10 +396,10 @@
     <div class="sim" id="sim-sb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상관계수가 바꾸는 분산 효과</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sb-cv" role="img" aria-label="상관계수가 바꾸는 분산 효과"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주식–채권 상관계수 <output id="sb-r-out"></output></span><input type="range" id="sb-r" min="-0.8" max="0.8" step="0.05" value="0.1"></label>
-          <label class="ctrl"><span>채권 비중 <output id="sb-w-out"></output></span><input type="range" id="sb-w" min="0" max="100" step="5" value="40"></label>
+          <label class="ctrl" for="sb-r"><span>주식–채권 상관계수 <output id="sb-r-out"></output></span><input type="range" id="sb-r" min="-0.8" max="0.8" step="0.05" value="0.1"></label>
+          <label class="ctrl" for="sb-w"><span>채권 비중 <output id="sb-w-out"></output></span><input type="range" id="sb-w" min="0" max="100" step="5" value="40"></label>
         </div>
       </div>
       <div class="sim-readout">

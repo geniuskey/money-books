@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -46,7 +44,7 @@
       <li>재산세의 계산 흐름(과세표준, 누진세율, 1주택 특례세율, 도시지역분, 지방교육세)을 따라 세액을 구한다.</li>
       <li>종합부동산세의 계산 흐름(공제, 공정시장가액비율, 세율, 재산세 중복분 공제, 고령자·장기보유 공제, 농어촌특별세)을 따라 세액을 구한다.</li>
       <li>공시가격이 오를 때 누진 구조 때문에 세금이 더 빠르게 오르는 이유와, 1주택·다주택·부부 공동명의의 차이를 계산한다.</li>
-      <li>재산세(7월·9월)와 종부세(12월)의 납부 시기와, 2026 세제개편안(추진 중, 확정 전)이 바꾸려는 것을 구분한다.</li>
+      <li>재산세(7월·9월)와 종부세(12월)의 납부 시기와, 2026년 12월 국회를 통과한 종부세 개정(2027년분부터)이 바꾸는 것을 구분한다.</li>
     </ul>
   </header>
 
@@ -100,9 +98,9 @@
     <div class="sim" id="sim-pub">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시세에서 과세표준까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pub-cv"></canvas><span class="hint">맨 위 막대 끝 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="pub-cv" role="img" aria-label="시세에서 과세표준까지"></canvas><span class="hint">맨 위 막대 끝 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>현실화율 <output id="pub-r-out"></output></span><input type="range" id="pub-r" min="50" max="90" step="1" value="69"></label>
+          <label class="ctrl" for="pub-r"><span>현실화율 <output id="pub-r-out"></output></span><input type="range" id="pub-r" min="50" max="90" step="1" value="69"></label>
           <div class="seg" id="pub-h"><button data-value="1" class="on">1세대 1주택</button><button data-value="n">다주택</button></div>
         </div>
       </div>
@@ -137,7 +135,7 @@
     <div class="sim" id="sim-prop">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>재산세 누진 계단</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="prop-cv"></canvas><span class="hint">가로축 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="prop-cv" role="img" aria-label="재산세 누진 계단"></canvas><span class="hint">가로축 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="prop-one" checked> 1세대 1주택(공정시장가액비율 43~45%, 특례세율)</label>
           <label class="check"><input type="checkbox" id="prop-city" checked> 도시지역분 포함</label>
@@ -169,10 +167,10 @@
     <div class="sim" id="sim-steps">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보유세가 만들어지는 계단(1세대 1주택)</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="steps-cv"></canvas><span class="hint">맨 위 막대 끝을 끌어 공시가격을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="steps-cv" role="img" aria-label="보유세가 만들어지는 계단(1세대 1주택)"></canvas><span class="hint">맨 위 막대 끝을 끌어 공시가격을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>나이 <output id="steps-a-out"></output></span><input type="range" id="steps-a" min="30" max="80" step="1" value="45"></label>
-          <label class="ctrl"><span>보유 기간 <output id="steps-y-out"></output></span><input type="range" id="steps-y" min="0" max="20" step="1" value="3"></label>
+          <label class="ctrl" for="steps-a"><span>나이 <output id="steps-a-out"></output></span><input type="range" id="steps-a" min="30" max="80" step="1" value="45"></label>
+          <label class="ctrl" for="steps-y"><span>보유 기간 <output id="steps-y-out"></output></span><input type="range" id="steps-y" min="0" max="20" step="1" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -225,7 +223,7 @@
         <text x="182" y="284" text-anchor="middle" class="lbl-dim">최대 80%</text>
         <text x="296" y="272" text-anchor="middle" class="lbl">없음</text>
         <text x="398" y="272" text-anchor="middle" class="lbl">없음</text>
-        <text x="230" y="320" text-anchor="middle" class="lbl-dim">2026년 기준 현행. 세제개편안(추진 중)이 바꾸려는 줄이 있다</text>
+        <text x="230" y="320" text-anchor="middle" class="lbl-dim">2026년 기준 현행. 2027년분부터 바뀌는 줄이 있다(12월 국회 통과)</text>
       </svg>
       <figcaption><b>그림 2. 주택 수에 따른 보유세 규칙(2026년 기준).</b> 1세대 1주택은 다섯 줄 모두에서 혜택을 받는다. 2주택은 혜택이 사라지고, 3주택 이상은 종부세 세율까지 무거워진다. 일시적 2주택, 상속주택, 지방 저가주택 등은 주택 수 계산에서 빼 주는 특례가 있는데, 이 책의 엔진은 이를 생략했다. 주택 수 특례는 <a href="tradetax.html">14장</a>에서 양도세와 함께 다룬다.</figcaption>
     </figure>
@@ -235,10 +233,10 @@
     <div class="sim" id="sim-curve">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공시가격이 오르면 세금은 얼마나 빨리 오르나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="curve-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="curve-cv" role="img" aria-label="공시가격이 오르면 세금은 얼마나 빨리 오르나"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="curve-h"><button data-value="1">1주택</button><button data-value="2" class="on">2주택</button><button data-value="3">3주택</button></div>
-          <label class="ctrl"><span>공시가격 상승률 <output id="curve-g-out"></output></span><input type="range" id="curve-g" min="5" max="30" step="5" value="10"></label>
+          <label class="ctrl" for="curve-g"><span>공시가격 상승률 <output id="curve-g-out"></output></span><input type="range" id="curve-g" min="5" max="30" step="5" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -265,10 +263,10 @@
     <div class="sim" id="sim-joint">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>단독명의 vs 부부 공동명의(1주택 종부세)</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="joint-cv"></canvas><span class="hint">세로선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="joint-cv" role="img" aria-label="단독명의 vs 부부 공동명의(1주택 종부세)"></canvas><span class="hint">세로선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>나이(납세자) <output id="joint-a-out"></output></span><input type="range" id="joint-a" min="30" max="80" step="1" value="45"></label>
-          <label class="ctrl"><span>보유 기간 <output id="joint-y-out"></output></span><input type="range" id="joint-y" min="0" max="20" step="1" value="3"></label>
+          <label class="ctrl" for="joint-a"><span>나이(납세자) <output id="joint-a-out"></output></span><input type="range" id="joint-a" min="30" max="80" step="1" value="45"></label>
+          <label class="ctrl" for="joint-y"><span>보유 기간 <output id="joint-y-out"></output></span><input type="range" id="joint-y" min="0" max="20" step="1" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -348,11 +346,11 @@
       </table>
     </div>
 
-    <p>2026년 9월 1일 정부가 낸 <b>2026 세제개편안</b>에는 종부세를 바꾸는 내용이 들어 있다. 종부세 공정시장가액비율을 60%에서 70~80%로 올리고, 실거주 1주택자의 공제를 14억원으로 높이며, 세율 체계를 고치는 방향이다. 이 안은 2026년 10월 현재 국회에서 심사 중으로 <b>추진 중이며 확정되지 않았다</b>. 국회 논의에서 숫자와 적용 시기가 바뀔 수 있으므로 이 책의 계산은 현행 제도로만 했다. 방향만 말하면, 공정시장가액비율이 오르면 종부세를 내는 사람의 과세표준이 커지고, 실거주 1주택 공제가 오르면 그 공제선 아래에 있는 1주택자는 종부세에서 빠진다. 누가 얼마나 영향을 받는지는 확정안이 나온 뒤 계산해야 한다.</p>
+    <p>2026년 9월 1일 정부가 낸 <b>2026 세제개편안</b>에는 종부세를 바꾸는 내용이 들어 있다. 종부세 공정시장가액비율을 60%에서 70~80%로 올리고, 실거주 1주택자의 공제를 14억원으로 높이며, 세율 체계를 고치는 방향이다. 이 안은 국회 심사를 거쳐 <b>2026년 12월 2일 본회의를 통과했다</b>(공포 전). 통과된 내용은 정부안과 조금 다르다. 2027년분부터 단독명의 1세대 1주택자는 공시가격 14억원까지 실거주 여부와 상관없이 공제를 받고, 14억원을 넘는 집은 실거주면 14억원, 실거주가 아니면 지금처럼 12억원을 공제한다(정부가 처음 낸 비거주 9억원안은 빠졌다). 3주택 이상 중과세율은 없애고 2028년분부터 주택 수와 상관없는 과세표준 구간별 단일세율로 바꾸며, 세부담 상한을 200%로 올리려던 계획은 철회됐다. 공정시장가액비율은 시행령으로 정하는 값이라 2027년 초 시행령 개정을 따로 확인해야 한다. 이 장의 계산은 2026년분 현행 제도로 했다. 방향만 말하면, 공정시장가액비율이 오르면 종부세를 내는 사람의 과세표준이 커지고, 실거주 1주택 공제가 오르면 그 공제선 아래에 있는 1주택자는 종부세에서 빠진다. 누가 얼마나 영향을 받는지는 확정안이 나온 뒤 계산해야 한다.</p>
 
     <div class="callout warn">
       <strong>제도와 수치는 해마다 바뀐다</strong>
-      보유세는 공시가격(현실화율), 공정시장가액비율, 세율, 공제, 특례 기한이 거의 해마다 조정되는 세금이다. 2026년에도 종부세 개편을 담은 세제개편안과 재산세 1주택 특례를 연장하는 지방세제 개편안이 국회에 올라가 있다(둘 다 확정 전). 이 장의 계산은 교육용 단순화다. 재산세 세부담 상한, 종부세의 재산세 중복분 공제 산식(근사), 일시적 2주택·상속주택·지방 저가주택 특례, 임대주택 합산 배제 등을 생략하거나 근사했다. 실제 세액은 위택스·홈택스의 고지서와 모의계산, 또는 세무 전문가에게 확인한다.
+      보유세는 공시가격(현실화율), 공정시장가액비율, 세율, 공제, 특례 기한이 거의 해마다 조정되는 세금이다. 2026년에도 종부세 개편이 12월 2일 국회를 통과했고(공포 전, 2027년분부터), 재산세 1주택 특례를 연장하는 지방세제 개편안은 확인이 필요하다. 이 장의 계산은 교육용 단순화다. 재산세 세부담 상한, 종부세의 재산세 중복분 공제 산식(근사), 일시적 2주택·상속주택·지방 저가주택 특례, 임대주택 합산 배제 등을 생략하거나 근사했다. 실제 세액은 위택스·홈택스의 고지서와 모의계산, 또는 세무 전문가에게 확인한다.
     </div>
   </section>
 
@@ -363,11 +361,11 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네와 남궁현의 10년 보유세</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">세로선 위 손잡이로 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="하늘네와 남궁현의 10년 보유세"></canvas><span class="hint">세로선 위 손잡이로 해를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>공시가격 연 변화 <output id="case-g-out"></output></span><input type="range" id="case-g" min="-5" max="10" step="1" value="0"></label>
-          <label class="ctrl"><span>남궁현 A구 집 시세(가정) <output id="case-a-out"></output></span><input type="range" id="case-a" min="8" max="50" step="0.5" value="17"></label>
-          <label class="ctrl"><span>현실화율 <output id="case-r-out"></output></span><input type="range" id="case-r" min="60" max="85" step="1" value="69"></label>
+          <label class="ctrl" for="case-g"><span>공시가격 연 변화 <output id="case-g-out"></output></span><input type="range" id="case-g" min="-5" max="10" step="1" value="0"></label>
+          <label class="ctrl" for="case-a"><span>남궁현 A구 집 시세(가정) <output id="case-a-out"></output></span><input type="range" id="case-a" min="8" max="50" step="0.5" value="17"></label>
+          <label class="ctrl" for="case-r"><span>현실화율 <output id="case-r-out"></output></span><input type="range" id="case-r" min="60" max="85" step="1" value="69"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -397,7 +395,7 @@
       <li>종부세는 (공시가격 합 − 9억, 1세대 1주택 12억) × 60%에 0.5~2.7%(3주택 이상 중과 최고 5.0%)를 매기고, 재산세 중복분과 1주택 고령자·장기보유 공제(최대 80%)를 빼고 농특세 20%를 더한다.</li>
       <li>공제와 누진세율 때문에 공시가격이 오르면 보유세는 그보다 빠르게 오른다. 다주택일수록, 공제선 바로 위일수록 그 속도가 빠르다.</li>
       <li>부부 공동명의 1주택은 종부세 공제를 각자 9억원씩 받고, 필요하면 1주택 방식(12억 + 세액공제)을 신청해 고를 수 있다. 재산세는 명의와 무관하다.</li>
-      <li>2026 세제개편안(종부세 공정시장가액비율 70~80%, 실거주 1주택 공제 14억 등)은 추진 중이며 확정 전이다.</li>
+      <li>2026년 12월 2일 국회를 통과한 종부세 개정(공포 전): 2027년분부터 1주택 공제 14억원(공시 14억원 초과 비거주는 12억원), 2028년분부터 주택 수 중과 폐지·단일세율. 공정시장가액비율은 시행령 확인이 필요하다.</li>
     </ol>
   </section>
 
@@ -442,7 +440,7 @@
           <button class="opt">2025년에 폐지된 옛 제도다</button>
           <button class="opt" data-correct>2026 세제개편안에 담긴 내용으로 국회 심사 중이며 확정되지 않았다</button>
         </div>
-        <div class="quiz-exp">2026-09-01 정부가 발표한 세제개편안의 종부세 개편 방향이다. 국회 심사를 거치며 숫자와 시기가 바뀔 수 있어 이 책은 '추진 중, 확정 전'으로만 다루고, 계산은 현행 제도(공정시장가액비율 60%, 1주택 공제 12억원)로 한다.</div>
+        <div class="quiz-exp">2026-09-01 정부가 발표한 세제개편안의 종부세 개편 방향이다. 국회 심사를 거치며 숫자와 시기가 바뀔 수 있어 이 책은 '추진 중, 확정 전'으로만 다루고, 계산은 현행 제도(공정시장가액비율 60%, 1주택 공제 12억원)로 한다. 이후 2026년 12월 2일 국회가 1주택 공제 14억원(공시 14억원 초과 비거주는 12억원, 2027년분부터)을 담은 개정안을 통과시켰다.</div>
       </div>
     </div>
   </section>

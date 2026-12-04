@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -97,10 +95,10 @@
     <div class="sim" id="sim-cr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>어디서부터 공제가 늘지 않나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cr-cv" role="img" aria-label="어디서부터 공제가 늘지 않나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연금저축 납입 <output id="cr-s-out"></output></span><input type="range" id="cr-s" min="0" max="1200" step="10" value="300"></label>
-          <label class="ctrl"><span>IRP 납입 <output id="cr-i-out"></output></span><input type="range" id="cr-i" min="0" max="1200" step="10" value="0"></label>
+          <label class="ctrl" for="cr-s"><span>연금저축 납입 <output id="cr-s-out"></output></span><input type="range" id="cr-s" min="0" max="1200" step="10" value="300"></label>
+          <label class="ctrl" for="cr-i"><span>IRP 납입 <output id="cr-i-out"></output></span><input type="range" id="cr-i" min="0" max="1200" step="10" value="0"></label>
           <div class="seg" id="cr-g"><button data-value="low" class="on">총급여 기준 이하</button><button data-value="high">기준 초과</button></div>
         </div>
       </div>
@@ -124,7 +122,7 @@
     <div class="sim" id="sim-cap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다온의 연금 공제는 어디서 멈추나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cap-cv"></canvas><span class="hint">손잡이를 끌어 납입액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="cap-cv" role="img" aria-label="다온의 연금 공제는 어디서 멈추나"></canvas><span class="hint">손잡이를 끌어 납입액을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="cap-m"><button data-value="ye">연말정산만</button><button data-value="all" class="on">5월 신고까지 한 해 전체</button></div>
         </div>
@@ -164,10 +162,10 @@
     <div class="sim" id="sim-def">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연금계좌 vs 일반 계좌, 세후로</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="def-cv"></canvas><span class="hint">손잡이를 끌어 기간을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="def-cv" role="img" aria-label="연금계좌 vs 일반 계좌, 세후로"></canvas><span class="hint">손잡이를 끌어 기간을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>해마다 넣는 돈 <output id="def-a-out"></output></span><input type="range" id="def-a" min="100" max="900" step="10" value="600"></label>
-          <label class="ctrl"><span>연 수익률(가정) <output id="def-r-out"></output></span><input type="range" id="def-r" min="0" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="def-a"><span>해마다 넣는 돈 <output id="def-a-out"></output></span><input type="range" id="def-a" min="100" max="900" step="10" value="600"></label>
+          <label class="ctrl" for="def-r"><span>연 수익률(가정) <output id="def-r-out"></output></span><input type="range" id="def-r" min="0" max="8" step="0.5" value="4"></label>
           <div class="seg" id="def-m"><button data-value="annuity" class="on">55세 이후 연금으로</button><button data-value="early">중간에 꺼냄</button></div>
           <div class="seg" id="def-g"><button data-value="taxed" class="on">일반 계좌: 수익에 해마다 과세</button><button data-value="free">일반 계좌: 차익 비과세 상품</button></div>
         </div>
@@ -218,9 +216,9 @@
     <div class="sim" id="sim-sep">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>1원 넘으면 전체가 바뀐다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sep-cv"></canvas><span class="hint">손잡이를 끌어 수령액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="sep-cv" role="img" aria-label="1원 넘으면 전체가 바뀐다"></canvas><span class="hint">손잡이를 끌어 수령액을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>다른 소득의 과세표준 <output id="sep-o-out"></output></span><input type="range" id="sep-o" min="0" max="1" step="0.02" value="0.2"></label>
+          <label class="ctrl" for="sep-o"><span>다른 소득의 과세표준 <output id="sep-o-out"></output></span><input type="range" id="sep-o" min="0" max="1" step="0.02" value="0.2"></label>
           <div class="seg" id="sep-a"><button data-value="60" class="on">70세 미만</button><button data-value="75">70~79세</button><button data-value="85">80세 이상</button></div>
           <label class="check"><input type="checkbox" id="sep-l"> 종신형 계약</label>
         </div>
@@ -243,10 +241,10 @@
     <div class="sim" id="sim-lim">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연금수령한도와 분리과세 기준선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lim-cv"></canvas><span class="hint">선을 위아래로 끌어 연 인출액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="lim-cv" role="img" aria-label="연금수령한도와 분리과세 기준선"></canvas><span class="hint">선을 위아래로 끌어 연 인출액을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>수령 시작 때 평가액 <output id="lim-v-out"></output></span><input type="range" id="lim-v" min="0.5" max="5" step="0.1" value="2"></label>
-          <label class="ctrl"><span>연 수익률(가정) <output id="lim-r-out"></output></span><input type="range" id="lim-r" min="0" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="lim-v"><span>수령 시작 때 평가액 <output id="lim-v-out"></output></span><input type="range" id="lim-v" min="0.5" max="5" step="0.1" value="2"></label>
+          <label class="ctrl" for="lim-r"><span>연 수익률(가정) <output id="lim-r-out"></output></span><input type="range" id="lim-r" min="0" max="6" step="0.5" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">

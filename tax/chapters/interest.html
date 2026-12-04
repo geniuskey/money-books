@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -67,10 +65,10 @@
     <div class="sim" id="sim-wh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세후 이자와 세후 금리</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wh-cv"></canvas><span class="hint">손잡이를 끌어 금리를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="wh-cv" role="img" aria-label="세후 이자와 세후 금리"></canvas><span class="hint">손잡이를 끌어 금리를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>예금 원금 <output id="wh-p-out"></output></span><input type="range" id="wh-p" min="0.1" max="10" step="0.1" value="0.3"></label>
-          <label class="ctrl"><span>예치 기간 <output id="wh-y-out"></output></span><input type="range" id="wh-y" min="1" max="3" step="1" value="1"></label>
+          <label class="ctrl" for="wh-p"><span>예금 원금 <output id="wh-p-out"></output></span><input type="range" id="wh-p" min="0.1" max="10" step="0.1" value="0.3"></label>
+          <label class="ctrl" for="wh-y"><span>예치 기간 <output id="wh-y-out"></output></span><input type="range" id="wh-y" min="1" max="3" step="1" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -144,9 +142,9 @@
     <div class="sim" id="sim-th">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준금액 위는 절벽이 아니라 경사</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="th-cv"></canvas><span class="hint">손잡이를 끌어 금융소득을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="th-cv" role="img" aria-label="기준금액 위는 절벽이 아니라 경사"></canvas><span class="hint">손잡이를 끌어 금융소득을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>다른 소득의 과세표준 <output id="th-o-out"></output></span><input type="range" id="th-o" min="0" max="3" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="th-o"><span>다른 소득의 과세표준 <output id="th-o-out"></output></span><input type="range" id="th-o" min="0" max="3" step="0.05" value="0.5"></label>
           <div class="seg" id="th-k"><button data-value="interest" class="on">전부 이자</button><button data-value="dividend">전부 국내 배당</button></div>
         </div>
       </div>
@@ -170,9 +168,9 @@
     <div class="sim" id="sim-oth">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 금융소득, 다른 추가 세금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="oth-cv"></canvas><span class="hint">손잡이를 끌어 다른 소득을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="oth-cv" role="img" aria-label="같은 금융소득, 다른 추가 세금"></canvas><span class="hint">손잡이를 끌어 다른 소득을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한 해 금융소득 <output id="oth-f-out"></output></span><input type="range" id="oth-f" min="0.1" max="3" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="oth-f"><span>한 해 금융소득 <output id="oth-f-out"></output></span><input type="range" id="oth-f" min="0.1" max="3" step="0.05" value="0.5"></label>
           <div class="seg" id="oth-k"><button data-value="interest" class="on">전부 이자</button><button data-value="dividend">전부 국내 배당</button></div>
         </div>
       </div>
@@ -282,9 +280,9 @@
     <div class="sim" id="sim-hd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>분리과세를 신청하면 얼마가 달라지나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hd-cv"></canvas><span class="hint">손잡이를 끌어 배당 금액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="hd-cv" role="img" aria-label="분리과세를 신청하면 얼마가 달라지나"></canvas><span class="hint">손잡이를 끌어 배당 금액을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>다른 소득의 과세표준 <output id="hd-o-out"></output></span><input type="range" id="hd-o" min="0" max="5" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="hd-o"><span>다른 소득의 과세표준 <output id="hd-o-out"></output></span><input type="range" id="hd-o" min="0" max="5" step="0.1" value="1.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -307,11 +305,11 @@
     <div class="sim" id="sim-mat">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>만기를 몰면 넘고, 나누면 지킨다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mat-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mat-cv" role="img" aria-label="만기를 몰면 넘고, 나누면 지킨다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>예금 원금 <output id="mat-p-out"></output></span><input type="range" id="mat-p" min="1" max="10" step="0.1" value="3.1"></label>
-          <label class="ctrl"><span>금리 <output id="mat-r-out"></output></span><input type="range" id="mat-r" min="2" max="7" step="0.1" value="4"></label>
-          <label class="ctrl"><span>다른 소득의 과세표준 <output id="mat-o-out"></output></span><input type="range" id="mat-o" min="0" max="1" step="0.05" value="0.15"></label>
+          <label class="ctrl" for="mat-p"><span>예금 원금 <output id="mat-p-out"></output></span><input type="range" id="mat-p" min="1" max="10" step="0.1" value="3.1"></label>
+          <label class="ctrl" for="mat-r"><span>금리 <output id="mat-r-out"></output></span><input type="range" id="mat-r" min="2" max="7" step="0.1" value="4"></label>
+          <label class="ctrl" for="mat-o"><span>다른 소득의 과세표준 <output id="mat-o-out"></output></span><input type="range" id="mat-o" min="0" max="1" step="0.05" value="0.15"></label>
           <div class="seg" id="mat-t"><button data-value="1">1년 만기</button><button data-value="2" class="on">2년 만기</button><button data-value="3">3년 만기</button></div>
           <label class="check"><input type="checkbox" id="mat-s"> 만기를 해마다 엇갈리게 나누기</label>
         </div>

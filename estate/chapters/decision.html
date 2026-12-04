@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -120,11 +118,11 @@
     <div class="sim" id="sim-an">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 길의 한 해 비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="an-cv"></canvas></div>
+        <div class="sim-view"><canvas id="an-cv" role="img" aria-label="세 길의 한 해 비용"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 상승률(연) <output id="an-g-out"></output></span><input type="range" id="an-g" min="-3" max="6" step="0.5" value="1"></label>
-          <label class="ctrl"><span>대출 금리 <output id="an-r-out"></output></span><input type="range" id="an-r" min="2" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>내 돈의 기회비용 수익률 <output id="an-o-out"></output></span><input type="range" id="an-o" min="0" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="an-g"><span>집값 상승률(연) <output id="an-g-out"></output></span><input type="range" id="an-g" min="-3" max="6" step="0.5" value="1"></label>
+          <label class="ctrl" for="an-r"><span>대출 금리 <output id="an-r-out"></output></span><input type="range" id="an-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="an-o"><span>내 돈의 기회비용 수익률 <output id="an-o-out"></output></span><input type="range" id="an-o" min="0" max="6" step="0.5" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -148,10 +146,10 @@
     <div class="sim" id="sim-cum">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>누적 비용과 손익분기점</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cum-cv"></canvas><span class="hint">세로선 손잡이를 끌어 보유 연수를 고른다</span></div>
+        <div class="sim-view"><canvas id="cum-cv" role="img" aria-label="누적 비용과 손익분기점"></canvas><span class="hint">세로선 손잡이를 끌어 보유 연수를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 상승률(연) <output id="cum-g-out"></output></span><input type="range" id="cum-g" min="-3" max="6" step="0.25" value="2"></label>
-          <label class="ctrl"><span>대출 금리 <output id="cum-r-out"></output></span><input type="range" id="cum-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="cum-g"><span>집값 상승률(연) <output id="cum-g-out"></output></span><input type="range" id="cum-g" min="-3" max="6" step="0.25" value="2"></label>
+          <label class="ctrl" for="cum-r"><span>대출 금리 <output id="cum-r-out"></output></span><input type="range" id="cum-r" min="2" max="8" step="0.25" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -178,10 +176,10 @@
     <div class="sim" id="sim-map">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사는 쪽이 유리한 영역</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="map-cv"></canvas><span class="hint">점을 끌어 상승률과 금리를 고른다</span></div>
+        <div class="sim-view"><canvas id="map-cv" role="img" aria-label="사는 쪽이 유리한 영역"></canvas><span class="hint">점을 끌어 상승률과 금리를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보유 기간 <output id="map-h-out"></output></span><input type="range" id="map-h" min="2" max="15" step="1" value="10"></label>
-          <label class="ctrl"><span>기회비용 수익률 <output id="map-o-out"></output></span><input type="range" id="map-o" min="1" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="map-h"><span>보유 기간 <output id="map-h-out"></output></span><input type="range" id="map-h" min="2" max="15" step="1" value="10"></label>
+          <label class="ctrl" for="map-o"><span>기회비용 수익률 <output id="map-o-out"></output></span><input type="range" id="map-o" min="1" max="6" step="0.5" value="3"></label>
           <div class="seg" id="map-k"><button data-value="jeonse" class="on">전세와 비교</button><button data-value="rent">반전세와 비교</button></div>
         </div>
       </div>
@@ -236,11 +234,11 @@
     <div class="sim" id="sim-opp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>아낀 돈을 정말 굴릴 수 있는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="opp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="opp-cv" role="img" aria-label="아낀 돈을 정말 굴릴 수 있는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>실제로 내는 수익률(세후) <output id="opp-q-out"></output></span><input type="range" id="opp-q" min="0" max="8" step="0.25" value="3"></label>
-          <label class="ctrl"><span>아낀 주거비 중 모으는 비율 <output id="opp-s-out"></output></span><input type="range" id="opp-s" min="0" max="100" step="5" value="100"></label>
-          <label class="ctrl"><span>집값 상승률(연) <output id="opp-g-out"></output></span><input type="range" id="opp-g" min="-2" max="5" step="0.25" value="2"></label>
+          <label class="ctrl" for="opp-q"><span>실제로 내는 수익률(세후) <output id="opp-q-out"></output></span><input type="range" id="opp-q" min="0" max="8" step="0.25" value="3"></label>
+          <label class="ctrl" for="opp-s"><span>아낀 주거비 중 모으는 비율 <output id="opp-s-out"></output></span><input type="range" id="opp-s" min="0" max="100" step="5" value="100"></label>
+          <label class="ctrl" for="opp-g"><span>집값 상승률(연) <output id="opp-g-out"></output></span><input type="range" id="opp-g" min="-2" max="5" step="0.25" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -267,11 +265,11 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>안정성과 비유동성을 돈으로 바꾸면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="안정성과 비유동성을 돈으로 바꾸면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>원치 않는 이사 한 번의 값 <output id="st-v-out"></output></span><input type="range" id="st-v" min="0" max="3000" step="100" value="1000"></label>
-          <label class="ctrl"><span>계약마다 원치 않게 이사할 확률 <output id="st-p-out"></output></span><input type="range" id="st-p" min="0" max="60" step="5" value="25"></label>
-          <label class="ctrl"><span>산 뒤 해마다 집을 떠나야 할 확률 <output id="st-q-out"></output></span><input type="range" id="st-q" min="0" max="20" step="1" value="3"></label>
+          <label class="ctrl" for="st-v"><span>원치 않는 이사 한 번의 값 <output id="st-v-out"></output></span><input type="range" id="st-v" min="0" max="3000" step="100" value="1000"></label>
+          <label class="ctrl" for="st-p"><span>계약마다 원치 않게 이사할 확률 <output id="st-p-out"></output></span><input type="range" id="st-p" min="0" max="60" step="5" value="25"></label>
+          <label class="ctrl" for="st-q"><span>산 뒤 해마다 집을 떠나야 할 확률 <output id="st-q-out"></output></span><input type="range" id="st-q" min="0" max="20" step="1" value="3"></label>
           <div class="seg" id="st-g"><button data-value="1">상승 1%</button><button data-value="2" class="on">상승 2%</button><button data-value="3">상승 3%</button></div>
         </div>
       </div>
@@ -312,7 +310,7 @@
 
     <div class="callout warn">
       <strong>제도와 수치는 해마다 바뀐다</strong>
-      이 장의 제도 수치는 2026년 한국 제도를 기준으로 한 대표값이다. 전월세 전환율 상한(기준금리 + 2%p, 2026년 9월 이후 연 5.0%)은 기준금리가 바뀌면 함께 바뀌고, 계약갱신청구권과 5% 상한은 법 개정 논의가 이어지고 있다(3+3+3 법안은 발의만 된 상태). 보유세와 취득세는 세제 개편안(추진 중, 확정 전)에 따라 달라질 수 있다. 이 장의 계산은 교육용 모델의 결과이며 특정 지역·단지의 매수나 임차를 권하지 않는다. 실제 판단에는 그때의 금리, 세금, 시세를 공식 자료로 다시 확인한다.
+      이 장의 제도 수치는 2026년 한국 제도를 기준으로 한 대표값이다. 전월세 전환율 상한(기준금리 + 2%p, 2026년 9월 이후 연 5.0%)은 기준금리가 바뀌면 함께 바뀌고, 계약갱신청구권과 5% 상한은 법 개정 논의가 이어지고 있다(3+3+3 법안은 발의만 된 상태). 보유세는 2026년 12월 국회를 통과한 종부세 개정(2027년분부터)으로, 취득세는 지방세제 개편안(추진 중, 확정 전)에 따라 달라질 수 있다. 이 장의 계산은 교육용 모델의 결과이며 특정 지역·단지의 매수나 임차를 권하지 않는다. 실제 판단에는 그때의 금리, 세금, 시세를 공식 자료로 다시 확인한다.
     </div>
   </section>
 
@@ -370,16 +368,16 @@
     <div class="sim" id="sim-all">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>내 숫자로 하는 사느냐 빌리느냐</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="all-cv"></canvas><span class="hint">아래 손잡이를 끌어 보유 기간을 고른다</span></div>
+        <div class="sim-view"><canvas id="all-cv" role="img" aria-label="내 숫자로 하는 사느냐 빌리느냐"></canvas><span class="hint">아래 손잡이를 끌어 보유 기간을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="all-pre"><button data-value="case" class="on">하늘네</button><button data-value="seoul">서울 A구 가정</button><button data-value="e">경기 E시 가정</button><button data-value="gn">서울 강남권 가정</button></div>
-          <label class="ctrl"><span>집값 <output id="all-p-out"></output></span><input type="range" id="all-p" min="2" max="50" step="0.1" value="6.2"></label>
-          <label class="ctrl"><span>전세가율 <output id="all-j-out"></output></span><input type="range" id="all-j" min="30" max="90" step="1" value="68"></label>
-          <label class="ctrl"><span>쓸 수 있는 내 돈 <output id="all-e-out"></output></span><input type="range" id="all-e" min="0.5" max="40" step="0.1" value="2.4"></label>
-          <label class="ctrl"><span>대출 금리 <output id="all-r-out"></output></span><input type="range" id="all-r" min="2" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>집값 상승률(연) <output id="all-g-out"></output></span><input type="range" id="all-g" min="-3" max="6" step="0.25" value="2"></label>
-          <label class="ctrl"><span>기회비용 수익률 <output id="all-o-out"></output></span><input type="range" id="all-o" min="0" max="8" step="0.25" value="3"></label>
-          <label class="ctrl"><span>안정성의 값(한 해) <output id="all-s-out"></output></span><input type="range" id="all-s" min="0" max="500" step="25" value="0"></label>
+          <label class="ctrl" for="all-p"><span>집값 <output id="all-p-out"></output></span><input type="range" id="all-p" min="2" max="50" step="0.1" value="6.2"></label>
+          <label class="ctrl" for="all-j"><span>전세가율 <output id="all-j-out"></output></span><input type="range" id="all-j" min="30" max="90" step="1" value="68"></label>
+          <label class="ctrl" for="all-e"><span>쓸 수 있는 내 돈 <output id="all-e-out"></output></span><input type="range" id="all-e" min="0.5" max="40" step="0.1" value="2.4"></label>
+          <label class="ctrl" for="all-r"><span>대출 금리 <output id="all-r-out"></output></span><input type="range" id="all-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="all-g"><span>집값 상승률(연) <output id="all-g-out"></output></span><input type="range" id="all-g" min="-3" max="6" step="0.25" value="2"></label>
+          <label class="ctrl" for="all-o"><span>기회비용 수익률 <output id="all-o-out"></output></span><input type="range" id="all-o" min="0" max="8" step="0.25" value="3"></label>
+          <label class="ctrl" for="all-s"><span>안정성의 값(한 해) <output id="all-s-out"></output></span><input type="range" id="all-s" min="0" max="500" step="25" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">

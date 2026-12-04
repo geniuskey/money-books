@@ -42,8 +42,6 @@
   .two-slips .slip { margin: 0; }
   .slip-cap { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; font-weight: 700; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -52,7 +50,7 @@
   <header class="chapter-hero">
     <div class="eyebrow">Chapter 06</div>
     <h1>월급 명세서 읽기</h1>
-    <p class="lead">연봉 계약서에는 3,600만원이라고 적혀 있다. 12로 나누면 300만원이다. 그런데 첫 월급날 통장에 찍힌 숫자는 265만 5,840원이다. 34만원은 어디로 갔을까. 이 장은 월급 명세서 한 장을 줄마다 뜯어본다. 사라진 돈은 하나도 허투루 사라지지 않았다. 일부는 노후의 연금으로, 일부는 병원비 보험으로, 일부는 세금으로 갔다. 무엇이 얼마씩, 왜 빠지는지 알면 연봉 협상도, 연말정산도, 아르바이트 시급 계산도 같은 그림 위에서 읽힌다.</p>
+    <p class="lead">연봉 계약서에는 3,600만원이라고 적혀 있다. 12로 나누면 300만원이다. 그런데 첫 월급날 통장에 찍힌 숫자는 265만 5,830원이다. 34만원은 어디로 갔을까. 이 장은 월급 명세서 한 장을 줄마다 뜯어본다. 사라진 돈은 하나도 허투루 사라지지 않았다. 일부는 노후의 연금으로, 일부는 병원비 보험으로, 일부는 세금으로 갔다. 무엇이 얼마씩, 왜 빠지는지 알면 연봉 협상도, 연말정산도, 아르바이트 시급 계산도 같은 그림 위에서 읽힌다.</p>
     <ul class="objectives">
       <li>연봉, 월 세전 급여, 실수령액이 왜 다른지 월급 명세서의 항목으로 설명한다.</li>
       <li>4대 보험(국민연금·건강·장기요양·고용)의 요율과, 회사도 같은 만큼 낸다는 사실을 안다.</li>
@@ -67,7 +65,7 @@
     <p>월급에는 세 가지 얼굴이 있다. 첫째는 <span class="term">연봉</span><span class="en">(Annual salary)</span>이다. 1년 동안 회사가 주기로 약속한 돈을, 아무것도 빼지 않고 적은 숫자다. 둘째는 <span class="term">월 세전 급여</span><span class="en">(Gross pay)</span>로, 연봉을 12로 나눈 한 달 몫이다. 셋째는 <span class="term">실수령액</span><span class="en">(Take-home pay)</span>, 공제할 것을 다 뺀 뒤 실제로 통장에 들어오는 돈이다. 사람들이 "월급이 얼마냐"고 물을 때 세 숫자 중 어느 것을 말하는지가 자주 섞인다.</p>
 
     <figure class="diagram">
-      <svg viewBox="0 0 440 348" role="img" aria-label="연봉 3,600만원이 12로 나뉘어 월 300만원이 되고, 공제 34만 4,160원을 뺀 265만 5,840원이 통장에 들어오는 흐름">
+      <svg viewBox="0 0 440 348" role="img" aria-label="연봉 3,600만원이 12로 나뉘어 월 300만원이 되고, 공제 34만 4,170원을 뺀 265만 5,830원이 통장에 들어오는 흐름">
         <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
         <rect x="20" y="10" width="400" height="66" rx="12" class="f-surface"/>
         <text x="40" y="38" class="lbl-dim">연봉 계약서</text>
@@ -85,7 +83,7 @@
         <text x="234" y="101" class="lbl-acc">÷12</text>
         <line x1="220" y1="186" x2="220" y2="218" class="s-bad" marker-end="url(#ar1)"/>
         <text x="234" y="207" class="lbl-bad">−34만</text>
-        <text x="220" y="316" text-anchor="middle" class="lbl-dim">빠지는 34만 4,160원 = 4대 보험 27만 2,070원</text>
+        <text x="220" y="316" text-anchor="middle" class="lbl-dim">빠지는 34만 4,170원 = 4대 보험 27만 2,080원</text>
         <text x="220" y="338" text-anchor="middle" class="lbl-dim">+ 소득세·지방소득세 7만 2,090원</text>
       </svg>
       <figcaption><b>그림 1. 월급의 세 얼굴.</b> 이 책의 인물 한결(가상)의 첫 월급이다. 연봉 3,600만원에는 비과세 식대 월 20만원이 들어 있다. 숫자는 이 책의 계산 엔진(2026년 요율, 단순화한 연간 정산)으로 구했다.</figcaption>
@@ -137,10 +135,10 @@
     <div class="sim" id="sim-slip">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연봉을 넣으면 명세서가 나온다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sl-cv"></canvas><div class="slip" id="sl-slip"></div></div>
+        <div class="sim-view"><canvas id="sl-cv" role="img" aria-label="연봉을 넣으면 명세서가 나온다"></canvas><div class="slip" id="sl-slip"></div></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 연봉 <output id="sl-sal-out"></output></span><input type="range" id="sl-sal" min="20000000" max="500000000" step="1000000" value="36000000"></label>
-          <label class="ctrl"><span>비과세 식대(월) <output id="sl-nt-out"></output></span><input type="range" id="sl-nt" min="0" max="200000" step="10000" value="200000"></label>
+          <label class="ctrl" for="sl-sal"><span>세전 연봉 <output id="sl-sal-out"></output></span><input type="range" id="sl-sal" min="20000000" max="500000000" step="1000000" value="36000000"></label>
+          <label class="ctrl" for="sl-nt"><span>비과세 식대(월) <output id="sl-nt-out"></output></span><input type="range" id="sl-nt" min="0" max="200000" step="10000" value="200000"></label>
           <div class="legend" style="padding:0">
             <span><i style="background:var(--ok)"></i>실수령</span><span><i style="background:var(--accent-2)"></i>국민연금</span><span><i style="background:var(--blue)"></i>건강</span><span><i style="background:var(--text-dim)"></i>장기요양</span><span><i style="background:var(--warn)"></i>고용</span><span><i style="background:var(--bad)"></i>소득세</span><span><i style="background:var(--red)"></i>지방세</span>
           </div>
@@ -163,9 +161,9 @@
     <div class="sim" id="sim-fall">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>월급의 폭포: 공제 통마다 떨어지는 동전</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fa-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fa-cv" role="img" aria-label="월급의 폭포: 공제 통마다 떨어지는 동전"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 연봉 <output id="fa-sal-out"></output></span><input type="range" id="fa-sal" min="20000000" max="500000000" step="1000000" value="36000000"></label>
+          <label class="ctrl" for="fa-sal"><span>세전 연봉 <output id="fa-sal-out"></output></span><input type="range" id="fa-sal" min="20000000" max="500000000" step="1000000" value="36000000"></label>
           <div class="btn-row"><button class="btn primary" id="fa-go">다시 쏟기</button></div>
           <p style="font-size:13.5px;color:var(--text-dim);margin:0">동전 하나가 1만원이다. 세전 300만원이면 동전 300개가 떨어진다.</p>
         </div>
@@ -209,7 +207,7 @@
     <div class="sim" id="sim-ins">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보수에 따라 늘어나는 보험료, 그리고 회사 몫</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="in-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="in-cv" role="img" aria-label="보수에 따라 늘어나는 보험료, 그리고 회사 몫"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="in-extra" checked> 회사만 내는 보험 포함(고용안정 0.25%, 산재 1% 가정)</label>
           <div class="legend" style="padding:0">
@@ -295,9 +293,9 @@
     <div class="sim" id="sim-flow">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>총급여에서 결정세액까지, 한 단계씩</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fl-cv" role="img" aria-label="총급여에서 결정세액까지, 한 단계씩"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 연봉 <output id="fl-sal-out"></output></span><input type="range" id="fl-sal" min="20000000" max="500000000" step="1000000" value="36000000"></label>
+          <label class="ctrl" for="fl-sal"><span>세전 연봉 <output id="fl-sal-out"></output></span><input type="range" id="fl-sal" min="20000000" max="500000000" step="1000000" value="36000000"></label>
           <div class="btn-row"><button class="btn primary" id="fl-next">한 단계씩</button><button class="btn" id="fl-all">전부 보기</button></div>
         </div>
       </div>
@@ -336,7 +334,7 @@
     <div class="sim" id="sim-stair">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세금 계단: 과세표준만큼 물통을 채운다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">아래 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="세금 계단: 과세표준만큼 물통을 채운다"></canvas><span class="hint">아래 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="st-range"><button data-value="160" class="on">1.6억까지</button><button data-value="600">6억까지</button></div>
           <label class="check"><input type="checkbox" id="st-myth"> 오해대로: 전부에 최고 구간 세율</label>
@@ -365,7 +363,7 @@
     <div class="sim" id="sim-curve">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연봉 → 실수령 곡선과 공제율 곡선</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="cu-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="cu-cv" role="img" aria-label="연봉 → 실수령 곡선과 공제율 곡선"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
       </div>
       <div class="legend">
         <span><i style="background:var(--text-faint)"></i>세전 연봉</span><span><i style="background:var(--ok)"></i>연 실수령</span><span><i style="background:var(--accent)"></i>공제율(평균)</span><span><i style="background:var(--bad)"></i>한계세율(소득세+지방세)</span><span><i style="background:var(--warn)"></i>추가 100만원에서 빠지는 비율</span>
@@ -430,11 +428,11 @@
     <div class="sim" id="sim-year">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>미리 낸 세금과 진짜 세금: 환급인가 추가 납부인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ye-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ye-cv" role="img" aria-label="미리 낸 세금과 진짜 세금: 환급인가 추가 납부인가"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>원천징수 비율</span><div class="seg" id="ye-ratio"><button data-value="0.8">80%</button><button data-value="1" class="on">100%</button><button data-value="1.2">120%</button></div></div>
-          <label class="ctrl"><span>추가 소득공제(카드·주택 등) <output id="ye-ded-out"></output></span><input type="range" id="ye-ded" min="0" max="6000000" step="100000" value="0"></label>
-          <label class="ctrl"><span>추가 세액공제(의료비·연금저축 등) <output id="ye-cr-out"></output></span><input type="range" id="ye-cr" min="0" max="800000" step="10000" value="0"></label>
+          <label class="ctrl" for="ye-ded"><span>추가 소득공제(카드·주택 등) <output id="ye-ded-out"></output></span><input type="range" id="ye-ded" min="0" max="6000000" step="100000" value="0"></label>
+          <label class="ctrl" for="ye-cr"><span>추가 세액공제(의료비·연금저축 등) <output id="ye-cr-out"></output></span><input type="range" id="ye-cr" min="0" max="800000" step="10000" value="0"></label>
           <div class="btn-row"><button class="btn primary" id="ye-go">1년 돌려 보기</button></div>
         </div>
       </div>
@@ -454,10 +452,10 @@
     <div class="sim" id="sim-fam">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>부양가족 수에 따른 1년 세금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fm-cv" role="img" aria-label="부양가족 수에 따른 1년 세금"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 연봉 <output id="fm-sal-out"></output></span><input type="range" id="fm-sal" min="24000000" max="500000000" step="1000000" value="50000000"></label>
-          <label class="ctrl"><span>공제 인원(본인 포함) <output id="fm-n-out"></output></span><input type="range" id="fm-n" min="1" max="6" step="1" value="1"></label>
+          <label class="ctrl" for="fm-sal"><span>세전 연봉 <output id="fm-sal-out"></output></span><input type="range" id="fm-sal" min="24000000" max="500000000" step="1000000" value="50000000"></label>
+          <label class="ctrl" for="fm-n"><span>공제 인원(본인 포함) <output id="fm-n-out"></output></span><input type="range" id="fm-n" min="1" max="6" step="1" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -477,10 +475,10 @@
     <div class="sim" id="sim-raise">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연봉 협상 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ra-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ra-cv" role="img" aria-label="연봉 협상 계산기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>현재 연봉 <output id="ra-sal-out"></output></span><input type="range" id="ra-sal" min="24000000" max="500000000" step="1000000" value="36000000"></label>
-          <label class="ctrl"><span>인상액(연) <output id="ra-up-out"></output></span><input type="range" id="ra-up" min="0" max="50000000" step="500000" value="4000000"></label>
+          <label class="ctrl" for="ra-sal"><span>현재 연봉 <output id="ra-sal-out"></output></span><input type="range" id="ra-sal" min="24000000" max="500000000" step="1000000" value="36000000"></label>
+          <label class="ctrl" for="ra-up"><span>인상액(연) <output id="ra-up-out"></output></span><input type="range" id="ra-up" min="0" max="50000000" step="500000" value="4000000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -507,10 +505,10 @@
     <div class="sim" id="sim-hour">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시급 환산기: 주휴수당과 연장근로</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hr-cv" role="img" aria-label="시급 환산기: 주휴수당과 연장근로"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시급 <output id="hr-w-out"></output></span><input type="range" id="hr-w" min="10320" max="30000" step="1" value="10320"></label>
-          <label class="ctrl"><span>주 근무시간 <output id="hr-h-out"></output></span><input type="range" id="hr-h" min="8" max="52" step="1" value="40"></label>
+          <label class="ctrl" for="hr-w"><span>시급 <output id="hr-w-out"></output></span><input type="range" id="hr-w" min="10320" max="30000" step="1" value="10320"></label>
+          <label class="ctrl" for="hr-h"><span>주 근무시간 <output id="hr-h-out"></output></span><input type="range" id="hr-h" min="8" max="52" step="1" value="40"></label>
           <div class="btn-row"><button class="btn sm" id="hr-min">최저임금</button><button class="btn sm" id="hr-hg">한결의 시급</button></div>
         </div>
       </div>
@@ -537,9 +535,9 @@
     <div class="sim" id="sim-cost">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>회사가 한 사람에게 쓰는 한 달</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="co-cv"></canvas></div>
+        <div class="sim-view"><canvas id="co-cv" role="img" aria-label="회사가 한 사람에게 쓰는 한 달"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 연봉 <output id="co-sal-out"></output></span><input type="range" id="co-sal" min="24000000" max="500000000" step="1000000" value="36000000"></label>
+          <label class="ctrl" for="co-sal"><span>세전 연봉 <output id="co-sal-out"></output></span><input type="range" id="co-sal" min="24000000" max="500000000" step="1000000" value="36000000"></label>
           <label class="check"><input type="checkbox" id="co-sev" checked> 퇴직금 적립(월급의 1/12) 포함</label>
         </div>
       </div>
@@ -575,7 +573,7 @@
         <div class="slip-cap">근로자(한결)</div>
         <div class="slip">
           <div class="row"><span>지급 합계</span><span>3,000,000</span></div>
-          <div class="row"><span>4대 보험(근로자 몫)</span><span>−272,070</span></div>
+          <div class="row"><span>4대 보험(근로자 몫)</span><span>−272,080</span></div>
           <div class="row"><span>소득세·지방소득세</span><span>−72,090</span></div>
           <div class="row total"><span>입금액</span><span>2,655,830</span></div>
         </div>
@@ -603,7 +601,7 @@
       <div class="tag"><b>LEDGER 한결</b><span>한결의 가계부 · 6장</span></div>
       <h4>첫 월급 300만원, 통장에는 265만원</h4>
       <p>2026년 1월에 입사한 한결(가상 인물, 27세)의 연봉은 3,600만원, 월 세전 300만원이다. 그중 식대 20만원은 비과세다. 첫 명세서의 공제는 국민연금 133,000원, 건강보험 100,660원, 장기요양 13,220원, 고용보험 25,200원, 소득세 65,540원, 지방소득세 6,550원으로 합계 344,170원이다. 통장에는 <b>2,655,830원</b>이 들어왔다. 공제율은 약 11.5%이고, 그중 4분의 3 이상이 세금이 아니라 보험료다.</p>
-      <p>한결의 과세표준은 1,854만 5,040원으로 15% 구간에 있다. 지방세를 더한 <b>한계세율은 16.5%</b>다. 그래서 다음 연봉 협상에서 4,000만원(+400만원)을 받아 내면 월 실수령은 2,912,433원으로 약 25.7만원(세전 증가분의 77%), 1년에 약 308만원 늘어난다. 회사는 한결에게 퇴직금 적립과 회사 몫 보험료를 합쳐 연 약 4,268만원을 쓴다. 시급으로 따지면 한결의 한 시간은 세전 약 14,354원, 실수령 약 12,707원이다.</p>
+      <p>한결의 과세표준은 1,854만 5,040원으로 15% 구간에 있다. 지방세를 더한 <b>한계세율은 16.5%</b>다. 그래서 다음 연봉 협상에서 4,000만원(+400만원)을 받아 내면 월 실수령은 2,912,453원으로 약 25.7만원(세전 증가분의 77%), 1년에 약 308만원 늘어난다. 회사는 한결에게 퇴직금 적립과 회사 몫 보험료를 합쳐 연 약 4,268만원을 쓴다. 시급으로 따지면 한결의 한 시간은 세전 약 14,354원, 실수령 약 12,707원이다.</p>
       <div class="clue">
         <div><b>이 장에서 정한 것</b>한결이 한 달에 쓸 수 있는 돈의 출발점은 300만원이 아니라 265.6만원이다. 원천징수 비율은 100%로 둔다.</div>
         <div><b>아직 남은 문제</b>265.6만원에서 월세, 생활비, 학자금 상환을 빼면 얼마가 남는가. 남는 돈은 충분한가.</div>
@@ -665,7 +663,7 @@
           <button class="opt">약 29.5만원. 평균 공제율 11.5%만 빠진다.</button>
           <button class="opt">약 16만원. 구간이 바뀌어 절반 가까이가 세금이다.</button>
         </div>
-        <div class="quiz-exp">늘어나는 돈에는 평균 공제율이 아니라 한계 공제율이 붙는다. 국민연금·건강·장기요양·고용보험 약 9.7%에, 소득세와 지방소득세가 더해져 늘어난 33.3만원 중 약 7.7만원이 빠진다. 엔진 계산으로 월 실수령은 2,655,830원에서 2,912,433원으로 256,603원 는다.</div>
+        <div class="quiz-exp">늘어나는 돈에는 평균 공제율이 아니라 한계 공제율이 붙는다. 국민연금·건강·장기요양·고용보험 약 9.7%에, 소득세와 지방소득세가 더해져 늘어난 33.3만원 중 약 7.7만원이 빠진다. 엔진 계산으로 월 실수령은 2,655,830원에서 2,912,453원으로 256,623원 는다.</div>
       </div>
     </div>
   </section>
@@ -979,7 +977,7 @@
 
   /* ---------------------------------------------------------- 5. 세금 계단 */
   (function () {
-    let base = 18545160, geo = null;
+    let base = 18545040, geo = null;
     const rng = MB.seg("st-range", () => { base = Math.min(base, xmax()); upd(); cv.redraw(); });
     const xmax = () => Number(rng()) * 1e6;
     const myth = $("st-myth");
@@ -1046,7 +1044,7 @@
       },
     });
     myth.addEventListener("change", () => cv.redraw());
-    $("st-hg").addEventListener("click", () => { base = 18545160; upd(); cv.redraw(); });
+    $("st-hg").addEventListener("click", () => { base = 18545040; upd(); cv.redraw(); });
     $("st-50").addEventListener("click", () => { base = 5e7; upd(); cv.redraw(); });
     upd(); cv.redraw();
   })();

@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/money.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -97,7 +95,7 @@
     <div class="sim" id="sim-mx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위험 카드 분류하기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="mx-cv"></canvas><span class="hint">카드를 끌어 칸에 놓는다</span></div>
+        <div class="sim-view"><canvas id="mx-cv" role="img" aria-label="위험 카드 분류하기"></canvas><span class="hint">카드를 끌어 칸에 놓는다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="mx-reset">카드 되돌리기</button><button class="btn" id="mx-ans">정답 놓기</button></div>
         </div>
@@ -121,9 +119,9 @@
     <div class="sim" id="sim-ll">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>대수의 법칙 마을</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ll-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ll-cv" role="img" aria-label="대수의 법칙 마을"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>함께 나누는 가입자 수 <output id="ll-n-out"></output></span><input type="range" id="ll-n" min="0" max="4" step="1" value="0"></label>
+          <label class="ctrl" for="ll-n"><span>함께 나누는 가입자 수 <output id="ll-n-out"></output></span><input type="range" id="ll-n" min="0" max="4" step="1" value="0"></label>
           <div class="btn-row"><button class="btn" id="ll-pause">일시정지</button><button class="btn" id="ll-re">처음부터</button></div>
         </div>
       </div>
@@ -177,11 +175,11 @@
     <div class="sim" id="sim-el">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기대손실 vs 보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="el-cv"></canvas><span class="hint">빨간 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="el-cv" role="img" aria-label="기대손실 vs 보험료"></canvas><span class="hint">빨간 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1년 사고 확률 p <output id="el-p-out"></output></span><input type="range" id="el-p" min="-3" max="-0.7" step="0.05" value="-2"></label>
-          <label class="ctrl"><span>피해액 L <output id="el-l-out"></output></span><input type="range" id="el-l" min="5" max="8.5" step="0.05" value="8"></label>
-          <label class="ctrl"><span>부가율 <output id="el-load-out"></output></span><input type="range" id="el-load" min="0" max="150" step="5" value="30"></label>
+          <label class="ctrl" for="el-p"><span>1년 사고 확률 p <output id="el-p-out"></output></span><input type="range" id="el-p" min="-3" max="-0.7" step="0.05" value="-2"></label>
+          <label class="ctrl" for="el-l"><span>피해액 L <output id="el-l-out"></output></span><input type="range" id="el-l" min="5" max="8.5" step="0.05" value="8"></label>
+          <label class="ctrl" for="el-load"><span>부가율 <output id="el-load-out"></output></span><input type="range" id="el-load" min="0" max="150" step="5" value="30"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -206,10 +204,10 @@
     <div class="sim" id="sim-ut">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>효용 곡선과 낼 용의가 있는 최대 보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ut-cv"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="ut-cv" role="img" aria-label="효용 곡선과 낼 용의가 있는 최대 보험료"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지금 자산 W <output id="ut-w-out"></output></span><input type="range" id="ut-w" min="500" max="500000" step="500" value="3000"></label>
-          <label class="ctrl"><span>사고 확률 p <output id="ut-p-out"></output></span><input type="range" id="ut-p" min="1" max="30" step="0.5" value="5"></label>
+          <label class="ctrl" for="ut-w"><span>지금 자산 W <output id="ut-w-out"></output></span><input type="range" id="ut-w" min="500" max="500000" step="500" value="3000"></label>
+          <label class="ctrl" for="ut-p"><span>사고 확률 p <output id="ut-p-out"></output></span><input type="range" id="ut-p" min="1" max="30" step="0.5" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -229,10 +227,10 @@
     <div class="sim" id="sim-mc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>1,000명의 10년: 보험 가입자 vs 비가입자 잔고 분포</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="1,000명의 10년: 보험 가입자 vs 비가입자 잔고 분포"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1년 사고 확률 <output id="mc-p-out"></output></span><input type="range" id="mc-p" min="1" max="15" step="1" value="5"></label>
-          <label class="ctrl"><span>보험 부가율 <output id="mc-load-out"></output></span><input type="range" id="mc-load" min="0" max="100" step="5" value="30"></label>
+          <label class="ctrl" for="mc-p"><span>1년 사고 확률 <output id="mc-p-out"></output></span><input type="range" id="mc-p" min="1" max="15" step="1" value="5"></label>
+          <label class="ctrl" for="mc-load"><span>보험 부가율 <output id="mc-load-out"></output></span><input type="range" id="mc-load" min="0" max="100" step="5" value="30"></label>
           <div class="btn-row"><button class="btn primary" id="mc-go">다시 굴리기</button></div>
         </div>
       </div>
@@ -261,10 +259,10 @@
     <div class="sim" id="sim-as">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>역선택의 죽음의 나선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="as-cv"></canvas></div>
+        <div class="sim-view"><canvas id="as-cv" role="img" aria-label="역선택의 죽음의 나선"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="as-mode"><button data-value="one" class="on">한 가격</button><button data-value="class">위험 등급별</button><button data-value="all">의무 가입</button></div>
-          <label class="ctrl"><span>위험 회피 여유 <output id="as-m-out"></output></span><input type="range" id="as-m" min="0" max="100" step="5" value="30"></label>
+          <label class="ctrl" for="as-m"><span>위험 회피 여유 <output id="as-m-out"></output></span><input type="range" id="as-m" min="0" max="100" step="5" value="30"></label>
           <div class="btn-row"><button class="btn primary" id="as-step">한 해 진행</button><button class="btn" id="as-auto">자동</button><button class="btn" id="as-re">처음부터</button></div>
         </div>
       </div>
@@ -285,10 +283,10 @@
     <div class="sim" id="sim-dd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>자기부담금 크기의 트레이드오프</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dd-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="dd-cv" role="img" aria-label="자기부담금 크기의 트레이드오프"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연간 자기부담 한도 <output id="dd-d-out"></output></span><input type="range" id="dd-d" min="0" max="1000000" step="25000" value="200000"></label>
-          <label class="ctrl"><span>보험사 부가율 <output id="dd-load-out"></output></span><input type="range" id="dd-load" min="0" max="60" step="5" value="30"></label>
+          <label class="ctrl" for="dd-d"><span>연간 자기부담 한도 <output id="dd-d-out"></output></span><input type="range" id="dd-d" min="0" max="1000000" step="25000" value="200000"></label>
+          <label class="ctrl" for="dd-load"><span>보험사 부가율 <output id="dd-load-out"></output></span><input type="range" id="dd-load" min="0" max="60" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="dd-mh" checked> 도덕적 해이 반영(자기부담이 작을수록 병원을 더 자주 간다)</label>
         </div>
       </div>
@@ -360,11 +358,11 @@
     <div class="sim" id="sim-tw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>정기 + 투자 vs 종신, 50년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tw-cv"></canvas><span class="hint">세로선을 끌어 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="tw-cv" role="img" aria-label="정기 + 투자 vs 종신, 50년"></canvas><span class="hint">세로선을 끌어 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>종신 월 보험료(20년 납) <output id="tw-w-out"></output></span><input type="range" id="tw-w" min="100000" max="300000" step="10000" value="200000"></label>
-          <label class="ctrl"><span>정기 월 보험료(30년 납) <output id="tw-t-out"></output></span><input type="range" id="tw-t" min="10000" max="50000" step="5000" value="20000"></label>
-          <label class="ctrl"><span>차액 투자 수익률(연) <output id="tw-r-out"></output></span><input type="range" id="tw-r" min="0" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="tw-w"><span>종신 월 보험료(20년 납) <output id="tw-w-out"></output></span><input type="range" id="tw-w" min="100000" max="300000" step="10000" value="200000"></label>
+          <label class="ctrl" for="tw-t"><span>정기 월 보험료(30년 납) <output id="tw-t-out"></output></span><input type="range" id="tw-t" min="10000" max="50000" step="5000" value="20000"></label>
+          <label class="ctrl" for="tw-r"><span>차액 투자 수익률(연) <output id="tw-r-out"></output></span><input type="range" id="tw-r" min="0" max="8" step="0.5" value="4"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent-2)"></i>종신: 사망 시</span><span><i style="background:var(--accent-2);opacity:.5"></i>종신: 해지 시(점선)</span><span><i style="background:var(--accent)"></i>정기+투자: 사망 시</span><span><i style="background:var(--accent);opacity:.5"></i>정기+투자: 투자 잔고(점선)</span></div>
@@ -385,11 +383,11 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>낸 돈 vs 해지환급금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="낸 돈 vs 해지환급금"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sv-type"><button data-value="save" class="on">저축성(공시이율)</button><button data-value="var">변액(주식형)</button></div>
-          <label class="ctrl"><span>초기 사업비(연 보험료 대비) <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="150" step="10" value="70"></label>
-          <label class="ctrl"><span>공시이율(저축성) <output id="sv-i-out"></output></span><input type="range" id="sv-i" min="1" max="5" step="0.25" value="2.5"></label>
+          <label class="ctrl" for="sv-a"><span>초기 사업비(연 보험료 대비) <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="150" step="10" value="70"></label>
+          <label class="ctrl" for="sv-i"><span>공시이율(저축성) <output id="sv-i-out"></output></span><input type="range" id="sv-i" min="1" max="5" step="0.25" value="2.5"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>낸 돈(누적)</span><span><i style="background:var(--accent-2)"></i>해지환급금</span><span><i style="background:var(--ok)"></i>같은 돈을 연 3% 적립(세전)</span></div>
@@ -418,12 +416,12 @@
     <div class="sim" id="sim-nd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>필요 보장액 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="nd-cv" role="img" aria-label="필요 보장액 계산기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="nd-who"><button data-value="hg" class="on">한결(미혼)</button><button data-value="one">외벌이·자녀 둘</button><button data-value="two">맞벌이·자녀 하나</button></div>
-          <label class="ctrl"><span>가족에게 필요한 연 생활비(부족분) <output id="nd-live-out"></output></span><input type="range" id="nd-live" min="0" max="200000000" step="1000000" value="0"></label>
-          <label class="ctrl"><span>부양 기간 <output id="nd-yrs-out"></output></span><input type="range" id="nd-yrs" min="0" max="30" step="1" value="0"></label>
-          <label class="ctrl"><span>남는 빚 <output id="nd-debt-out"></output></span><input type="range" id="nd-debt" min="0" max="1000000000" step="1000000" value="12000000"></label>
+          <label class="ctrl" for="nd-live"><span>가족에게 필요한 연 생활비(부족분) <output id="nd-live-out"></output></span><input type="range" id="nd-live" min="0" max="200000000" step="1000000" value="0"></label>
+          <label class="ctrl" for="nd-yrs"><span>부양 기간 <output id="nd-yrs-out"></output></span><input type="range" id="nd-yrs" min="0" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="nd-debt"><span>남는 빚 <output id="nd-debt-out"></output></span><input type="range" id="nd-debt" min="0" max="1000000000" step="1000000" value="12000000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -449,7 +447,7 @@
         <tr><td>암 진단비 3천만원</td><td class="num">30,000</td><td>치료 기간 소득 공백 대비로는 의미 있음. 금액을 줄여 보험료를 낮춘다</td><td class="num">20,000</td></tr>
         <tr><td>실손의료보험</td><td class="num">15,000</td><td>건강보험 빈틈을 메우는 핵심. 유지</td><td class="num">15,000</td></tr>
         <tr><td>상해(일상생활배상책임 포함)</td><td class="num">5,000</td><td>보험료는 작고 손실 상한이 없는 위험. 유지</td><td class="num">5,000</td></tr>
-        <tr><td><b>합계</b></td><td class="num"><b>150,000</b></td><td>실수령 2,655,840원의 5.6% → 1.5%</td><td class="num"><b>40,000</b></td></tr>
+        <tr><td><b>합계</b></td><td class="num"><b>150,000</b></td><td>실수령 2,655,830원의 5.6% → 1.5%</td><td class="num"><b>40,000</b></td></tr>
       </tbody>
     </table></div>
 

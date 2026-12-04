@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -97,12 +95,12 @@
     <div class="sim" id="sim-lr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험료 100원의 행방: 손해율·사업비율·합산비율</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lr-cv" role="img" aria-label="보험료 100원의 행방: 손해율·사업비율·합산비율"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="lr-kind"><button data-value="silson" class="on">실손</button><button data-value="auto">자동차</button><button data-value="long">장기 보장성</button></div>
-          <label class="ctrl"><span>손해율 <output id="lr-l-out"></output></span><input type="range" id="lr-l" min="40" max="150" step="1" value="115"></label>
-          <label class="ctrl"><span>사업비율 <output id="lr-e-out"></output></span><input type="range" id="lr-e" min="5" max="40" step="1" value="12"></label>
-          <label class="ctrl"><span>투자이익(보험료 100원당) <output id="lr-i-out"></output></span><input type="range" id="lr-i" min="0" max="15" step="0.5" value="4"></label>
+          <label class="ctrl" for="lr-l"><span>손해율 <output id="lr-l-out"></output></span><input type="range" id="lr-l" min="40" max="150" step="1" value="115"></label>
+          <label class="ctrl" for="lr-e"><span>사업비율 <output id="lr-e-out"></output></span><input type="range" id="lr-e" min="5" max="40" step="1" value="12"></label>
+          <label class="ctrl" for="lr-i"><span>투자이익(보험료 100원당) <output id="lr-i-out"></output></span><input type="range" id="lr-i" min="0" max="15" step="0.5" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -122,11 +120,11 @@
     <div class="sim" id="sim-rate">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>손해율이 보험료를 끌어올리는 과정</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rate-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rate-cv" role="img" aria-label="손해율이 보험료를 끌어올리는 과정"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>올해 손해율 <output id="rate-l-out"></output></span><input type="range" id="rate-l" min="60" max="160" step="1" value="120"></label>
-          <label class="ctrl"><span>보험금 증가율(연) <output id="rate-g-out"></output></span><input type="range" id="rate-g" min="0" max="15" step="0.5" value="5"></label>
-          <label class="ctrl"><span>한 해 인상 상한 <output id="rate-c-out"></output></span><input type="range" id="rate-c" min="5" max="50" step="1" value="25"></label>
+          <label class="ctrl" for="rate-l"><span>올해 손해율 <output id="rate-l-out"></output></span><input type="range" id="rate-l" min="60" max="160" step="1" value="120"></label>
+          <label class="ctrl" for="rate-g"><span>보험금 증가율(연) <output id="rate-g-out"></output></span><input type="range" id="rate-g" min="0" max="15" step="0.5" value="5"></label>
+          <label class="ctrl" for="rate-c"><span>한 해 인상 상한 <output id="rate-c-out"></output></span><input type="range" id="rate-c" min="5" max="50" step="1" value="25"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--bad)"></i>월 보험료(막대)</span><span><i style="background:var(--accent)"></i>손해율(선)</span><span><i style="background:var(--text-dim)"></i>손익분기 손해율 85%</span></div>
@@ -156,11 +154,11 @@
     <div class="sim" id="sim-spread">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>운용수익률 vs 부담금리: 역마진의 50년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas><span class="hint">2030년 뒤 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="운용수익률 vs 부담금리: 역마진의 50년"></canvas><span class="hint">2030년 뒤 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>앞으로의 시장 금리 <output id="sp-f-out"></output></span><input type="range" id="sp-f" min="0.5" max="6" step="0.1" value="3"></label>
-          <label class="ctrl"><span>신계약 중 확정형 비중 <output id="sp-s-out"></output></span><input type="range" id="sp-s" min="0" max="100" step="5" value="70"></label>
-          <label class="ctrl"><span>자산(채권) 평균 만기 <output id="sp-d-out"></output></span><input type="range" id="sp-d" min="2" max="20" step="1" value="7"></label>
+          <label class="ctrl" for="sp-f"><span>앞으로의 시장 금리 <output id="sp-f-out"></output></span><input type="range" id="sp-f" min="0.5" max="6" step="0.1" value="3"></label>
+          <label class="ctrl" for="sp-s"><span>신계약 중 확정형 비중 <output id="sp-s-out"></output></span><input type="range" id="sp-s" min="0" max="100" step="5" value="70"></label>
+          <label class="ctrl" for="sp-d"><span>자산(채권) 평균 만기 <output id="sp-d-out"></output></span><input type="range" id="sp-d" min="2" max="20" step="1" value="7"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>시장 금리(가상, 점선)</span><span><i style="background:var(--ok)"></i>운용수익률</span><span><i style="background:var(--bad)"></i>부담금리(계약에 약속한 이율의 평균)</span></div>
@@ -220,11 +218,11 @@
     <div class="sim" id="sim-csm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>CSM이 풀려나오는 속도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="csm-cv"></canvas><span class="hint">세로선을 끌어 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="csm-cv" role="img" aria-label="CSM이 풀려나오는 속도"></canvas><span class="hint">세로선을 끌어 해를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="csm-kind"><button data-value="health" class="on">건강보험</button><button data-value="short">단기납 종신</button><button data-value="save">저축성</button></div>
-          <label class="ctrl"><span>가정 악화(남은 보험금 증가) <output id="csm-x-out"></output></span><input type="range" id="csm-x" min="0" max="60" step="1" value="0"></label>
-          <label class="ctrl"><span>악화가 드러나는 해 <output id="csm-d-out"></output></span><input type="range" id="csm-d" min="1" max="15" step="1" value="5"></label>
+          <label class="ctrl" for="csm-x"><span>가정 악화(남은 보험금 증가) <output id="csm-x-out"></output></span><input type="range" id="csm-x" min="0" max="60" step="1" value="0"></label>
+          <label class="ctrl" for="csm-d"><span>악화가 드러나는 해 <output id="csm-d-out"></output></span><input type="range" id="csm-d" min="1" max="15" step="1" value="5"></label>
           <div class="btn-row"><button class="btn primary" id="csm-play">재생</button><button class="btn" id="csm-re">처음으로</button></div>
         </div>
       </div>
@@ -235,7 +233,7 @@
         <div class="stat"><span class="k">누적 이익 · IFRS17</span><span class="v" id="csm-o-n">—</span></div>
         <div class="stat"><span class="k">누적 이익 · 옛 방식</span><span class="v" id="csm-o-o">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① "단기납 종신"을 고른다. 보험료는 5년 만에 다 들어오지만 보장은 30년 넘게 이어진다. 옛 방식(회색)은 이익이 처음 5년에 몰리고, IFRS17(파랑)은 30년에 고르게 퍼진다. ② "건강보험"과 "저축성"을 비교한다. 같은 보험료 100에서 남길 이익(CSM)이 건강보험 쪽이 훨씬 크다. 보험사가 보장성 상품 판매에 힘을 쏟는 이유다. ③ 가정 악화를 40% 이상으로 올린다. 악화분이 CSM을 깎다가 CSM이 바닥나면 넘친 몫이 그해 손실(빨강)로 한꺼번에 잡힌다. (보험료 합계 100, 연 해지율 3%, 할인과 이자 부리는 생략, 상품별 CSM은 건강보험 18·단기납 종신 9·저축성 3으로 둔 교육용 가정이다.)</div>
+      <div class="sim-note">해볼 것: ① "단기납 종신"을 고른다. 보험료는 5년 만에 다 들어오지만 보장은 30년 넘게 이어진다. 옛 방식(회색)은 이익이 처음 5년에 몰리고, IFRS17(파랑)은 30년에 고르게 퍼진다. ② "건강보험"과 "저축성"을 비교한다. 같은 보험료 100에서 남길 이익(CSM)이 건강보험 쪽이 훨씬 크다. 보험사가 보장성 상품 판매에 힘을 쏟는 이유다. ③ 가정 악화를 40%까지 올린다. 악화분이 CSM을 깎다가 CSM이 바닥나면(건강보험은 약 25%부터) 넘친 몫이 그해 손실(빨강)로 한꺼번에 잡힌다. (보험료 합계 100, 연 해지율 3%, 할인과 이자 부리는 생략, 상품별 CSM은 건강보험 18·단기납 종신 9·저축성 3으로 둔 교육용 가정이다.)</div>
     </div>
 
     <p>시뮬레이터에서 본 대로 IFRS17은 두 가지를 바꿨다. 하나는 <b>이익의 시간표</b>다. 보험료가 일찍 들어와도 이익은 보장을 제공하는 만큼만 나온다. 다른 하나는 <b>이익의 크기를 재는 잣대</b>다. 매출(보험료)이 아니라 CSM이 회사의 미래 이익을 보여 주는 지표가 되었고, 보험사들은 분기마다 "신계약 CSM이 얼마 늘었다"를 실적으로 내세운다.</p>
@@ -264,11 +262,11 @@
     <div class="sim" id="sim-kics">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>스트레스 시나리오와 지급여력비율</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ks-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ks-cv" role="img" aria-label="스트레스 시나리오와 지급여력비율"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>금리 하락 <output id="ks-r-out"></output></span><input type="range" id="ks-r" min="0" max="2.5" step="0.1" value="0"></label>
-          <label class="ctrl"><span>대재해 손실 <output id="ks-c-out"></output></span><input type="range" id="ks-c" min="0" max="15" step="0.5" value="0"></label>
-          <label class="ctrl"><span>자산 듀레이션 <output id="ks-d-out"></output></span><input type="range" id="ks-d" min="4" max="14" step="0.5" value="8"></label>
+          <label class="ctrl" for="ks-r"><span>금리 하락 <output id="ks-r-out"></output></span><input type="range" id="ks-r" min="0" max="2.5" step="0.1" value="0"></label>
+          <label class="ctrl" for="ks-c"><span>대재해 손실 <output id="ks-c-out"></output></span><input type="range" id="ks-c" min="0" max="15" step="0.5" value="0"></label>
+          <label class="ctrl" for="ks-d"><span>자산 듀레이션 <output id="ks-d-out"></output></span><input type="range" id="ks-d" min="4" max="14" step="0.5" value="8"></label>
           <label class="check"><input type="checkbox" id="ks-re"> 재보험(대재해 1 초과분의 80% 이전)</label>
         </div>
       </div>
@@ -293,10 +291,10 @@
     <div class="sim" id="sim-re">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>초과손해액 재보험이 꼬리를 자르는 모습</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="re-cv"></canvas></div>
+        <div class="sim-view"><canvas id="re-cv" role="img" aria-label="초과손해액 재보험이 꼬리를 자르는 모습"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보유한도(사고 1건당) <output id="re-r-out"></output></span><input type="range" id="re-r" min="100" max="3000" step="50" value="500"></label>
-          <label class="ctrl"><span>재보험 한도(보유한도 위로) <output id="re-l-out"></output></span><input type="range" id="re-l" min="0" max="20000" step="500" value="8000"></label>
+          <label class="ctrl" for="re-r"><span>보유한도(사고 1건당) <output id="re-r-out"></output></span><input type="range" id="re-r" min="100" max="3000" step="50" value="500"></label>
+          <label class="ctrl" for="re-l"><span>재보험 한도(보유한도 위로) <output id="re-l-out"></output></span><input type="range" id="re-l" min="0" max="20000" step="500" value="8000"></label>
           <div class="btn-row"><button class="btn" id="re-pause">일시정지</button><button class="btn" id="re-re">처음부터</button></div>
         </div>
       </div>
@@ -354,11 +352,11 @@
     <div class="sim" id="sim-dp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예금자보호 1억원은 어디까지 지켜 주나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dp-cv" role="img" aria-label="예금자보호 1억원은 어디까지 지켜 주나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>A생명 해지환급금 합계 <output id="dp-a-out"></output></span><input type="range" id="dp-a" min="0" max="200000000" step="1000000" value="10000000"></label>
-          <label class="ctrl"><span>A생명 사고보험금(별도 보호) <output id="dp-c-out"></output></span><input type="range" id="dp-c" min="0" max="100000000" step="1000000" value="0"></label>
-          <label class="ctrl"><span>B손해보험 해지환급금 <output id="dp-b-out"></output></span><input type="range" id="dp-b" min="0" max="150000000" step="1000000" value="5000000"></label>
+          <label class="ctrl" for="dp-a"><span>A생명 해지환급금 합계 <output id="dp-a-out"></output></span><input type="range" id="dp-a" min="0" max="200000000" step="1000000" value="10000000"></label>
+          <label class="ctrl" for="dp-c"><span>A생명 사고보험금(별도 보호) <output id="dp-c-out"></output></span><input type="range" id="dp-c" min="0" max="100000000" step="1000000" value="0"></label>
+          <label class="ctrl" for="dp-b"><span>B손해보험 해지환급금 <output id="dp-b-out"></output></span><input type="range" id="dp-b" min="0" max="150000000" step="1000000" value="5000000"></label>
           <label class="check"><input type="checkbox" id="dp-v"> A생명에 변액보험 적립금 5,000만원도 있다</label>
         </div>
       </div>

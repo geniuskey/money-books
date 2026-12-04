@@ -33,7 +33,7 @@ window.BOOK_GLOSSARY = {
     {"ko":"변동성 완화장치","en":"Volatility interruption","abbr":"VI","def":"개별 종목 가격이 짧은 시간에 일정 폭 이상 움직이면 약 2분 동안 단일가 매매로 바꿔 열기를 식히는 장치다.","chapters":["market"],"category":"m"},
     {"ko":"거래정지","en":"Trading halt","abbr":"","def":"중요한 공시, 불성실 공시, 상장폐지 사유 등으로 한 종목의 매매를 일시적으로 멈추는 조치다.","chapters":["corporate"],"category":"m"},
     {"ko":"정규장","en":"Regular session","abbr":"","def":"거래소의 정규 매매 시간으로, 국내는 오전 9시부터 오후 3시 30분까지다.","chapters":["market"],"category":"m"},
-    {"ko":"시간외 거래","en":"After-hours trading","abbr":"","def":"정규장 전후에 열리는 거래다. 정해진 가격이나 단일가로 제한적으로 체결된다.","chapters":["market"],"category":"m"},
+    {"ko":"시간외 거래","en":"After-hours trading","abbr":"","def":"정규장 전후에 열리는 거래다. 시간외 종가는 종가 한 가격으로만 체결되고, 2026년 9월부터 KRX 애프터마켓(16:00~20:00)은 정규장처럼 바로 체결된다.","chapters":["market"],"category":"m"},
     {"ko":"대체거래소","en":"Alternative trading system","abbr":"ATS","def":"거래소가 아닌 곳에서 주식 매매를 체결하는 시장이다. 국내에서는 2025년 문을 열어 정규장 앞뒤로 거래 시간을 넓혔다.","chapters":["market"],"category":"m"},
     {"ko":"호가","en":"Quote","abbr":"","def":"사거나 팔겠다고 내놓은 가격이다. 사려는 가격이 매수호가, 팔려는 가격이 매도호가다.","chapters":["orderbook"],"category":"m"},
     {"ko":"호가창","en":"Order book","abbr":"","def":"가격대별로 쌓인 매수·매도 주문의 수량을 보여 주는 표다. 위쪽에 매도, 아래쪽에 매수 잔량이 있다.","chapters":["orderbook"],"category":"m"},

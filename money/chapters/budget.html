@@ -40,8 +40,6 @@
   #st-legend i { height: 10px; width: 10px; border-radius: 3px; }
   figure.diagram svg { max-width: 560px; margin: 0 auto; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -62,14 +60,14 @@
 
   <section id="leak">
     <h2>돈은 어디로 새는가</h2>
-    <p><a href="income.html">6장</a>에서 한결의 연봉 3,600만원은 월 실수령 265만 5,840원이 되었다. 한결은 첫 달을 특별한 계획 없이 보냈다. 카드 명세서와 통장 내역을 모아 항목별로 더해 보니 생활비가 201만 5천원, 여기에 학자금 상환 10만 8,811원이 나갔다. 남은 돈은 약 53만원이다.</p>
+    <p><a href="income.html">6장</a>에서 한결의 연봉 3,600만원은 월 실수령 265만 5,830원이 되었다. 한결은 첫 달을 특별한 계획 없이 보냈다. 카드 명세서와 통장 내역을 모아 항목별로 더해 보니 생활비가 201만 5천원, 여기에 학자금 상환 10만 8,811원이 나갔다. 남은 돈은 약 53만원이다.</p>
     <p>"월급이 적어서 모을 돈이 없다"는 말은 절반만 맞다. 같은 월급으로도 어떤 사람은 50만원을, 어떤 사람은 120만원을 모은다. 차이는 대개 소득이 아니라 <b>지출의 모양</b>에서 난다. 그래서 첫걸음은 줄이는 것이 아니라 보는 것이다. 지출을 항목별로 모아 한 장에 놓는 일, 이것을 <span class="term">예산</span><span class="en">(Budget)</span>이라고 부른다. 예산은 쓰지 말라는 금지 목록이 아니라 한정된 돈을 어디에 쓸지 미리 정한 배분표다.</p>
     <p>아래 도넛은 한결의 첫 달 실수령액 전체를 조각낸 것이다. 조각이나 오른쪽 목록 위에 마우스를 올리면(휴대폰에서는 누르면) 금액이 나온다. 위의 버튼으로 같은 돈을 세 가지 방식으로 묶어 본다.</p>
 
     <div class="sim" id="sim-donut">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결의 첫 달: 266만원은 어디로 갔나</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="dn-cv"></canvas><span class="hint">조각에 올려 본다</span></div>
+        <div class="sim-view"><canvas id="dn-cv" role="img" aria-label="한결의 첫 달: 266만원은 어디로 갔나"></canvas><span class="hint">조각에 올려 본다</span></div>
         <div class="sim-controls">
           <div class="seg" id="dn-mode"><button data-value="item" class="on">항목별</button><button data-value="fix">고정·변동</button><button data-value="need">필수·선택</button></div>
         </div>
@@ -142,10 +140,10 @@
     <div class="table-wrap"><table>
       <thead><tr><th>구분</th><th>50·30·20 기준</th><th class="num">기준 금액</th><th class="num">한결 첫 달</th><th class="num">비율</th></tr></thead>
       <tbody>
-        <tr><td>필수(주거·공과금·통신·교통·기본 식비·학자금)</td><td>50%</td><td class="num">1,327,920</td><td class="num">1,328,811</td><td class="num">50.0%</td></tr>
-        <tr><td>선택(구독·외식·쇼핑·여가·기타)</td><td>30%</td><td class="num">796,752</td><td class="num">795,000</td><td class="num">29.9%</td></tr>
-        <tr><td>저축(남는 돈)</td><td>20%</td><td class="num">531,168</td><td class="num">532,029</td><td class="num">20.0%</td></tr>
-        <tr><td><b>실수령액</b></td><td>100%</td><td class="num">2,655,840</td><td class="num">2,655,840</td><td class="num">100%</td></tr>
+        <tr><td>필수(주거·공과금·통신·교통·기본 식비·학자금)</td><td>50%</td><td class="num">1,327,915</td><td class="num">1,328,811</td><td class="num">50.0%</td></tr>
+        <tr><td>선택(구독·외식·쇼핑·여가·기타)</td><td>30%</td><td class="num">796,749</td><td class="num">795,000</td><td class="num">29.9%</td></tr>
+        <tr><td>저축(남는 돈)</td><td>20%</td><td class="num">531,166</td><td class="num">532,019</td><td class="num">20.0%</td></tr>
+        <tr><td><b>실수령액</b></td><td>100%</td><td class="num">2,655,830</td><td class="num">2,655,830</td><td class="num">100%</td></tr>
       </tbody>
     </table></div>
 
@@ -160,7 +158,7 @@
     <div class="sim" id="sim-edit">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예산 편집기: 막대를 끌어 돈을 옮긴다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="ed-cv"></canvas><span class="hint">막대 끝을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ed-cv" role="img" aria-label="예산 편집기: 막대를 끌어 돈을 옮긴다"></canvas><span class="hint">막대 끝을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="ed-first">첫 달 예산</button><button class="btn primary" id="ed-plan">한결의 재설계안</button></div>
         </div>
@@ -218,10 +216,10 @@
     <div class="sim" id="sim-month">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한 달 잔고 곡선: 선저축 vs 후저축</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mo-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mo-cv" role="img" aria-label="한 달 잔고 곡선: 선저축 vs 후저축"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="mo-mode"><button data-value="post" class="on">후저축</button><button data-value="pre">선저축 100만</button></div>
-          <label class="ctrl"><span>보이는 돈에 끌리는 정도 <output id="mo-g-out"></output></span><input type="range" id="mo-g" min="0" max="1" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="mo-g"><span>보이는 돈에 끌리는 정도 <output id="mo-g-out"></output></span><input type="range" id="mo-g" min="0" max="1" step="0.05" value="0.4"></label>
           <div class="btn-row"><button class="btn primary" id="mo-play">한 달 재생</button></div>
         </div>
       </div>
@@ -250,10 +248,10 @@
     <div class="sim" id="sim-flow">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>월급날의 흐름: 통장 쪼개기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fl-cv" role="img" aria-label="월급날의 흐름: 통장 쪼개기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>저축 자동이체 <output id="fl-save-out"></output></span><input type="range" id="fl-save" min="0" max="1500000" step="50000" value="700000"></label>
-          <label class="ctrl"><span>비상금 자동이체 <output id="fl-em-out"></output></span><input type="range" id="fl-em" min="0" max="500000" step="50000" value="300000"></label>
+          <label class="ctrl" for="fl-save"><span>저축 자동이체 <output id="fl-save-out"></output></span><input type="range" id="fl-save" min="0" max="1500000" step="50000" value="700000"></label>
+          <label class="ctrl" for="fl-em"><span>비상금 자동이체 <output id="fl-em-out"></output></span><input type="range" id="fl-em" min="0" max="500000" step="50000" value="300000"></label>
           <div class="btn-row"><button class="btn primary" id="fl-go">월급날</button></div>
         </div>
       </div>
@@ -280,11 +278,11 @@
     <div class="sim" id="sim-latte">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>커피 한 잔의 30년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lt-cv"></canvas><span class="hint">그래프를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lt-cv" role="img" aria-label="커피 한 잔의 30년"></canvas><span class="hint">그래프를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한 잔 가격 <output id="lt-p-out"></output></span><input type="range" id="lt-p" min="2000" max="8000" step="500" value="5000"></label>
-          <label class="ctrl"><span>한 달 횟수 <output id="lt-n-out"></output></span><input type="range" id="lt-n" min="0" max="40" step="1" value="20"></label>
-          <label class="ctrl"><span>연 수익률 가정 <output id="lt-r-out"></output></span><input type="range" id="lt-r" min="0" max="0.1" step="0.005" value="0.05"></label>
+          <label class="ctrl" for="lt-p"><span>한 잔 가격 <output id="lt-p-out"></output></span><input type="range" id="lt-p" min="2000" max="8000" step="500" value="5000"></label>
+          <label class="ctrl" for="lt-n"><span>한 달 횟수 <output id="lt-n-out"></output></span><input type="range" id="lt-n" min="0" max="40" step="1" value="20"></label>
+          <label class="ctrl" for="lt-r"><span>연 수익률 가정 <output id="lt-r-out"></output></span><input type="range" id="lt-r" min="0" max="0.1" step="0.005" value="0.05"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -306,7 +304,7 @@
     <div class="sim" id="sim-subs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>구독 목록: 한 달 몇천 원의 10년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sb-cv" role="img" aria-label="구독 목록: 한 달 몇천 원의 10년"></canvas></div>
         <div class="sim-controls">
           <div class="sub-list" id="sb-list">
             <span class="ctrl-cap">구독 중인 서비스</span>
@@ -319,8 +317,8 @@
             <label class="check"><input type="checkbox" data-v="9900"><span>운동 앱</span><em>9,900</em></label>
             <label class="check"><input type="checkbox" data-v="9900"><span>전자책</span><em>9,900</em></label>
           </div>
-          <label class="ctrl"><span>요금 인상(연) <output id="sb-up-out"></output></span><input type="range" id="sb-up" min="0" max="0.1" step="0.01" value="0.03"></label>
-          <label class="ctrl"><span>대신 모으면 수익률(연) <output id="sb-r-out"></output></span><input type="range" id="sb-r" min="0" max="0.08" step="0.005" value="0.05"></label>
+          <label class="ctrl" for="sb-up"><span>요금 인상(연) <output id="sb-up-out"></output></span><input type="range" id="sb-up" min="0" max="0.1" step="0.01" value="0.03"></label>
+          <label class="ctrl" for="sb-r"><span>대신 모으면 수익률(연) <output id="sb-r-out"></output></span><input type="range" id="sb-r" min="0" max="0.08" step="0.005" value="0.05"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -342,11 +340,11 @@
     <div class="sim" id="sim-inst">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>할부의 총비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="in-cv"></canvas></div>
+        <div class="sim-view"><canvas id="in-cv" role="img" aria-label="할부의 총비용"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>물건 가격 <output id="in-p-out"></output></span><input type="range" id="in-p" min="100000" max="3000000" step="100000" value="1200000"></label>
-          <label class="ctrl"><span>할부 개월 <output id="in-n-out"></output></span><input type="range" id="in-n" min="2" max="24" step="1" value="12"></label>
-          <label class="ctrl"><span>할부 수수료율(연) <output id="in-r-out"></output></span><input type="range" id="in-r" min="0" max="0.2" step="0.005" value="0.15"></label>
+          <label class="ctrl" for="in-p"><span>물건 가격 <output id="in-p-out"></output></span><input type="range" id="in-p" min="100000" max="3000000" step="100000" value="1200000"></label>
+          <label class="ctrl" for="in-n"><span>할부 개월 <output id="in-n-out"></output></span><input type="range" id="in-n" min="2" max="24" step="1" value="12"></label>
+          <label class="ctrl" for="in-r"><span>할부 수수료율(연) <output id="in-r-out"></output></span><input type="range" id="in-r" min="0" max="0.2" step="0.005" value="0.15"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>원금</span><span><i style="background:var(--bad)"></i>할부 수수료</span></div>
@@ -370,7 +368,7 @@
     <div class="sim" id="sim-stack">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>쌓이는 할부: 미래의 월급이 이미 쓰여 있다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="쌓이는 할부: 미래의 월급이 이미 쓰여 있다"></canvas></div>
         <div class="sim-controls">
           <span class="ctrl-cap">이번 달에 하나 더 산다(무이자)</span>
           <div class="btn-row">
@@ -429,11 +427,11 @@
     <div class="sim" id="sim-life">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연봉이 오르면 저축도 오를까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lf-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lf-cv" role="img" aria-label="연봉이 오르면 저축도 오를까"></canvas></div>
         <div class="sim-controls">
-          <div class="seg" id="lf-start"><button data-value="532029" class="on">첫해 저축 53만</button><button data-value="1000000">첫해 저축 100만</button></div>
-          <label class="ctrl"><span>연봉 인상률(연) <output id="lf-raise-out"></output></span><input type="range" id="lf-raise" min="0" max="0.08" step="0.005" value="0.03"></label>
-          <label class="ctrl"><span>인상분 중 소비로 가는 몫 <output id="lf-abs-out"></output></span><input type="range" id="lf-abs" min="0" max="1" step="0.05" value="1"></label>
+          <div class="seg" id="lf-start"><button data-value="532019" class="on">첫해 저축 53만</button><button data-value="1000000">첫해 저축 100만</button></div>
+          <label class="ctrl" for="lf-raise"><span>연봉 인상률(연) <output id="lf-raise-out"></output></span><input type="range" id="lf-raise" min="0" max="0.08" step="0.005" value="0.03"></label>
+          <label class="ctrl" for="lf-abs"><span>인상분 중 소비로 가는 몫 <output id="lf-abs-out"></output></span><input type="range" id="lf-abs" min="0" max="1" step="0.05" value="1"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--ok)"></i>월 실수령</span><span><i style="background:var(--bad)"></i>월 지출</span><span><i style="background:var(--accent)"></i>월 저축(사이 간격)</span></div>
@@ -497,9 +495,9 @@
     <div class="sim" id="sim-wait">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>장바구니에서 하루 기다리기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="wt-cv" role="img" aria-label="장바구니에서 하루 기다리기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기다린 시간 <output id="wt-h-out"></output></span><input type="range" id="wt-h" min="0" max="72" step="1" value="0"></label>
+          <label class="ctrl" for="wt-h"><span>기다린 시간 <output id="wt-h-out"></output></span><input type="range" id="wt-h" min="0" max="72" step="1" value="0"></label>
           <div class="btn-row"><button class="btn primary" id="wt-play">시간 흘려보내기</button><button class="btn" id="wt-re">다시</button></div>
         </div>
       </div>
@@ -537,7 +535,7 @@
         <tr><td>쇼핑·여가</td><td class="num">400,000</td><td class="num">180,000</td><td class="num">−220,000</td></tr>
         <tr><td>경조사·기타</td><td class="num">100,000</td><td class="num">70,000</td><td class="num">−30,000</td></tr>
         <tr><td><b>지출 합계</b></td><td class="num">2,123,811</td><td class="num">1,648,811</td><td class="num">−475,000</td></tr>
-        <tr><td><b>저축(실수령 2,655,840 − 지출)</b></td><td class="num">532,029</td><td class="num">1,007,029</td><td class="num">+475,000</td></tr>
+        <tr><td><b>저축(실수령 2,655,830 − 지출)</b></td><td class="num">532,019</td><td class="num">1,007,019</td><td class="num">+475,000</td></tr>
         <tr><td>저축률</td><td class="num">20.0%</td><td class="num">37.9%</td><td class="num"></td></tr>
       </tbody>
     </table></div>
@@ -545,16 +543,16 @@
     <p>재설계안을 50·30·20의 자로 다시 재면 필수 48.3%, 선택 13.7%, 저축 37.9%다. 기준선보다 선택을 크게 줄이고 저축을 거의 두 배로 늘린 '50·15·35'형이다. 외식과 쇼핑을 반 이상 줄인 것은 쉽지 않은 선택이었다. 그런데 한결은 커피가 아니라 저녁 외식과 충동 쇼핑을 줄였다. 남겨 둔 외식·카페 10만원은 거의 매일 아침 커피 한 잔 몫이다. 한결에게 그 커피는 하루 중 가장 아끼는 즐거움이기 때문이다. 줄일 곳을 고르는 기준은 금액이 아니라 <b>기쁨 대비 비용</b>이다.</p>
 
     <div class="slip">
-      <div class="row"><span>월 실수령(25일 입금)</span><span>2,655,840</span></div>
+      <div class="row"><span>월 실수령(25일 입금)</span><span>2,655,830</span></div>
       <div class="row"><span>→ 저축 통장 자동이체(월급날)</span><span>−1,000,000</span></div>
       <div class="row"><span>→ 고정비 통장(월세·관리비·통신·구독·학자금)</span><span>−888,811</span></div>
-      <div class="row total"><span>생활비 통장(교통·식비·외식·쇼핑·기타)</span><span>767,029</span></div>
+      <div class="row total"><span>생활비 통장(교통·식비·외식·쇼핑·기타)</span><span>767,019</span></div>
     </div>
 
     <div class="casefile">
       <div class="tag"><b>LEDGER 한결</b><span>한결의 가계부 · 7장</span></div>
       <h4>남는 돈 53만원에서, 먼저 떼는 돈 100만원으로</h4>
-      <p>첫 달 한결의 지출은 학자금 상환을 포함해 212만 3,811원, 남는 돈은 53만 2,029원이었다. 비율로는 정확히 50·30·20이었지만, 저축이 '남는 돈'이었기 때문에 다음 달에도 같다는 보장이 없었다. 한결은 지출을 네 칸으로 나눠 구독과 통신을 먼저 정리하고, 외식·쇼핑에 상한을 두어 지출을 47만 5천원 줄였다. 그리고 순서를 바꿨다. 월급날 100만원이 저축 통장으로 먼저 빠져나가고, 고정비 88만 8,811원이 자동이체되고, 남은 76만 7,029원이 생활비 통장에 들어간다. 이 통장의 잔고가 한 달 동안 쓸 수 있는 돈의 전부다.</p>
+      <p>첫 달 한결의 지출은 학자금 상환을 포함해 212만 3,811원, 남는 돈은 53만 2,019원이었다. 비율로는 정확히 50·30·20이었지만, 저축이 '남는 돈'이었기 때문에 다음 달에도 같다는 보장이 없었다. 한결은 지출을 네 칸으로 나눠 구독과 통신을 먼저 정리하고, 외식·쇼핑에 상한을 두어 지출을 47만 5천원 줄였다. 그리고 순서를 바꿨다. 월급날 100만원이 저축 통장으로 먼저 빠져나가고, 고정비 88만 8,811원이 자동이체되고, 남은 76만 7,029원이 생활비 통장에 들어간다. 이 통장의 잔고가 한 달 동안 쓸 수 있는 돈의 전부다.</p>
       <p>매일 마시던 커피 한 잔(5,000원 × 한 달 20잔)은 지켰다. 이 돈을 30년 동안 연 5%로 굴렸다면 약 8,150만원이 된다는 것을 알고도 지킨 것이다. 기회비용을 알고 고른 지출은 낭비가 아니다.</p>
       <div class="clue">
         <div><b>이 장에서 정한 것</b>월 저축 100만원(저축률 37.9%), 월급날 선저축 자동이체, 통장 네 개(급여·고정비·저축·생활비)</div>

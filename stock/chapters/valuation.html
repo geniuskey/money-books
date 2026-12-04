@@ -34,8 +34,6 @@
   figure.diagram svg { max-width: 520px; margin: 0 auto; }
   figure.diagram svg .t-mono { font-size: 12px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -74,9 +72,9 @@
     <div class="sim" id="sim-ladder">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>할인 사다리: 해마다 받는 100만원의 오늘 가치</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ld-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ld-cv" role="img" aria-label="할인 사다리: 해마다 받는 100만원의 오늘 가치"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>할인율 <output id="ld-r-out"></output></span><input type="range" id="ld-r" min="0" max="0.2" step="0.005" value="0.09"></label>
+          <label class="ctrl" for="ld-r"><span>할인율 <output id="ld-r-out"></output></span><input type="range" id="ld-r" min="0" max="0.2" step="0.005" value="0.09"></label>
           <div class="btn-row"><button class="btn primary" id="ld-play">할인 재생</button></div>
         </div>
       </div>
@@ -102,10 +100,10 @@
     <div class="sim" id="sim-capm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>증권시장선 위의 다섯 회사</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cp-cv"></canvas><span class="hint">위아래로 끌어 위험 프리미엄을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="cp-cv" role="img" aria-label="증권시장선 위의 다섯 회사"></canvas><span class="hint">위아래로 끌어 위험 프리미엄을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>무위험 수익률(국채) <output id="cp-rf-out"></output></span><input type="range" id="cp-rf" min="0.01" max="0.06" step="0.0025" value="0.035"></label>
-          <label class="ctrl"><span>시장 위험 프리미엄 <output id="cp-mrp-out"></output></span><input type="range" id="cp-mrp" min="0.02" max="0.09" step="0.0025" value="0.055"></label>
+          <label class="ctrl" for="cp-rf"><span>무위험 수익률(국채) <output id="cp-rf-out"></output></span><input type="range" id="cp-rf" min="0.01" max="0.06" step="0.0025" value="0.035"></label>
+          <label class="ctrl" for="cp-mrp"><span>시장 위험 프리미엄 <output id="cp-mrp-out"></output></span><input type="range" id="cp-mrp" min="0.02" max="0.09" step="0.0025" value="0.055"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -125,11 +123,11 @@
     <div class="sim" id="sim-wacc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>WACC: 두 자본 비용의 넓이 평균</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="wc-cv" role="img" aria-label="WACC: 두 자본 비용의 넓이 평균"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>부채 비중 D/(D+E) <output id="wc-d-out"></output></span><input type="range" id="wc-d" min="0" max="0.7" step="0.001" value="0.217"></label>
-          <label class="ctrl"><span><span>자기자본 비용 r<sub>E</sub></span> <output id="wc-re-out"></output></span><input type="range" id="wc-re" min="0.06" max="0.16" step="0.0005" value="0.1065"></label>
-          <label class="ctrl"><span><span>부채 이자율 r<sub>D</sub></span> <output id="wc-rd-out"></output></span><input type="range" id="wc-rd" min="0.02" max="0.1" step="0.0025" value="0.05"></label>
+          <label class="ctrl" for="wc-d"><span>부채 비중 D/(D+E) <output id="wc-d-out"></output></span><input type="range" id="wc-d" min="0" max="0.7" step="0.001" value="0.217"></label>
+          <label class="ctrl" for="wc-re"><span><span>자기자본 비용 r<sub>E</sub></span> <output id="wc-re-out"></output></span><input type="range" id="wc-re" min="0.06" max="0.16" step="0.0005" value="0.1065"></label>
+          <label class="ctrl" for="wc-rd"><span><span>부채 이자율 r<sub>D</sub></span> <output id="wc-rd-out"></output></span><input type="range" id="wc-rd" min="0.02" max="0.1" step="0.0025" value="0.05"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -151,10 +149,10 @@
     <div class="sim" id="sim-fcf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>영업이익에서 잉여현금흐름까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fc-cv" role="img" aria-label="영업이익에서 잉여현금흐름까지"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>설비투자 <output id="fc-capex-out"></output></span><input type="range" id="fc-capex" min="4000" max="11000" step="100" value="7700"></label>
-          <label class="ctrl"><span>운전자본 증가 <output id="fc-wc-out"></output></span><input type="range" id="fc-wc" min="-1000" max="2000" step="100" value="500"></label>
+          <label class="ctrl" for="fc-capex"><span>설비투자 <output id="fc-capex-out"></output></span><input type="range" id="fc-capex" min="4000" max="11000" step="100" value="7700"></label>
+          <label class="ctrl" for="fc-wc"><span>운전자본 증가 <output id="fc-wc-out"></output></span><input type="range" id="fc-wc" min="-1000" max="2000" step="100" value="500"></label>
           <div class="btn-row"><button class="btn primary" id="fc-next">다음 단계</button><button class="btn" id="fc-all">한 번에</button><button class="btn" id="fc-re">처음부터</button></div>
         </div>
       </div>
@@ -259,14 +257,14 @@
     <div class="sim" id="sim-dcf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한빛반도체 DCF 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="한빛반도체 DCF 계산기"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>올해 FCF</span>
             <div class="seg" id="dc-f"><button data-value="4000">4,000억</button><button data-value="5000" class="on">5,000억</button><button data-value="6000">6,000억</button></div>
           </div>
-          <label class="ctrl"><span>5년 성장률 <output id="dc-g-out"></output></span><input type="range" id="dc-g" min="-0.05" max="0.2" step="0.005" value="0.08"></label>
-          <label class="ctrl"><span>WACC <output id="dc-w-out"></output></span><input type="range" id="dc-w" min="0.06" max="0.14" step="0.0025" value="0.09"></label>
-          <label class="ctrl"><span>영구성장률 <output id="dc-tg-out"></output></span><input type="range" id="dc-tg" min="0" max="0.04" step="0.0025" value="0.02"></label>
+          <label class="ctrl" for="dc-g"><span>5년 성장률 <output id="dc-g-out"></output></span><input type="range" id="dc-g" min="-0.05" max="0.2" step="0.005" value="0.08"></label>
+          <label class="ctrl" for="dc-w"><span>WACC <output id="dc-w-out"></output></span><input type="range" id="dc-w" min="0.06" max="0.14" step="0.0025" value="0.09"></label>
+          <label class="ctrl" for="dc-tg"><span>영구성장률 <output id="dc-tg-out"></output></span><input type="range" id="dc-tg" min="0" max="0.04" step="0.0025" value="0.02"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -284,10 +282,10 @@
     <div class="sim" id="sim-tv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가치의 몇 %가 터미널 가치인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tv-cv"></canvas><span class="hint">도넛 조각에 마우스를 올린다</span></div>
+        <div class="sim-view"><canvas id="tv-cv" role="img" aria-label="가치의 몇 %가 터미널 가치인가"></canvas><span class="hint">도넛 조각에 마우스를 올린다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>예측 기간 <output id="tv-n-out"></output></span><input type="range" id="tv-n" min="3" max="20" step="1" value="5"></label>
-          <label class="ctrl"><span>영구성장률 <output id="tv-tg-out"></output></span><input type="range" id="tv-tg" min="0" max="0.04" step="0.0025" value="0.02"></label>
+          <label class="ctrl" for="tv-n"><span>예측 기간 <output id="tv-n-out"></output></span><input type="range" id="tv-n" min="3" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="tv-tg"><span>영구성장률 <output id="tv-tg-out"></output></span><input type="range" id="tv-tg" min="0" max="0.04" step="0.0025" value="0.02"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -309,9 +307,9 @@
     <div class="sim" id="sim-gordon">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고든 곡선: 누리식품의 성장률을 끌어 보기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gd-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="gd-cv" role="img" aria-label="고든 곡선: 누리식품의 성장률을 끌어 보기"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>요구수익률 r <output id="gd-r-out"></output></span><input type="range" id="gd-r" min="0.05" max="0.1" step="0.0025" value="0.07"></label>
+          <label class="ctrl" for="gd-r"><span>요구수익률 r <output id="gd-r-out"></output></span><input type="range" id="gd-r" min="0.05" max="0.1" step="0.0025" value="0.07"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -329,7 +327,7 @@
     <div class="sim" id="sim-heat">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>민감도 히트맵: WACC × 영구성장률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hm-cv"></canvas><span class="hint">칸을 가리킨다</span></div>
+        <div class="sim-view"><canvas id="hm-cv" role="img" aria-label="민감도 히트맵: WACC × 영구성장률"></canvas><span class="hint">칸을 가리킨다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>5년 성장률</span>
             <div class="seg" id="hm-g"><button data-value="0.04">4%</button><button data-value="0.08" class="on">8%</button><button data-value="0.12">12%</button></div>
@@ -355,7 +353,7 @@
     <div class="sim" id="sim-guess">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>주당 가치 맞히기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gs-cv"></canvas><span class="hint">수직선 위 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="gs-cv" role="img" aria-label="주당 가치 맞히기"></canvas><span class="hint">수직선 위 점을 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="gs-go">정답 공개</button><button class="btn" id="gs-next">다음 문제</button></div>
           <p style="margin:0;font-size:13.5px;color:var(--text-dim)">FCF가 20% 크면 가치도 대략 20% 남짓 크다. WACC 1%p는 약 15~20%, 영구성장률 1%p는 약 11~15%, 성장률 4%p는 약 17~20%를 움직인다.</p>
@@ -379,11 +377,11 @@
     <div class="sim" id="sim-ddm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>누리식품 2단계 배당할인</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dd-cv" role="img" aria-label="누리식품 2단계 배당할인"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1단계 배당 성장률 g₁ <output id="dd-g1-out"></output></span><input type="range" id="dd-g1" min="0" max="0.1" step="0.005" value="0.04"></label>
-          <label class="ctrl"><span>1단계 기간 <output id="dd-n-out"></output></span><input type="range" id="dd-n" min="1" max="15" step="1" value="5"></label>
-          <label class="ctrl"><span>요구수익률 r <output id="dd-r-out"></output></span><input type="range" id="dd-r" min="0.05" max="0.1" step="0.0025" value="0.07"></label>
+          <label class="ctrl" for="dd-g1"><span>1단계 배당 성장률 g₁ <output id="dd-g1-out"></output></span><input type="range" id="dd-g1" min="0" max="0.1" step="0.005" value="0.04"></label>
+          <label class="ctrl" for="dd-n"><span>1단계 기간 <output id="dd-n-out"></output></span><input type="range" id="dd-n" min="1" max="15" step="1" value="5"></label>
+          <label class="ctrl" for="dd-r"><span>요구수익률 r <output id="dd-r-out"></output></span><input type="range" id="dd-r" min="0.05" max="0.1" step="0.0025" value="0.07"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -406,12 +404,12 @@
     <div class="sim" id="sim-rev">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>역DCF: 가격이 가정하는 성장률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rv-cv"></canvas><span class="hint">가격선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="rv-cv" role="img" aria-label="역DCF: 가격이 가정하는 성장률"></canvas><span class="hint">가격선을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>회사</span>
             <div class="seg" id="rv-co"><button data-value="hanbit" class="on">한빛반도체</button><button data-value="moa">모아플랫폼</button></div>
           </div>
-          <label class="ctrl"><span>가격(현재가의 배수) <output id="rv-p-out"></output></span><input type="range" id="rv-p" min="0.4" max="2" step="0.02" value="1"></label>
+          <label class="ctrl" for="rv-p"><span>가격(현재가의 배수) <output id="rv-p-out"></output></span><input type="range" id="rv-p" min="0.4" max="2" step="0.02" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -434,10 +432,10 @@
     <div class="sim" id="sim-field">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>멀티플 평가와 DCF 비교(축구장 차트)</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ff-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ff-cv" role="img" aria-label="멀티플 평가와 DCF 비교(축구장 차트)"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>동종 회사 PER 중심 <output id="ff-per-out"></output></span><input type="range" id="ff-per" min="5" max="20" step="0.5" value="10"></label>
-          <label class="ctrl"><span>PER 범위 폭(±) <output id="ff-wid-out"></output></span><input type="range" id="ff-wid" min="0.5" max="5" step="0.5" value="2"></label>
+          <label class="ctrl" for="ff-per"><span>동종 회사 PER 중심 <output id="ff-per-out"></output></span><input type="range" id="ff-per" min="5" max="20" step="0.5" value="10"></label>
+          <label class="ctrl" for="ff-wid"><span>PER 범위 폭(±) <output id="ff-wid-out"></output></span><input type="range" id="ff-wid" min="0.5" max="5" step="0.5" value="2"></label>
           <label class="check"><input type="checkbox" id="ff-hot"> 업종 전체가 50% 비싸게 거래되는 시기</label>
         </div>
       </div>
@@ -460,7 +458,7 @@
     <div class="sim" id="sim-scen">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시나리오 트리: 확률을 끌어 기대 가치 구하기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">아래 막대의 경계를 끈다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="시나리오 트리: 확률을 끌어 기대 가치 구하기"></canvas><span class="hint">아래 막대의 경계를 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">확률 (낙관/기본/비관)</span><span class="v" id="sc-o-p">—</span></div>
@@ -476,10 +474,10 @@
     <div class="sim" id="sim-mc">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>몬테카를로 DCF: 가치의 분포</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="몬테카를로 DCF: 가치의 분포"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>성장률 불확실성(σ) <output id="mc-sg-out"></output></span><input type="range" id="mc-sg" min="0" max="0.08" step="0.005" value="0.04"></label>
-          <label class="ctrl"><span>WACC 불확실성(σ) <output id="mc-sw-out"></output></span><input type="range" id="mc-sw" min="0" max="0.02" step="0.0025" value="0.0075"></label>
+          <label class="ctrl" for="mc-sg"><span>성장률 불확실성(σ) <output id="mc-sg-out"></output></span><input type="range" id="mc-sg" min="0" max="0.08" step="0.005" value="0.04"></label>
+          <label class="ctrl" for="mc-sw"><span>WACC 불확실성(σ) <output id="mc-sw-out"></output></span><input type="range" id="mc-sw" min="0" max="0.02" step="0.0025" value="0.0075"></label>
           <div class="btn-row"><button class="btn primary" id="mc-run">2,000번 돌리기</button><button class="btn" id="mc-re">다시 뽑기</button></div>
         </div>
       </div>
@@ -522,9 +520,9 @@
     <div class="sim" id="sim-mos">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>안전마진과 살 가격</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ms-cv"></canvas><span class="hint">실제 가치 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="ms-cv" role="img" aria-label="안전마진과 살 가격"></canvas><span class="hint">실제 가치 점을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>요구하는 안전마진 <output id="ms-m-out"></output></span><input type="range" id="ms-m" min="0" max="0.5" step="0.01" value="0.3"></label>
+          <label class="ctrl" for="ms-m"><span>요구하는 안전마진 <output id="ms-m-out"></output></span><input type="range" id="ms-m" min="0" max="0.5" step="0.01" value="0.3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -541,11 +539,11 @@
     <div class="sim" id="sim-tornado">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>종합: 한빛반도체 가치의 범위 만들기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="td-cv"></canvas></div>
+        <div class="sim-view"><canvas id="td-cv" role="img" aria-label="종합: 한빛반도체 가치의 범위 만들기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>성장률 오차 ± <output id="td-g-out"></output></span><input type="range" id="td-g" min="0" max="0.06" step="0.005" value="0.04"></label>
-          <label class="ctrl"><span>WACC 오차 ± <output id="td-w-out"></output></span><input type="range" id="td-w" min="0" max="0.02" step="0.0025" value="0.01"></label>
-          <label class="ctrl"><span>영구성장률 오차 ± <output id="td-t-out"></output></span><input type="range" id="td-t" min="0" max="0.015" step="0.0025" value="0.01"></label>
+          <label class="ctrl" for="td-g"><span>성장률 오차 ± <output id="td-g-out"></output></span><input type="range" id="td-g" min="0" max="0.06" step="0.005" value="0.04"></label>
+          <label class="ctrl" for="td-w"><span>WACC 오차 ± <output id="td-w-out"></output></span><input type="range" id="td-w" min="0" max="0.02" step="0.0025" value="0.01"></label>
+          <label class="ctrl" for="td-t"><span>영구성장률 오차 ± <output id="td-t-out"></output></span><input type="range" id="td-t" min="0" max="0.015" step="0.0025" value="0.01"></label>
         </div>
       </div>
       <div class="sim-readout">

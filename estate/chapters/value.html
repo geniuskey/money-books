@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -107,11 +105,11 @@
     <div class="sim" id="sim-yd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>임대수익률 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="yd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="yd-cv" role="img" aria-label="임대수익률 계산기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>매매 시세 <output id="yd-p-out"></output></span><input type="range" id="yd-p" min="3" max="50" step="0.1" value="6.2"></label>
-          <label class="ctrl"><span>전세 보증금 <output id="yd-j-out"></output></span><input type="range" id="yd-j" min="1" max="25" step="0.1" value="4"></label>
-          <label class="ctrl"><span>전월세 전환율 <output id="yd-c-out"></output></span><input type="range" id="yd-c" min="3" max="8" step="0.25" value="5"></label>
+          <label class="ctrl" for="yd-p"><span>매매 시세 <output id="yd-p-out"></output></span><input type="range" id="yd-p" min="3" max="50" step="0.1" value="6.2"></label>
+          <label class="ctrl" for="yd-j"><span>전세 보증금 <output id="yd-j-out"></output></span><input type="range" id="yd-j" min="1" max="25" step="0.1" value="4"></label>
+          <label class="ctrl" for="yd-c"><span>전월세 전환율 <output id="yd-c-out"></output></span><input type="range" id="yd-c" min="3" max="8" step="0.25" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -141,11 +139,11 @@
     <div class="sim" id="sim-cv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 곡선 위의 집값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cv-cv"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="cv-cv" role="img" aria-label="금리 곡선 위의 집값"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="cv-h"><button data-value="B" class="on">C아파트</button><button data-value="A">서울 A구</button><button data-value="G">강남권</button></div>
-          <label class="ctrl"><span>위험 프리미엄 <output id="cv-p-out"></output></span><input type="range" id="cv-p" min="0" max="5" step="0.1" value="2"></label>
-          <label class="ctrl"><span>임대료 기대 성장률 <output id="cv-g-out"></output></span><input type="range" id="cv-g" min="0" max="4" step="0.1" value="1.8"></label>
+          <label class="ctrl" for="cv-p"><span>위험 프리미엄 <output id="cv-p-out"></output></span><input type="range" id="cv-p" min="0" max="5" step="0.1" value="2"></label>
+          <label class="ctrl" for="cv-g"><span>임대료 기대 성장률 <output id="cv-g-out"></output></span><input type="range" id="cv-g" min="0" max="4" step="0.1" value="1.8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -154,7 +152,7 @@
         <div class="stat"><span class="k">금리 +1%p</span><span class="v" id="cv-o-u">—</span></div>
         <div class="stat"><span class="k">금리 −1%p</span><span class="v" id="cv-o-d">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 금리 3%에서 이론 가격은 6억 2,500만원으로 시세와 거의 같다. 금리가 1%p 오르면 4억 7,600만원(−24%), 1%p 내리면 9억 900만원(+45%)이다. 같은 1%p인데 내릴 때가 오를 때보다 두 배 가까이 크다. ② 점을 금리 6%로 끈다. 같은 ±1%p가 −14%, +19%로 줄어든다. 점을 1%로 끌면 −1%p가 가격을 여섯 배로 만든다. 금리가 낮을수록 1%p가 무겁다. ③ 성장률을 4%로 올리고 점을 왼쪽으로 끈다. 분모가 0에 닿는 곳에서 가격이 무한대로 튀고, 그 왼쪽은 모형이 무너지는 구간이다. ④ 강남권을 고른다. 임대료 환산 8,000만원(전세 16억원 × 5%)으로 시세 40억원이 나오려면 성장률이 3.0%여야 한다. 분모가 2.0%뿐이라 금리 +1%p에 −33%, −1%p에 +100%다. 성장률을 2.0%로 1%p만 낮춰도 −33%다. 서울 A구도 성장률 2.9%, ±1%p에 −33%·+94%로 비슷하다. (교육용 모형. C아파트의 임대료는 전세 4억원을 연 5%로 환산한 2,000만원으로 고정했다. 금리가 바뀌어도 임대료와 위험 프리미엄, 성장률이 그대로라고 가정했다. 지역 시세는 교육용 값이다.)</div>
+      <div class="sim-note">해볼 것: ① 금리 3%에서 이론 가격은 6억 2,500만원으로 시세와 거의 같다. 금리가 1%p 오르면 4억 7,600만원(−24%), 1%p 내리면 9억 900만원(+45%)이다. 같은 1%p인데 내릴 때가 오를 때보다 두 배 가까이 크다. ② 점을 금리 6%로 끈다. 같은 ±1%p가 −14%, +19%로 줄어든다. 점을 1%로 끌면 −1%p가 가격을 여섯 배로 만든다. 금리가 낮을수록 1%p가 무겁다. ③ 성장률을 4%로 올리고 점을 왼쪽으로 끈다. 분모가 0에 닿는 곳에서 가격이 무한대로 튀고, 그 왼쪽은 모형이 무너지는 구간이다. ④ 강남권을 고른다. 임대료 환산 8,000만원(전세 16억원 × 5%)으로 시세 40억원이 나오려면 성장률이 3.0%여야 한다. 분모가 2.0%뿐이라 금리 +1%p에 −33%, −1%p에 +100%다. 성장률을 2.0%로 1%p만 낮춰도 −33%다. 서울 A구도 성장률 2.9%, ±1%p에 −32%·+91%로 비슷하다. (교육용 모형. C아파트의 임대료는 전세 4억원을 연 5%로 환산한 2,000만원으로 고정했다. 금리가 바뀌어도 임대료와 위험 프리미엄, 성장률이 그대로라고 가정했다. 지역 시세는 교육용 값이다.)</div>
     </div>
 
     <p>곡선이 아래로 볼록하게 휘어 있다는 것이 핵심이다. 가격은 분모에 반비례하므로, 분모가 작을 때(금리가 낮을 때) 분모의 같은 변화가 가격을 훨씬 크게 바꾼다. 금리가 낮던 시기에 집값이 크게 오르고, 그 시기에 산 집이 금리가 오를 때 크게 흔들리는 것도 이 볼록성 때문이다.</p>
@@ -198,9 +196,9 @@
     <div class="sim" id="sim-gr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>성장 기대와 가격의 폭발</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gr-cv"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="gr-cv" role="img" aria-label="성장 기대와 가격의 폭발"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>할인율(금리 + 위험) <output id="gr-d-out"></output></span><input type="range" id="gr-d" min="3" max="8" step="0.25" value="5"></label>
+          <label class="ctrl" for="gr-d"><span>할인율(금리 + 위험) <output id="gr-d-out"></output></span><input type="range" id="gr-d" min="3" max="8" step="0.25" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -223,10 +221,10 @@
     <div class="sim" id="sim-af">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리가 바꾸는 살 수 있는 가격</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="af-cv"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="af-cv" role="img" aria-label="금리가 바꾸는 살 수 있는 가격"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가구 연소득 <output id="af-i-out"></output></span><input type="range" id="af-i" min="3000" max="20000" step="500" value="7000"></label>
-          <label class="ctrl"><span>자기 돈 <output id="af-e-out"></output></span><input type="range" id="af-e" min="0" max="10" step="0.1" value="2"></label>
+          <label class="ctrl" for="af-i"><span>가구 연소득 <output id="af-i-out"></output></span><input type="range" id="af-i" min="3000" max="20000" step="500" value="7000"></label>
+          <label class="ctrl" for="af-e"><span>자기 돈 <output id="af-e-out"></output></span><input type="range" id="af-e" min="0" max="10" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -266,10 +264,10 @@
     <div class="sim" id="sim-pir">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 PIR, 다른 부담</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pir-cv"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="pir-cv" role="img" aria-label="같은 PIR, 다른 부담"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>대출 금리 <output id="pir-r-out"></output></span><input type="range" id="pir-r" min="2" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>LTV(집값 중 대출) <output id="pir-l-out"></output></span><input type="range" id="pir-l" min="0" max="80" step="5" value="50"></label>
+          <label class="ctrl" for="pir-r"><span>대출 금리 <output id="pir-r-out"></output></span><input type="range" id="pir-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="pir-l"><span>LTV(집값 중 대출) <output id="pir-l-out"></output></span><input type="range" id="pir-l" min="0" max="80" step="5" value="50"></label>
           <label class="check"><input type="checkbox" id="pir-cap"> 2026년 주담대 금액 상한 적용(수도권, 하늘네 연소득 9,200만원)</label>
         </div>
       </div>
@@ -331,10 +329,10 @@
     <div class="sim" id="sim-nx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리를 내렸는데 집값이 내린다면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nx-cv"></canvas></div>
+        <div class="sim-view"><canvas id="nx-cv" role="img" aria-label="금리를 내렸는데 집값이 내린다면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>금리 변화 <output id="nx-r-out"></output></span><input type="range" id="nx-r" min="-2" max="2" step="0.25" value="-1"></label>
-          <label class="ctrl"><span>성장 기대가 따라 움직이는 정도 <output id="nx-k-out"></output></span><input type="range" id="nx-k" min="0" max="1.5" step="0.05" value="0"></label>
+          <label class="ctrl" for="nx-r"><span>금리 변화 <output id="nx-r-out"></output></span><input type="range" id="nx-r" min="-2" max="2" step="0.25" value="-1"></label>
+          <label class="ctrl" for="nx-k"><span>성장 기대가 따라 움직이는 정도 <output id="nx-k-out"></output></span><input type="range" id="nx-k" min="0" max="1.5" step="0.05" value="0"></label>
           <label class="check"><input type="checkbox" id="nx-link"> 전세의 임대료 환산이 금리를 따라감</label>
         </div>
       </div>
@@ -390,11 +388,11 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>C아파트의 이론 가격과 하늘네 PIR</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="C아파트의 이론 가격과 하늘네 PIR"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>금리(기준금리로 둠) <output id="case-r-out"></output></span><input type="range" id="case-r" min="1" max="7" step="0.25" value="3"></label>
-          <label class="ctrl"><span>위험 프리미엄 <output id="case-p-out"></output></span><input type="range" id="case-p" min="0" max="4" step="0.1" value="2"></label>
-          <label class="ctrl"><span>임대료 기대 성장률 <output id="case-g-out"></output></span><input type="range" id="case-g" min="0" max="4" step="0.1" value="1.8"></label>
+          <label class="ctrl" for="case-r"><span>금리(기준금리로 둠) <output id="case-r-out"></output></span><input type="range" id="case-r" min="1" max="7" step="0.25" value="3"></label>
+          <label class="ctrl" for="case-p"><span>위험 프리미엄 <output id="case-p-out"></output></span><input type="range" id="case-p" min="0" max="4" step="0.1" value="2"></label>
+          <label class="ctrl" for="case-g"><span>임대료 기대 성장률 <output id="case-g-out"></output></span><input type="range" id="case-g" min="0" max="4" step="0.1" value="1.8"></label>
           <label class="check"><input type="checkbox" id="case-link"> 전환율을 금리에 연동(기준금리 + 2%p)</label>
         </div>
       </div>
@@ -412,7 +410,7 @@
       <h4>6억 2,000만원 안에 들어 있는 금리와 기대</h4>
       <p>태호가 적은 계산은 짧다. C아파트 전세 4억원을 2026년 기준 법정 전환율 상한 연 5%로 바꾸면 연 임대료 환산은 2,000만원이다. 시세 6억 2,000만원으로 나누면 총 임대수익률은 3.23%, 이 책의 모델로 재산세와 수선비를 빼면 순수익률은 약 2.6%다. 기준금리 3.0%보다 낮다. 금리 3.0%에 위험 프리미엄 2.0%를 더한 할인율로 이 가격이 나오려면 시장이 임대료가 해마다 약 1.8% 오른다고 기대하고 있어야 한다. 그 가정으로 본 이론 가격은 6억 2,500만원이다.</p>
       <p>같은 가정에서 금리만 1%p 오르면 이론 가격은 4억 7,600만원(−24%), 1%p 내리면 9억 900만원(+45%)이다. 하늘이 놀라자 태호가 덧붙인다. "이건 금리만 움직이고 나머지는 꼼짝 안 한다고 칠 때 숫자예요. 금리가 오르면 전세를 월세로 바꾸는 비율도 같이 오르니까, 그것까지 넣으면 −9% 정도입니다. 실제 시세는 이보다 훨씬 느리고, 같은 때 입주 물량이나 대출 규제가 어떻게 되느냐에 따라 또 달라지고요." 재원이 묻는다. "A구는 수익률이 더 낮다면서요?" A구 84㎡(17억원, 전세 7억원)의 연 임대료 환산은 7억원 × 5% = 3,500만원이고, 총수익률은 3,500만원 ÷ 17억원 ≈ 2.1%다. 같은 할인율 5%(금리 3.0% + 위험 프리미엄 2.0%)로 이 가격이 나오려면 시장이 임대료가 해마다 약 2.9% 오른다고 기대하고 있어야 한다(5.0% − 2.1%). C아파트의 1.8%보다 1%p 넘게 높다. 시장이 A구의 성장을 더 높게, 또는 위험을 더 낮게 보고 있다는 뜻이고, 분모가 작은 만큼 금리와 기대의 변화에 더 예민하다는 뜻이기도 하다. 같은 모형으로 금리 ±1%p는 A구 이론 가격을 −33%, +94% 움직인다. 태호가 덧붙인다. "서울 강남권에서 84㎡가 40억원대에 거래되는 집들은 전세가율이 40% 안팎이라 수익률이 2% 언저리이고, 이 식으로는 성장 기대가 3% 넘게 들어 있는 셈이에요. 이건 계산이지 전망은 아닙니다."</p>
-      <p>하늘네 연소득 9,200만원으로 보면 PIR은 B시 약 6.7, A구 약 18.5(17억원 ÷ 9,200만원), E시 약 5.3이다. A구 84㎡는 하늘네가 한 푼도 쓰지 않고 18년 반을 모아야 하는 값이고, 2024년도 주거실태조사의 서울 자가가구 PIR(13.9배)보다 높다. 그 조사 뒤로 서울 시세가 크게 올랐으니 2026년의 서울 PIR도 조사값보다 높아졌을 수 있다. 게다가 A구 17억원은 시가 15억원을 넘어 수도권 주담대가 4억원까지라, 하늘네가 사려면 13억원을 자기 돈으로 채워야 한다. 집주인 남궁현의 입장에서 보면, 2021년에 6억 8,000만원에 산 이 집이 해마다 받는 임대료 환산 2,000만원은 수익률로 3% 남짓이다. 그가 이 집을 들고 있는 이유가 임대료가 아니라 가격에 대한 기대라는 것은 숫자에서 바로 보인다. 다만 이 계산은 '이 가격이 비싸다, 싸다'를 정해 주지 않는다. 시세에 어떤 기대가 들어 있는지를 보여 줄 뿐이다.</p>
+      <p>하늘네 연소득 9,200만원으로 보면 PIR은 B시 약 6.7, A구 약 18.5(17억원 ÷ 9,200만원), E시 약 5.3이다. A구 84㎡는 하늘네가 한 푼도 쓰지 않고 18년 반을 모아야 하는 값이고, 2024년도 주거실태조사의 서울 자가가구 PIR(13.9배)보다 높다. 그 조사 뒤로 서울 시세가 크게 올랐으니 2026년의 서울 PIR도 조사값보다 높아졌을 수 있다. 게다가 A구 17억원은 시가 15억원을 넘어 수도권 주담대가 4억원까지라, 하늘네가 사려면 13억원을 자기 돈으로 채워야 한다. 집주인 남궁현의 입장에서 보면, 2021년에 6억 8,000만원에 산 이 집이 해마다 받는 임대료 환산 2,000만원은 수익률로 3%에 조금 못 미친다(2.9%). 그가 이 집을 들고 있는 이유가 임대료가 아니라 가격에 대한 기대라는 것은 숫자에서 바로 보인다. 다만 이 계산은 '이 가격이 비싸다, 싸다'를 정해 주지 않는다. 시세에 어떤 기대가 들어 있는지를 보여 줄 뿐이다.</p>
       <div class="clue"><div><b>이 장에서 정한 것</b>C아파트 총 임대수익률 3.23%(순 약 2.6%), 시세에 들어 있는 성장 기대 약 1.8%(위험 프리미엄 2% 가정), 금리 ±1%p의 이론 가격 범위 4.8억~9.1억, A구 총수익률 약 2.1%와 그 안의 성장 기대 약 2.9%, PIR B시 6.7·A구 18.5·E시 5.3.</div><div><b>아직 남은 문제</b>시세에 들어 있는 성장 기대는 B시의 공급 전망과 맞는가? 만기인 2027년 4월에 전세가는 어떻게 될까? 사려면 금리에 따라 얼마를 빌릴 수 있는가?</div><div><b>다음 단계</b>4장: B시 인근의 입주 예정 물량과 만기 시점의 전세가 시나리오를 공급의 시차로 본다.</div></div>
     </div>
   </section>

@@ -80,8 +80,6 @@
   .ch-card.soon:hover { transform: none; border-color: var(--border); }
   .disclaimer { font-size: 14px; color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../shared/css/book-shell.css">
 <script defer src="../shared/js/book-shell.js" data-book="economics"></script>
 </head>
@@ -101,11 +99,11 @@
       </div>
     </div>
     <div class="hero-sim" id="hero">
-      <canvas id="hero-cv"></canvas>
+      <canvas id="hero-cv" role="img" aria-label="기준금리 변화가 대출금리·주가·집값·환율로 번지는 그래프" aria-describedby="hero-cap"></canvas>
       <div class="ctl">
         <div class="row">
-          <label class="ctrl"><span>기준금리 변화 <output id="hero-d-out"></output></span><input type="range" id="hero-d" min="-1" max="1" step="0.25" value="0.25"></label>
-          <label class="ctrl"><span>같은 기간 미국 금리 변화 <output id="hero-u-out"></output></span><input type="range" id="hero-u" min="-1" max="1" step="0.25" value="0"></label>
+          <label class="ctrl" for="hero-d"><span>기준금리 변화 <output id="hero-d-out"></output></span><input type="range" id="hero-d" min="-1" max="1" step="0.25" value="0.25"></label>
+          <label class="ctrl" for="hero-u"><span>같은 기간 미국 금리 변화 <output id="hero-u-out"></output></span><input type="range" id="hero-u" min="-1" max="1" step="0.25" value="0"></label>
         </div>
         <div class="cap" id="hero-cap"></div>
       </div>

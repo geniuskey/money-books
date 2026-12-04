@@ -35,8 +35,6 @@
 .rulecard li b { color: var(--text); }
 .sim-view:has(> .hint) { padding-bottom: 26px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -92,7 +90,7 @@
     <div class="sim" id="sim-panic">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>감정 규칙 196가지: 공포에 팔고 안도에 다시 사기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="pn-cv"></canvas><span class="hint">칸을 눌러 고른다</span></div>
+        <div class="sim-view"><canvas id="pn-cv" role="img" aria-label="감정 규칙 196가지: 공포에 팔고 안도에 다시 사기"></canvas><span class="hint">칸을 눌러 고른다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="pn-asset"><button data-value="index" class="on">SB 종합지수</button><button data-value="hanbit">한빛반도체</button><button data-value="byeol">별빛바이오</button></div>
@@ -120,13 +118,13 @@
     <div class="sim" id="sim-dca">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>적립식: 가격선과 평균 단가선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="적립식: 가격선과 평균 단가선"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="dc-asset"><button data-value="index" class="on">지수</button><button data-value="hanbit">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="moa">모아</button></div>
           </div>
-          <label class="ctrl"><span>매달 금액 <output id="dc-amt-out"></output></span><input type="range" id="dc-amt" min="100000" max="2000000" step="100000" value="700000"></label>
-          <label class="ctrl"><span>시작 연도 <output id="dc-start-out"></output></span><input type="range" id="dc-start" min="2016" max="2024" step="1" value="2016"></label>
+          <label class="ctrl" for="dc-amt"><span>매달 금액 <output id="dc-amt-out"></output></span><input type="range" id="dc-amt" min="100000" max="2000000" step="100000" value="700000"></label>
+          <label class="ctrl" for="dc-start"><span>시작 연도 <output id="dc-start-out"></output></span><input type="range" id="dc-start" min="2016" max="2024" step="1" value="2016"></label>
           <div class="btn-row"><button class="btn primary" id="dc-play">처음부터 재생</button><button class="btn" id="dc-end">끝으로</button></div>
         </div>
       </div>
@@ -152,7 +150,7 @@
     <div class="sim" id="sim-avg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가격 점을 끌어 평균 단가 바꾸기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="av-cv"></canvas><span class="hint">점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="av-cv" role="img" aria-label="가격 점을 끌어 평균 단가 바꾸기"></canvas><span class="hint">점을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>사는 방식</span>
             <div class="seg" id="av-mode"><button data-value="amt" class="on">같은 금액 (매달 60만원)</button><button data-value="qty">같은 주식 수 (매달 60주)</button></div>
@@ -180,13 +178,13 @@
     <div class="sim" id="sim-lump">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>일시 투자 vs 분할 매수: 400번의 1년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ls-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ls-cv" role="img" aria-label="일시 투자 vs 분할 매수: 400번의 1년"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>나눠 사는 기간</span>
             <div class="seg" id="ls-m"><button data-value="3">3개월</button><button data-value="6" class="on">6개월</button><button data-value="12">12개월</button></div>
           </div>
-          <label class="ctrl"><span>주식 기대수익률 <output id="ls-mu-out"></output></span><input type="range" id="ls-mu" min="0" max="0.12" step="0.005" value="0.07"></label>
-          <label class="ctrl"><span>변동성 <output id="ls-sig-out"></output></span><input type="range" id="ls-sig" min="0.05" max="0.45" step="0.005" value="0.165"></label>
+          <label class="ctrl" for="ls-mu"><span>주식 기대수익률 <output id="ls-mu-out"></output></span><input type="range" id="ls-mu" min="0" max="0.12" step="0.005" value="0.07"></label>
+          <label class="ctrl" for="ls-sig"><span>변동성 <output id="ls-sig-out"></output></span><input type="range" id="ls-sig" min="0.05" max="0.45" step="0.005" value="0.165"></label>
           <div class="btn-row"><button class="btn" id="ls-re">다시 뽑기</button></div>
         </div>
       </div>
@@ -208,7 +206,7 @@
     <div class="sim" id="sim-regret">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>후회 지도: 그날 시작했다면</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rg-cv"></canvas><span class="hint">시작일을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="rg-cv" role="img" aria-label="후회 지도: 그날 시작했다면"></canvas><span class="hint">시작일을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>나눠 사는 기간</span>
             <div class="seg" id="rg-m"><button data-value="6" class="on">6개월</button><button data-value="12">12개월</button></div>
@@ -234,9 +232,9 @@
     <div class="sim" id="sim-best">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>최고의 날 n일을 놓치면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="최고의 날 n일을 놓치면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>빼는 날 수 <output id="bd-n-out"></output></span><input type="range" id="bd-n" min="0" max="40" step="1" value="10"></label>
+          <label class="ctrl" for="bd-n"><span>빼는 날 수 <output id="bd-n-out"></output></span><input type="range" id="bd-n" min="0" max="40" step="1" value="10"></label>
           <div class="ctrl"><span>무엇을 빼나</span>
             <div class="seg" id="bd-mode"><button data-value="best" class="on">최고의 날</button><button data-value="worst">최악의 날</button><button data-value="both">둘 다</button></div>
           </div>
@@ -264,13 +262,13 @@
     <div class="sim" id="sim-stop">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>손절·익절 폭 백테스트</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="손절·익절 폭 백테스트"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="sp-asset"><button data-value="index">지수</button><button data-value="hanbit" class="on">한빛</button><button data-value="byeol">별빛</button></div>
           </div>
-          <label class="ctrl"><span>손절 폭 <output id="sp-sl-out"></output></span><input type="range" id="sp-sl" min="0.02" max="0.4" step="0.01" value="0.08"></label>
-          <label class="ctrl"><span>익절 폭 <output id="sp-tp-out"></output></span><input type="range" id="sp-tp" min="0.02" max="0.8" step="0.01" value="0.24"></label>
+          <label class="ctrl" for="sp-sl"><span>손절 폭 <output id="sp-sl-out"></output></span><input type="range" id="sp-sl" min="0.02" max="0.4" step="0.01" value="0.08"></label>
+          <label class="ctrl" for="sp-tp"><span>익절 폭 <output id="sp-tp-out"></output></span><input type="range" id="sp-tp" min="0.02" max="0.8" step="0.01" value="0.24"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -289,7 +287,7 @@
     <div class="sim" id="sim-grid">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>승률 × 손익비 지도와 기대값 0선</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="gd-cv"></canvas><span class="hint">점을 끈다</span></div>
+        <div class="sim-view"><canvas id="gd-cv" role="img" aria-label="승률 × 손익비 지도와 기대값 0선"></canvas><span class="hint">점을 끈다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="gd-cost"> 거래 비용 포함 (한 번에 0.1R)</label>
         </div>
@@ -313,10 +311,10 @@
     <div class="sim" id="sim-streak">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가장 긴 연패의 확률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sk-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sk-cv" role="img" aria-label="가장 긴 연패의 확률"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>승률 <output id="sk-p-out"></output></span><input type="range" id="sk-p" min="0.3" max="0.7" step="0.01" value="0.55"></label>
-          <label class="ctrl"><span>거래 횟수 <output id="sk-n-out"></output></span><input type="range" id="sk-n" min="20" max="500" step="10" value="100"></label>
+          <label class="ctrl" for="sk-p"><span>승률 <output id="sk-p-out"></output></span><input type="range" id="sk-p" min="0.3" max="0.7" step="0.01" value="0.55"></label>
+          <label class="ctrl" for="sk-n"><span>거래 횟수 <output id="sk-n-out"></output></span><input type="range" id="sk-n" min="20" max="500" step="10" value="100"></label>
           <div class="btn-row"><button class="btn" id="sk-re">표본 다시 뽑기</button></div>
         </div>
       </div>
@@ -371,10 +369,10 @@
     <div class="sim" id="sim-size">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>포지션 사이징 계산기: 손절선을 끌어라</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sz-cv"></canvas><span class="hint">손절선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="sz-cv" role="img" aria-label="포지션 사이징 계산기: 손절선을 끌어라"></canvas><span class="hint">손절선을 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>계좌 <output id="sz-acc-out"></output></span><input type="range" id="sz-acc" min="3000000" max="100000000" step="1000000" value="10000000"></label>
-          <label class="ctrl"><span>허용 위험(계좌 대비) <output id="sz-risk-out"></output></span><input type="range" id="sz-risk" min="0.0025" max="0.03" step="0.0025" value="0.01"></label>
+          <label class="ctrl" for="sz-acc"><span>계좌 <output id="sz-acc-out"></output></span><input type="range" id="sz-acc" min="3000000" max="100000000" step="1000000" value="10000000"></label>
+          <label class="ctrl" for="sz-risk"><span>허용 위험(계좌 대비) <output id="sz-risk-out"></output></span><input type="range" id="sz-risk" min="0.0025" max="0.03" step="0.0025" value="0.01"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -384,7 +382,7 @@
         <div class="stat"><span class="k">매수 금액</span><span class="v" id="sz-o-amt">—</span></div>
         <div class="stat"><span class="k">손절 시 실제 손실</span><span class="v" id="sz-o-real">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 손절선을 69,000원 근처로 올리면 주식 수가 어떻게 되는지, 그리고 최근 차트에서 그 정도 흔들림이 얼마나 흔한지 본다. ② 허용 위험을 3%로 올려 매수 금액이 계좌를 넘는 순간을 찾는다. ③ "손절 시 실제 손실"이 허용 손실보다 조금 큰 이유를 생각한다. (실제 손실은 매수·매도 수수료와 증권거래세 포함, 손절가에 정확히 팔린다고 가정)</div>
+      <div class="sim-note">해볼 것: ① 손절선을 69,000원 근처로 올리면 주식 수가 어떻게 되는지, 그리고 최근 차트에서 그 정도 흔들림이 얼마나 흔한지 본다. ② 허용 위험을 3%로 올리고 손절선을 70,000원 근처까지 바짝 올려 매수 금액이 계좌를 넘는 순간을 찾는다. ③ "손절 시 실제 손실"이 허용 손실보다 조금 큰 이유를 생각한다. (실제 손실은 매수·매도 수수료와 증권거래세 포함, 손절가에 정확히 팔린다고 가정)</div>
     </div>
 
     <p>"손절 시 실제 손실"이 허용 손실보다 조금 큰 것은 수수료와 증권거래세(2026년 기준 매도 금액의 0.20%) 때문이다. 실제로는 갭 하락으로 손절가보다 한참 아래에서 팔릴 수도 있다(가격제한폭이 ±30%이니 최악의 하루는 손절가와 상관없이 −30%다). 그래서 허용 위험은 넉넉히 작게 잡는다.</p>
@@ -396,13 +394,13 @@
     <div class="sim" id="sim-atr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 금액 vs 같은 위험: ATR 사이징</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="at-cv"></canvas></div>
+        <div class="sim-view"><canvas id="at-cv" role="img" aria-label="같은 금액 vs 같은 위험: ATR 사이징"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>나누는 기준</span>
             <div class="seg" id="at-mode"><button data-value="amt">같은 금액</button><button data-value="risk" class="on">같은 위험</button></div>
           </div>
-          <label class="ctrl"><span>손절 폭 = ATR × <output id="at-k-out"></output></span><input type="range" id="at-k" min="1" max="4" step="0.5" value="2"></label>
-          <label class="ctrl"><span>종목당 위험 <output id="at-r-out"></output></span><input type="range" id="at-r" min="0.0025" max="0.02" step="0.0025" value="0.005"></label>
+          <label class="ctrl" for="at-k"><span>손절 폭 = ATR × <output id="at-k-out"></output></span><input type="range" id="at-k" min="1" max="4" step="0.5" value="2"></label>
+          <label class="ctrl" for="at-r"><span>종목당 위험 <output id="at-r-out"></output></span><input type="range" id="at-r" min="0.0025" max="0.02" step="0.0025" value="0.005"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -410,7 +408,7 @@
         <div class="stat"><span class="k">모두 손절되면</span><span class="v" id="at-o-loss">—</span></div>
         <div class="stat"><span class="k">누리 금액 ÷ 별빛 금액</span><span class="v" id="at-o-ratio">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① "같은 금액"에서 아래 막대(손절 시 손실)가 종목마다 얼마나 다른지 본다. ② "같은 위험"으로 바꿔 위 막대(매수 금액)가 어떻게 바뀌는지 본다. ③ k를 1로 줄이면 매수 금액 합이 계좌(1,000만원)를 넘는 순간이 온다. (계좌 1,000만원, ATR은 가상 시장 마지막 날의 14일 값, 주식 수는 내림)</div>
+      <div class="sim-note">해볼 것: ① "같은 금액"에서 아래 막대(손절 시 손실)가 종목마다 얼마나 다른지 본다. ② "같은 위험"으로 바꿔 위 막대(매수 금액)가 어떻게 바뀌는지 본다. ③ k를 1로 줄이면 매수 금액 합이 약 759만원으로 두 배가 된다. 종목당 위험까지 0.75%로 올리면 계좌(1,000만원)를 넘는다. (계좌 1,000만원, ATR은 가상 시장 마지막 날의 14일 값, 주식 수는 내림)</div>
     </div>
 
     <p>"같은 금액"으로 200만원씩 나누면 별빛바이오 한 종목의 손절 손실이 누리식품의 세 배를 넘는다. 계좌의 운명이 가장 시끄러운 종목 하나에 걸린다. "같은 위험"으로 나누면 손실 막대가 모두 같아지고, 대신 금액 막대가 크게 달라진다. 이것이 <a href="risk.html">13장</a>에서 본 "변동성이 큰 종목은 작게"를 숫자로 옮긴 규칙이다.</p>
@@ -423,9 +421,9 @@
     <div class="sim" id="sim-kgame">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>켈리 베팅 게임: 55% 동전을 100번</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="kg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="kg-cv" role="img" aria-label="켈리 베팅 게임: 55% 동전을 100번"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>매번 거는 비율 <output id="kg-f-out"></output></span><input type="range" id="kg-f" min="0.01" max="0.6" step="0.01" value="0.1"></label>
+          <label class="ctrl" for="kg-f"><span>매번 거는 비율 <output id="kg-f-out"></output></span><input type="range" id="kg-f" min="0.01" max="0.6" step="0.01" value="0.1"></label>
           <div class="btn-row"><button class="btn" id="kg-1">1번 던지기</button><button class="btn" id="kg-10">10번</button><button class="btn primary" id="kg-100">100번까지</button></div>
           <div class="btn-row"><button class="btn" id="kg-re">새 동전으로 처음부터</button></div>
         </div>
@@ -447,10 +445,10 @@
     <div class="sim" id="sim-kcurve">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>켈리 곡선: 정점을 찾아 끌기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="kc-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="kc-cv" role="img" aria-label="켈리 곡선: 정점을 찾아 끌기"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>승률 p <output id="kc-p-out"></output></span><input type="range" id="kc-p" min="0.4" max="0.75" step="0.01" value="0.55"></label>
-          <label class="ctrl"><span>이길 때 배수 b <output id="kc-b-out"></output></span><input type="range" id="kc-b" min="0.5" max="3" step="0.1" value="1"></label>
+          <label class="ctrl" for="kc-p"><span>승률 p <output id="kc-p-out"></output></span><input type="range" id="kc-p" min="0.4" max="0.75" step="0.01" value="0.55"></label>
+          <label class="ctrl" for="kc-b"><span>이길 때 배수 b <output id="kc-b-out"></output></span><input type="range" id="kc-b" min="0.5" max="3" step="0.1" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -471,9 +469,9 @@
     <div class="sim" id="sim-ruin">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>베팅 비율과 큰 낙폭의 확률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ru-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ru-cv" role="img" aria-label="베팅 비율과 큰 낙폭의 확률"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>견딜 수 없는 낙폭 <output id="ru-d-out"></output></span><input type="range" id="ru-d" min="0.2" max="0.9" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="ru-d"><span>견딜 수 없는 낙폭 <output id="ru-d-out"></output></span><input type="range" id="ru-d" min="0.2" max="0.9" step="0.05" value="0.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -519,12 +517,12 @@
     <div class="sim" id="sim-rebal">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기간형 vs 밴드형 리밸런싱</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rb-cv" role="img" aria-label="기간형 vs 밴드형 리밸런싱"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>규칙</span>
             <div class="seg" id="rb-mode"><button data-value="0">안 함</button><button data-value="252" class="on">연 1회</button><button data-value="63">분기</button><button data-value="band">밴드</button></div>
           </div>
-          <label class="ctrl"><span>밴드 폭 (밴드일 때) <output id="rb-w-out"></output></span><input type="range" id="rb-w" min="0.02" max="0.2" step="0.01" value="0.05"></label>
+          <label class="ctrl" for="rb-w"><span>밴드 폭 (밴드일 때) <output id="rb-w-out"></output></span><input type="range" id="rb-w" min="0.02" max="0.2" step="0.01" value="0.05"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -549,11 +547,11 @@
     <div class="sim" id="sim-core">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위성 비중과 10년 뒤 지수와의 차이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cs-cv" role="img" aria-label="위성 비중과 10년 뒤 지수와의 차이"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>위성 비중 <output id="cs-w-out"></output></span><input type="range" id="cs-w" min="0" max="0.5" step="0.01" value="0.2"></label>
-          <label class="ctrl"><span>위성의 지수 대비 흔들림 <output id="cs-s-out"></output></span><input type="range" id="cs-s" min="0.1" max="0.6" step="0.01" value="0.35"></label>
-          <label class="ctrl"><span>믿는 초과수익(연) <output id="cs-a-out"></output></span><input type="range" id="cs-a" min="-0.04" max="0.04" step="0.005" value="0"></label>
+          <label class="ctrl" for="cs-w"><span>위성 비중 <output id="cs-w-out"></output></span><input type="range" id="cs-w" min="0" max="0.5" step="0.01" value="0.2"></label>
+          <label class="ctrl" for="cs-s"><span>위성의 지수 대비 흔들림 <output id="cs-s-out"></output></span><input type="range" id="cs-s" min="0.1" max="0.6" step="0.01" value="0.35"></label>
+          <label class="ctrl" for="cs-a"><span>믿는 초과수익(연) <output id="cs-a-out"></output></span><input type="range" id="cs-a" min="-0.04" max="0.04" step="0.005" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -576,7 +574,7 @@
     <div class="sim" id="sim-card">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>한결의 규칙 카드와 10년 리허설</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cd-cv" role="img" aria-label="한결의 규칙 카드와 10년 리허설"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>시드 1,000만원</span>
             <div class="seg" id="cd-entry"><button data-value="1">일시</button><button data-value="6" class="on">6개월 분할</button><button data-value="12">12개월 분할</button></div>
@@ -584,7 +582,7 @@
           <div class="ctrl"><span>위성 종목</span>
             <div class="seg" id="cd-sat"><button data-value="hanbit" class="on">한빛</button><button data-value="byeol">별빛</button><button data-value="moa">모아</button></div>
           </div>
-          <label class="ctrl"><span>위성 한 종목 상한 <output id="cd-w-out"></output></span><input type="range" id="cd-w" min="0" max="0.3" step="0.01" value="0.05"></label>
+          <label class="ctrl" for="cd-w"><span>위성 한 종목 상한 <output id="cd-w-out"></output></span><input type="range" id="cd-w" min="0" max="0.3" step="0.01" value="0.05"></label>
           <div class="ctrl"><span>리밸런싱</span>
             <div class="seg" id="cd-rb"><button data-value="none">안 함</button><button data-value="year" class="on">연 1회</button><button data-value="band">밴드</button></div>
           </div>
@@ -597,7 +595,7 @@
         <div class="stat"><span class="k">규칙 계좌 최악 평가손익</span><span class="v" id="cd-o-worst">—</span></div>
         <div class="stat"><span class="k">한 종목 몰빵 최악</span><span class="v" id="cd-o-all">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본 카드(6개월 분할, 위성 5%, 연 1회)의 최악 평가손익이 −30% 선 위에 머무는지 본다. ② 위성을 별빛바이오로 바꾸고 상한을 30%로 올린다. ③ 시드를 일시로 바꿔 2019년 급락에서 평가손익이 얼마나 깊어지는지 본다. (가상 시장 2016~2025년, 매달 70만원 적립, 코어는 SB 종합지수, 비용 무시. 평가손익 = 계좌 가치 ÷ 낸 돈 − 1)</div>
+      <div class="sim-note">해볼 것: ① 기본 카드(6개월 분할, 위성 5%, 연 1회)의 최악 평가손익이 −30% 선 위에 머무는지 본다. ② 위성을 별빛바이오로 바꾸고 상한을 30%로 올린다. ③ 시드를 일시로 바꿔 최악 평가손익을 비교한다. 이 경로에서는 −17.4%와 −16.9%로 거의 같다. 시드보다 매달 쌓이는 적립금이 훨씬 크기 때문이다. (가상 시장 2016~2025년, 매달 70만원 적립, 코어는 SB 종합지수, 비용 무시. 평가손익 = 계좌 가치 ÷ 낸 돈 − 1)</div>
     </div>
 
     <p>카드를 바꿔 보면 결과의 차이가 대부분 위성의 크기에서 나온다는 것을 알 수 있다. 위성 5%에서는 어떤 종목을 골라도 계좌가 지수와 비슷하게 움직이고, 최악의 평가손익도 감내선 위에 머문다. 같은 돈을 한 종목에 몰면 운 좋게 크게 벌 수도 있지만 평가손익이 감내선을 깊이 뚫는 구간이 생긴다. 그 구간에서 버티지 못하고 판다면, 마지막 숫자는 그 사람의 것이 아니다. 좋은 규칙 카드는 가장 많이 버는 카드가 아니라 <b>가장 나쁜 날에도 지킬 수 있는 카드</b>다.</p>

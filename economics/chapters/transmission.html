@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .board-grid { display: grid; gap: 1px; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--border); border-top: 1px solid var(--border); }
   @media (max-width: 560px) { .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -109,10 +107,10 @@
     <div class="sim" id="sim-pass">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준금리에서 내 대출금리까지: 두 번의 시차</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pass-cv"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
+        <div class="sim-view"><canvas id="pass-cv" role="img" aria-label="기준금리에서 내 대출금리까지: 두 번의 시차"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기준금리 변화 <output id="pass-d-out"></output></span><input type="range" id="pass-d" min="-1" max="1" step="0.25" value="0.25"></label>
-          <label class="ctrl"><span>예상하지 못한 몫 <output id="pass-s-out"></output></span><input type="range" id="pass-s" min="0" max="100" step="5" value="30"></label>
+          <label class="ctrl" for="pass-d"><span>기준금리 변화 <output id="pass-d-out"></output></span><input type="range" id="pass-d" min="-1" max="1" step="0.25" value="0.25"></label>
+          <label class="ctrl" for="pass-s"><span>예상하지 못한 몫 <output id="pass-s-out"></output></span><input type="range" id="pass-s" min="0" max="100" step="5" value="30"></label>
           <div class="seg" id="pass-r"><button data-value="3">3개월 변동</button><button data-value="6" class="on">6개월 변동</button><button data-value="12">12개월 변동</button></div>
         </div>
       </div>
@@ -138,10 +136,10 @@
     <div class="sim" id="sim-surprise">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>발표일의 반응: 결정이 아니라 예상과의 차이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sur-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sur-cv" role="img" aria-label="발표일의 반응: 결정이 아니라 예상과의 차이"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sur-dec"><button data-value="0">동결</button><button data-value="0.25" class="on">0.25%p 인상</button><button data-value="0.5">0.5%p 인상</button></div>
-          <label class="ctrl"><span>시장이 매긴 인상 확률 <output id="sur-p-out"></output></span><input type="range" id="sur-p" min="0" max="100" step="5" value="70"></label>
+          <label class="ctrl" for="sur-p"><span>시장이 매긴 인상 확률 <output id="sur-p-out"></output></span><input type="range" id="sur-p" min="0" max="100" step="5" value="70"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -166,10 +164,10 @@
     <div class="sim" id="sim-assets">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>할인율과 대출 한도: 금리 1%p가 주가와 집값을 누르는 힘</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="as-cv"></canvas><span class="hint">아래 손잡이를 끌어 금리를 옮긴다</span></div>
+        <div class="sim-view"><canvas id="as-cv" role="img" aria-label="할인율과 대출 한도: 금리 1%p가 주가와 집값을 누르는 힘"></canvas><span class="hint">아래 손잡이를 끌어 금리를 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주식: 기대 이익 성장률(연) <output id="as-g-out"></output></span><input type="range" id="as-g" min="0" max="5" step="0.5" value="3"></label>
-          <label class="ctrl"><span>집: 연소득 <output id="as-y-out"></output></span><input type="range" id="as-y" min="3000" max="12000" step="100" value="4600"></label>
+          <label class="ctrl" for="as-g"><span>주식: 기대 이익 성장률(연) <output id="as-g-out"></output></span><input type="range" id="as-g" min="0" max="5" step="0.5" value="3"></label>
+          <label class="ctrl" for="as-y"><span>집: 연소득 <output id="as-y-out"></output></span><input type="range" id="as-y" min="3000" max="12000" step="100" value="4600"></label>
           <div class="seg" id="as-dsr"><button data-value="0.4" class="on">DSR 40%</button><button data-value="0.5">DSR 50%</button></div>
         </div>
       </div>
@@ -195,11 +193,11 @@
     <div class="sim" id="sim-gap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한국이 올리고 미국도 올리면: 금리 차와 환율</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gap-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gap-cv" role="img" aria-label="한국이 올리고 미국도 올리면: 금리 차와 환율"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한국 기준금리 변화 <output id="gap-k-out"></output></span><input type="range" id="gap-k" min="-1" max="1.5" step="0.25" value="0.25"></label>
-          <label class="ctrl"><span>미국 정책금리 변화 <output id="gap-u-out"></output></span><input type="range" id="gap-u" min="-1" max="1.5" step="0.25" value="0"></label>
-          <label class="ctrl"><span>위험 회피(세계 불안) <output id="gap-r-out"></output></span><input type="range" id="gap-r" min="0" max="5" step="0.5" value="0"></label>
+          <label class="ctrl" for="gap-k"><span>한국 기준금리 변화 <output id="gap-k-out"></output></span><input type="range" id="gap-k" min="-1" max="1.5" step="0.25" value="0.25"></label>
+          <label class="ctrl" for="gap-u"><span>미국 정책금리 변화 <output id="gap-u-out"></output></span><input type="range" id="gap-u" min="-1" max="1.5" step="0.25" value="0"></label>
+          <label class="ctrl" for="gap-r"><span>위험 회피(세계 불안) <output id="gap-r-out"></output></span><input type="range" id="gap-r" min="0" max="5" step="0.5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -221,10 +219,10 @@
     <div class="sim" id="sim-lag">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>성장은 먼저, 물가는 나중에: 3년의 반응 곡선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lag-cv"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
+        <div class="sim-view"><canvas id="lag-cv" role="img" aria-label="성장은 먼저, 물가는 나중에: 3년의 반응 곡선"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기준금리 변화 <output id="lag-d-out"></output></span><input type="range" id="lag-d" min="-1" max="1" step="0.25" value="1"></label>
-          <label class="ctrl"><span>가계부채 민감도 <output id="lag-b-out"></output></span><input type="range" id="lag-b" min="0.5" max="2" step="0.1" value="1"></label>
+          <label class="ctrl" for="lag-d"><span>기준금리 변화 <output id="lag-d-out"></output></span><input type="range" id="lag-d" min="-1" max="1" step="0.25" value="1"></label>
+          <label class="ctrl" for="lag-b"><span>가계부채 민감도 <output id="lag-b-out"></output></span><input type="range" id="lag-b" min="0.5" max="2" step="0.1" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -233,7 +231,7 @@
         <div class="stat"><span class="k">물가 수준(기준선 대비)</span><span class="v" id="lag-o-c">—</span></div>
         <div class="stat"><span class="k">각 반응의 정점</span><span class="v" id="lag-o-p">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 1%p 인상에서 세로선을 끌어 GDP의 정점(약 15개월)과 물가의 정점(약 24개월)을 찾는다. ② 가계부채 민감도를 2로 올린다. 빚이 많은 경제일수록 같은 금리 인상이 소비를 더 크게 누른다. 한국처럼 가계부채가 크고 변동금리 대출이 많은 나라에서 금리의 힘이 크다고 보는 이유다. ③ 금리를 내리는 쪽(−1%p)으로 바꿔 대칭을 본다. (이 책의 모형: 1%p 인상이 GDP 수준을 최대 0.5%, 물가 수준을 최대 0.35% 낮추는 혹 모양 반응, 환율 경로 포함. 실제 크기는 연구에 따라 이보다 작거나 크다. 교육용 가정이며 전망이 아니다.)</div>
+      <div class="sim-note">해볼 것: ① 1%p 인상에서 세로선을 끌어 GDP의 정점(약 15개월)과 물가의 정점(약 22개월)을 찾는다. 수요 경로만 보면 정점이 24개월인데, 몇 달 안에 오는 환율 경로가 더해져 조금 앞당겨진다. ② 가계부채 민감도를 2로 올린다. 빚이 많은 경제일수록 같은 금리 인상이 소비를 더 크게 누른다. 한국처럼 가계부채가 크고 변동금리 대출이 많은 나라에서 금리의 힘이 크다고 보는 이유다. ③ 금리를 내리는 쪽(−1%p)으로 바꿔 대칭을 본다. (이 책의 모형: 1%p 인상이 GDP 수준을 최대 0.5%, 물가 수준을 최대 0.35% 낮추는 혹 모양 반응, 환율 경로 포함. 실제 크기는 연구에 따라 이보다 작거나 크다. 교육용 가정이며 전망이 아니다.)</div>
     </div>
 
     <div class="callout warn"><strong>시뮬레이터는 전망이 아니다</strong>이 장의 반응 크기와 시차는 국내외 연구가 보고하는 범위 안에서 고른 교육용 가정이다. 실제 경제에서는 같은 0.25%p라도 가계부채, 고정·변동금리의 비중, 미국의 금리, 정부의 재정, 사람들의 기대에 따라 반응이 달라진다. 숫자는 "이 정도 규모, 이런 순서"를 보여 주기 위한 것이고, 다음 금리 결정 뒤의 주가·집값·환율을 예측하지 않는다.</div>
@@ -246,12 +244,12 @@
     <div class="sim" id="sim-ripple">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준금리 연결판: 대출·주식·집값·환율·성장·물가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas><span class="hint">시간 막대를 끌거나 재생한다</span></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="기준금리 연결판: 대출·주식·집값·환율·성장·물가"></canvas><span class="hint">시간 막대를 끌거나 재생한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기준금리 변화 <output id="bd-d-out"></output></span><input type="range" id="bd-d" min="-1" max="1" step="0.25" value="0.25"></label>
-          <label class="ctrl"><span>예상하지 못한 몫 <output id="bd-s-out"></output></span><input type="range" id="bd-s" min="0" max="100" step="10" value="50"></label>
-          <label class="ctrl"><span>같은 기간 미국 금리 변화 <output id="bd-u-out"></output></span><input type="range" id="bd-u" min="-1" max="1" step="0.25" value="0"></label>
-          <label class="ctrl"><span>가계부채 민감도 <output id="bd-b-out"></output></span><input type="range" id="bd-b" min="0.5" max="2" step="0.1" value="1"></label>
+          <label class="ctrl" for="bd-d"><span>기준금리 변화 <output id="bd-d-out"></output></span><input type="range" id="bd-d" min="-1" max="1" step="0.25" value="0.25"></label>
+          <label class="ctrl" for="bd-s"><span>예상하지 못한 몫 <output id="bd-s-out"></output></span><input type="range" id="bd-s" min="0" max="100" step="10" value="50"></label>
+          <label class="ctrl" for="bd-u"><span>같은 기간 미국 금리 변화 <output id="bd-u-out"></output></span><input type="range" id="bd-u" min="-1" max="1" step="0.25" value="0"></label>
+          <label class="ctrl" for="bd-b"><span>가계부채 민감도 <output id="bd-b-out"></output></span><input type="range" id="bd-b" min="0.5" max="2" step="0.1" value="1"></label>
           <div class="btn-row"><button class="btn primary" id="bd-go">2년 재생</button><button class="btn" id="bd-re">처음으로</button></div>
         </div>
       </div>
@@ -547,7 +545,7 @@
       { key: "cpi", name: "물가 수준", unit: "pct", why: "가장 늦다. 환율 경로는 빨리 온다" },
     ];
     var grid = document.getElementById("bd-grid");
-    grid.innerHTML = NODES.map(function (n) { return '<div><span class="k">' + n.name + '</span><span class="v" id="bd-v-' + n.key + '">—</span><canvas id="bd-sp-' + n.key + '"></canvas><span class="why">' + n.why + "</span></div>"; }).join("");
+    grid.innerHTML = NODES.map(function (n) { return '<div><span class="k">' + n.name + '</span><span class="v" id="bd-v-' + n.key + '">—</span><canvas id="bd-sp-' + n.key + '" role="img" aria-label="' + n.name + ' 변화 그래프"></canvas><span class="why">' + n.why + "</span></div>"; }).join("");
     function run() { return EC.transmit({ dRate: gD() / 100, surprise: gS() / 100, usRate: gU() / 100, debt: gB(), months: 24, base0: BASE0, bond0: BOND0, loan0: LOAN0 }); }
     var R = run();
     function fmtNode(n, q) {
@@ -638,7 +636,7 @@
     var before = C.home.loanRate, hikes = 0.005;            // 7월·8월 두 번, 합계 0.5%p
     var after = before + hikes * T.loanPass;
     var di = C.home.loan * (after - before) / 12;
-    document.getElementById("case-calc").innerHTML = "지우의 전세대출 1억 4,000만원은 6개월마다 금리가 바뀐다. 마지막 재산정은 2026년 4월이었고 다음은 10월이다. 두 번의 인상(합계 0.5%p)이 은행 조달금리를 거쳐 90% 전가된다고 보면, 10월부터 금리는 연 " + rate2(before) + "에서 약 " + rate2(after) + "로 오르고 월 이자는 " + EB.won(C.home.loan * before / 12) + "에서 약 " + EB.won(C.home.loan * after / 12) + "로 <b>" + EB.won(di) + "</b>쯤 늘어난다. 이 책의 모형으로 계산한 값이다. 실제 금리는 은행의 가산금리와 코픽스 공시에 따라 다르다. 지우가 정리한 순서는 이렇다. 채권과 환율은 이미 움직였다. 이자는 10월에 바뀐다. 3년 뒤 집을 살 때 빌릴 수 있는 돈은 금리가 이대로라면 지금보다 줄어 있다.";
+    document.getElementById("case-calc").innerHTML = "지우의 전세대출 1억 4,000만원은 6개월마다 금리가 바뀐다. 마지막 재산정은 2026년 4월이었고 다음은 10월이다. 두 번의 인상(합계 0.5%p)이 은행 조달금리를 거쳐 90% 전가된다고 보면, 10월부터 금리는 연 " + rate2(before) + "에서 약 " + rate2(after) + "로 오르고 월 이자는 " + EB.won(C.home.loan * before / 12) + "에서 약 " + EB.won(C.home.loan * after / 12) + "으로 <b>" + EB.won(di) + "</b>쯤 늘어난다. 이 책의 모형으로 계산한 값이다. 실제 금리는 은행의 가산금리와 코픽스 공시에 따라 다르다. 지우가 정리한 순서는 이렇다. 채권과 환율은 이미 움직였다. 이자는 10월에 바뀐다. 3년 뒤 집을 살 때 빌릴 수 있는 돈은 금리가 이대로라면 지금보다 줄어 있다.";
     document.getElementById("case-life").textContent = "10월부터 월 이자 약 " + EB.won(di) + " 증가. 월 저축 여력 " + EB.won(C.monthlySaving) + "의 약 " + Math.round(di / C.monthlySaving * 100) + "%.";
   })();
 })();

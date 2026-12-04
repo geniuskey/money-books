@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -60,10 +58,10 @@
     <div class="sim" id="sim-acct">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>매달 얼마를 넣을까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="acct-cv"></canvas></div>
+        <div class="sim-view"><canvas id="acct-cv" role="img" aria-label="매달 얼마를 넣을까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>월 납입액 <output id="acct-m-out"></output></span><input type="range" id="acct-m" min="2" max="50" step="1" value="10"></label>
-          <label class="ctrl"><span>가입 기간 <output id="acct-y-out"></output></span><input type="range" id="acct-y" min="1" max="15" step="1" value="9"></label>
+          <label class="ctrl" for="acct-m"><span>월 납입액 <output id="acct-m-out"></output></span><input type="range" id="acct-m" min="2" max="50" step="1" value="10"></label>
+          <label class="ctrl" for="acct-y"><span>가입 기간 <output id="acct-y-out"></output></span><input type="range" id="acct-y" min="1" max="15" step="1" value="9"></label>
           <label class="check"><input type="checkbox" id="acct-d" checked> 소득공제 대상(총급여 7,000만원 이하 무주택 세대주)</label>
         </div>
       </div>
@@ -144,11 +142,11 @@
     <div class="sim" id="sim-score">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>청약 가점 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="score-cv"></canvas></div>
+        <div class="sim-view"><canvas id="score-cv" role="img" aria-label="청약 가점 계산기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>무주택 기간 <output id="score-h-out"></output></span><input type="range" id="score-h" min="0" max="16" step="1" value="4"></label>
-          <label class="ctrl"><span>부양가족 수 <output id="score-d-out"></output></span><input type="range" id="score-d" min="0" max="6" step="1" value="2"></label>
-          <label class="ctrl"><span>통장 가입 기간 <output id="score-a-out"></output></span><input type="range" id="score-a" min="0" max="16" step="1" value="9"></label>
+          <label class="ctrl" for="score-h"><span>무주택 기간 <output id="score-h-out"></output></span><input type="range" id="score-h" min="0" max="16" step="1" value="4"></label>
+          <label class="ctrl" for="score-d"><span>부양가족 수 <output id="score-d-out"></output></span><input type="range" id="score-d" min="0" max="6" step="1" value="2"></label>
+          <label class="ctrl" for="score-a"><span>통장 가입 기간 <output id="score-a-out"></output></span><input type="range" id="score-a" min="0" max="16" step="1" value="9"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -184,7 +182,7 @@
     <div class="sim" id="sim-split">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>100가구는 어떻게 나뉘나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="split-cv"></canvas><span class="hint">칸을 누르면 그 칸의 운명을 본다</span></div>
+        <div class="sim-view"><canvas id="split-cv" role="img" aria-label="100가구는 어떻게 나뉘나"></canvas><span class="hint">칸을 누르면 그 칸의 운명을 본다</span></div>
         <div class="sim-controls">
           <div class="seg" id="split-r"><button data-value="speculative">투기과열지구</button><button data-value="adjusted">조정대상지역</button><button data-value="other" class="on">그 밖</button></div>
           <div class="seg" id="split-a"><button data-value="0">60㎡ 이하</button><button data-value="1" class="on">60~85㎡</button><button data-value="2">85㎡ 초과</button></div>
@@ -219,7 +217,7 @@
     <div class="sim" id="sim-sp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>특별공급 자격 점검표</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="특별공급 자격 점검표"></canvas></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="sp-home" checked> 세대원 전원 무주택</label>
           <label class="check"><input type="checkbox" id="sp-never" checked> 세대원 모두 주택 소유 이력 없음</label>
@@ -249,9 +247,9 @@
     <div class="sim" id="sim-cap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>분양가를 끌어 내리면 몰려드는 사람들</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cap-cv"></canvas><span class="hint">분양가 막대의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="cap-cv" role="img" aria-label="분양가를 끌어 내리면 몰려드는 사람들"></canvas><span class="hint">분양가 막대의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주변 시세(84㎡) <output id="cap-m-out"></output></span><input type="range" id="cap-m" min="3" max="50" step="0.1" value="4.9"></label>
+          <label class="ctrl" for="cap-m"><span>주변 시세(84㎡) <output id="cap-m-out"></output></span><input type="range" id="cap-m" min="3" max="50" step="0.1" value="4.9"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -285,10 +283,10 @@
     <div class="sim" id="sim-odds">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>커트라인과 내 점수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="odds-cv"></canvas><span class="hint">커트라인(세로선)이나 내 점수 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="odds-cv" role="img" aria-label="커트라인과 내 점수"></canvas><span class="hint">커트라인(세로선)이나 내 점수 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>경쟁률 <output id="odds-c-out"></output></span><input type="range" id="odds-c" min="1" max="200" step="1" value="20"></label>
-          <label class="ctrl"><span>신청자 평균 가점 <output id="odds-m-out"></output></span><input type="range" id="odds-m" min="30" max="65" step="1" value="50"></label>
+          <label class="ctrl" for="odds-c"><span>경쟁률 <output id="odds-c-out"></output></span><input type="range" id="odds-c" min="1" max="200" step="1" value="20"></label>
+          <label class="ctrl" for="odds-m"><span>신청자 평균 가점 <output id="odds-m-out"></output></span><input type="range" id="odds-m" min="30" max="65" step="1" value="50"></label>
           <div class="seg" id="odds-p"><button data-value="0.4" class="on">가점 40%</button><button data-value="0.7">가점 70%</button></div>
         </div>
       </div>
@@ -315,9 +313,9 @@
     <div class="sim" id="sim-fund">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>입주 시점과 전세 만기 맞추기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fund-cv"></canvas><span class="hint">입주 시점 세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="fund-cv" role="img" aria-label="입주 시점과 전세 만기 맞추기"></canvas><span class="hint">입주 시점 세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>분양가 <output id="fund-p-out"></output></span><input type="range" id="fund-p" min="3" max="8" step="0.1" value="4.4"></label>
+          <label class="ctrl" for="fund-p"><span>분양가 <output id="fund-p-out"></output></span><input type="range" id="fund-p" min="3" max="8" step="0.1" value="4.4"></label>
           <div class="seg" id="fund-d"><button data-value="0.1" class="on">계약금 10%</button><button data-value="0.2">계약금 20%</button></div>
           <label class="check"><input type="checkbox" id="fund-l" checked> 중도금 대출(60%)</label>
         </div>
@@ -389,11 +387,11 @@
     <div class="sim" id="sim-plan">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네 청약 6년 시나리오</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="plan-cv"></canvas><span class="hint">막대를 누르면 그해를 고른다</span></div>
+        <div class="sim-view"><canvas id="plan-cv" role="img" aria-label="하늘네 청약 6년 시나리오"></canvas><span class="hint">막대를 누르면 그해를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="plan-r"><button data-value="other" class="on">비규제 신도시(가점 40%)</button><button data-value="reg">규제지역(가점 70%)</button></div>
-          <label class="ctrl"><span>한 해 청약 횟수 <output id="plan-n-out"></output></span><input type="range" id="plan-n" min="1" max="12" step="1" value="4"></label>
-          <label class="ctrl"><span>평균 경쟁률 <output id="plan-c-out"></output></span><input type="range" id="plan-c" min="2" max="200" step="1" value="20"></label>
+          <label class="ctrl" for="plan-n"><span>한 해 청약 횟수 <output id="plan-n-out"></output></span><input type="range" id="plan-n" min="1" max="12" step="1" value="4"></label>
+          <label class="ctrl" for="plan-c"><span>평균 경쟁률 <output id="plan-c-out"></output></span><input type="range" id="plan-c" min="2" max="200" step="1" value="20"></label>
           <label class="check"><input type="checkbox" id="plan-sp" checked> 특별공급도 함께(한 해 1회, 교육용 확률)</label>
         </div>
       </div>

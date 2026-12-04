@@ -74,8 +74,6 @@
   .persona .slip { margin: 0; }
   .disclaimer { font-size: 14px; color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../shared/css/book-shell.css">
 <script defer src="../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -95,10 +93,10 @@
       </div>
     </div>
     <div class="hero-sim" id="hero">
-      <canvas id="hero-cv"></canvas>
+      <canvas id="hero-cv" role="img" aria-label="지금 나이에서 100세까지 사건이 일어날 누적 확률 그래프" aria-describedby="hero-cap"></canvas>
       <div class="ctl">
         <div class="row">
-          <label class="ctrl"><span>지금 나이 <output id="hero-age-out"></output></span><input type="range" id="hero-age" min="20" max="70" step="1" value="32"></label>
+          <label class="ctrl" for="hero-age"><span>지금 나이 <output id="hero-age-out"></output></span><input type="range" id="hero-age" min="20" max="70" step="1" value="32"></label>
           <div class="seg" id="hero-sex"><button data-value="m" class="on">남</button><button data-value="f">여</button></div>
         </div>
         <div class="cap" id="hero-cap"></div>

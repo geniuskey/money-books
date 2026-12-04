@@ -35,8 +35,6 @@
   .lv-scale > div { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px; }
   .lv-scale b { display: block; font-family: var(--mono); font-size: 20px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -72,9 +70,9 @@
     <div class="sim" id="sim-line">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>레버리지 n배: 주가 변화와 내 돈의 변화</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ln-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ln-cv" role="img" aria-label="레버리지 n배: 주가 변화와 내 돈의 변화"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>레버리지 배수 <output id="ln-L-out"></output></span><input type="range" id="ln-L" min="1" max="10" step="0.5" value="2"></label>
+          <label class="ctrl" for="ln-L"><span>레버리지 배수 <output id="ln-L-out"></output></span><input type="range" id="ln-L" min="1" max="10" step="0.5" value="2"></label>
           <label class="check"><input type="checkbox" id="ln-debt" checked> 파산선 아래(빚)도 그리기</label>
         </div>
       </div>
@@ -141,7 +139,7 @@
     <div class="sim" id="sim-dash">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>신용 계좌 대시보드: 주가를 끌면 담보비율이 움직인다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ds-cv"></canvas><span class="hint">가격 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ds-cv" role="img" aria-label="신용 계좌 대시보드: 주가를 끌면 담보비율이 움직인다"></canvas><span class="hint">가격 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>매수 배수(내 돈 1,000만원)</span>
             <div class="seg" id="ds-L"><button data-value="1.5">1.5배</button><button data-value="2" class="on">2배</button><button data-value="2.5">2.5배</button></div>
@@ -171,11 +169,11 @@
     <div class="sim" id="sim-calc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>반대매매 가격 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cc-cv" role="img" aria-label="반대매매 가격 계산기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>내 돈 <output id="cc-E-out"></output></span><input type="range" id="cc-E" min="100" max="5000" step="100" value="1000"></label>
-          <label class="ctrl"><span>빌린 돈 <output id="cc-D-out"></output></span><input type="range" id="cc-D" min="0" max="5000" step="100" value="1000"></label>
-          <label class="ctrl"><span>담보유지비율 <output id="cc-m-out"></output></span><input type="range" id="cc-m" min="120" max="170" step="5" value="140"></label>
+          <label class="ctrl" for="cc-E"><span>내 돈 <output id="cc-E-out"></output></span><input type="range" id="cc-E" min="100" max="5000" step="100" value="1000"></label>
+          <label class="ctrl" for="cc-D"><span>빌린 돈 <output id="cc-D-out"></output></span><input type="range" id="cc-D" min="0" max="5000" step="100" value="1000"></label>
+          <label class="ctrl" for="cc-m"><span>담보유지비율 <output id="cc-m-out"></output></span><input type="range" id="cc-m" min="120" max="170" step="5" value="140"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -202,7 +200,7 @@
     <div class="sim" id="sim-guess">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>반대매매 주가 맞히기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gs-cv"></canvas><span class="hint">점선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="gs-cv" role="img" aria-label="반대매매 주가 맞히기"></canvas><span class="hint">점선을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="gs-ok">확인</button><button class="btn" id="gs-next">다음 문제</button><button class="btn" id="gs-re">처음부터</button></div>
           <p id="gs-msg" style="margin:0;font-size:14px;color:var(--text-dim)">반대매매가 일어나는 주가에 점선을 놓는다.</p>
@@ -228,7 +226,7 @@
     <div class="sim" id="sim-misu">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>미수거래 나흘: T일부터 T+3일까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ms-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ms-cv" role="img" aria-label="미수거래 나흘: T일부터 T+3일까지"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>결제일(T+2)에</span>
             <div class="seg" id="ms-pay"><button data-value="no" class="on">돈을 못 넣음</button><button data-value="yes">600만원 입금</button></div>
@@ -270,11 +268,11 @@
     <div class="sim" id="sim-be">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>이자 비용과 손익분기 수익률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="be-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="be-cv" role="img" aria-label="이자 비용과 손익분기 수익률"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>신용 이자(연) <output id="be-i-out"></output></span><input type="range" id="be-i" min="0" max="12" step="0.5" value="8.5"></label>
-          <label class="ctrl"><span>보유 기간 <output id="be-t-out"></output></span><input type="range" id="be-t" min="1" max="24" step="1" value="12"></label>
-          <label class="ctrl"><span>배수 <output id="be-L-out"></output></span><input type="range" id="be-L" min="1.5" max="2.5" step="0.1" value="2"></label>
+          <label class="ctrl" for="be-i"><span>신용 이자(연) <output id="be-i-out"></output></span><input type="range" id="be-i" min="0" max="12" step="0.5" value="8.5"></label>
+          <label class="ctrl" for="be-t"><span>보유 기간 <output id="be-t-out"></output></span><input type="range" id="be-t" min="1" max="24" step="1" value="12"></label>
+          <label class="ctrl" for="be-L"><span>배수 <output id="be-L-out"></output></span><input type="range" id="be-L" min="1.5" max="2.5" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -295,12 +293,12 @@
     <div class="sim" id="sim-crash">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가상 시장의 급락 구간에 신용을 얹으면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cr-cv" role="img" aria-label="가상 시장의 급락 구간에 신용을 얹으면"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="cr-k"><button data-value="index" class="on">지수</button><button data-value="hanbit">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button></div>
           </div>
-          <label class="ctrl"><span>신용 배수 <output id="cr-L-out"></output></span><input type="range" id="cr-L" min="1.2" max="2.5" step="0.1" value="2"></label>
+          <label class="ctrl" for="cr-L"><span>신용 배수 <output id="cr-L-out"></output></span><input type="range" id="cr-L" min="1.2" max="2.5" step="0.1" value="2"></label>
           <div class="btn-row"><button class="btn primary" id="cr-play">재생</button><button class="btn" id="cr-end">끝까지</button></div>
         </div>
       </div>
@@ -345,10 +343,10 @@
     <div class="sim" id="sim-domino">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>연쇄 반대매매 도미노</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dm-cv" role="img" aria-label="연쇄 반대매매 도미노"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>첫 충격(악재) <output id="dm-s-out"></output></span><input type="range" id="dm-s" min="2" max="15" step="1" value="6"></label>
-          <label class="ctrl"><span>신용 잔고(유통주식 대비) <output id="dm-c-out"></output></span><input type="range" id="dm-c" min="1" max="10" step="0.5" value="3"></label>
+          <label class="ctrl" for="dm-s"><span>첫 충격(악재) <output id="dm-s-out"></output></span><input type="range" id="dm-s" min="2" max="15" step="1" value="6"></label>
+          <label class="ctrl" for="dm-c"><span>신용 잔고(유통주식 대비) <output id="dm-c-out"></output></span><input type="range" id="dm-c" min="1" max="10" step="0.5" value="3"></label>
           <div class="btn-row"><button class="btn primary" id="dm-go">충격 주기</button><button class="btn" id="dm-re">다시</button></div>
         </div>
       </div>
@@ -376,11 +374,11 @@
     <div class="sim" id="sim-growth">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>레버리지와 장기 성장률: 산 모양 곡선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gr-cv"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="gr-cv" role="img" aria-label="레버리지와 장기 성장률: 산 모양 곡선"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>변동성 σ <output id="gr-s-out"></output></span><input type="range" id="gr-s" min="10" max="60" step="0.5" value="16.5"></label>
-          <label class="ctrl"><span>기대수익률 μ <output id="gr-m-out"></output></span><input type="range" id="gr-m" min="4" max="14" step="0.5" value="8"></label>
-          <label class="ctrl"><span>빌리는 이자 r <output id="gr-r-out"></output></span><input type="range" id="gr-r" min="0" max="10" step="0.5" value="3.5"></label>
+          <label class="ctrl" for="gr-s"><span>변동성 σ <output id="gr-s-out"></output></span><input type="range" id="gr-s" min="10" max="60" step="0.5" value="16.5"></label>
+          <label class="ctrl" for="gr-m"><span>기대수익률 μ <output id="gr-m-out"></output></span><input type="range" id="gr-m" min="4" max="14" step="0.5" value="8"></label>
+          <label class="ctrl" for="gr-r"><span>빌리는 이자 r <output id="gr-r-out"></output></span><input type="range" id="gr-r" min="0" max="10" step="0.5" value="3.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -398,13 +396,13 @@
     <div class="sim" id="sim-mc">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>몬테카를로 100개 경로: 몇 명이 반대매매를 당하나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="몬테카를로 100개 경로: 몇 명이 반대매매를 당하나"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>방식</span>
             <div class="seg" id="mc-mode"><button data-value="1">1배</button><button data-value="credit" class="on">신용 2배</button><button data-value="daily">매일 2배</button></div>
           </div>
-          <label class="ctrl"><span>변동성 σ <output id="mc-s-out"></output></span><input type="range" id="mc-s" min="15" max="65" step="1" value="38"></label>
-          <label class="ctrl"><span>기간 <output id="mc-y-out"></output></span><input type="range" id="mc-y" min="1" max="5" step="1" value="1"></label>
+          <label class="ctrl" for="mc-s"><span>변동성 σ <output id="mc-s-out"></output></span><input type="range" id="mc-s" min="15" max="65" step="1" value="38"></label>
+          <label class="ctrl" for="mc-y"><span>기간 <output id="mc-y-out"></output></span><input type="range" id="mc-y" min="1" max="5" step="1" value="1"></label>
           <div class="btn-row"><button class="btn" id="mc-re">다시 뽑기</button></div>
         </div>
       </div>
@@ -457,7 +455,7 @@
     <div class="sim" id="sim-asym">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공매도의 손익 비대칭</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="as-cv"></canvas><span class="hint">미래 주가 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="as-cv" role="img" aria-label="공매도의 손익 비대칭"></canvas><span class="hint">미래 주가 손잡이를 좌우로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">미래 주가</span><span class="v" id="as-o-p">—</span></div>
@@ -473,11 +471,11 @@
     <div class="sim" id="sim-scost">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공매도의 진짜 손익: 수수료·배당까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="공매도의 진짜 손익: 수수료·배당까지"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주가 변화 <output id="sc-x-out"></output></span><input type="range" id="sc-x" min="-40" max="20" step="1" value="-10"></label>
-          <label class="ctrl"><span>대차 수수료(연) <output id="sc-f-out"></output></span><input type="range" id="sc-f" min="0.5" max="20" step="0.5" value="4"></label>
-          <label class="ctrl"><span>빌린 기간 <output id="sc-d-out"></output></span><input type="range" id="sc-d" min="10" max="360" step="10" value="90"></label>
+          <label class="ctrl" for="sc-x"><span>주가 변화 <output id="sc-x-out"></output></span><input type="range" id="sc-x" min="-40" max="20" step="1" value="-10"></label>
+          <label class="ctrl" for="sc-f"><span>대차 수수료(연) <output id="sc-f-out"></output></span><input type="range" id="sc-f" min="0.5" max="20" step="0.5" value="4"></label>
+          <label class="ctrl" for="sc-d"><span>빌린 기간 <output id="sc-d-out"></output></span><input type="range" id="sc-d" min="10" max="360" step="10" value="90"></label>
           <label class="check"><input type="checkbox" id="sc-div" checked> 빌린 동안 배당기준일 지남(1,440원)</label>
         </div>
       </div>
@@ -502,9 +500,9 @@
     <div class="sim" id="sim-sq">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>숏스퀴즈 게임: 언제 갚을 것인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sq-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sq-cv" role="img" aria-label="숏스퀴즈 게임: 언제 갚을 것인가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>공매도 잔고(유통주식 대비) <output id="sq-si-out"></output></span><input type="range" id="sq-si" min="2" max="30" step="1" value="20"></label>
+          <label class="ctrl" for="sq-si"><span>공매도 잔고(유통주식 대비) <output id="sq-si-out"></output></span><input type="range" id="sq-si" min="2" max="30" step="1" value="20"></label>
           <div class="btn-row"><button class="btn primary" id="sq-next">다음 날</button><button class="btn" id="sq-cover">환매수</button><button class="btn" id="sq-re">새 게임</button></div>
           <p id="sq-msg" style="margin:0;font-size:14px;color:var(--text-dim)">"다음 날"을 눌러 시작한다.</p>
         </div>
@@ -572,13 +570,13 @@
     <div class="sim" id="sim-lab">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>시작일을 끌어 보는 세 계좌: 1배·신용·매일 재조정</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lb-cv"></canvas><span class="hint">위 차트에서 시작일을 끈다</span></div>
+        <div class="sim-view"><canvas id="lb-cv" role="img" aria-label="시작일을 끌어 보는 세 계좌: 1배·신용·매일 재조정"></canvas><span class="hint">위 차트에서 시작일을 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="lb-k"><button data-value="index" class="on">지수</button><button data-value="hanbit">한빛</button><button data-value="moa">모아</button></div>
           </div>
-          <label class="ctrl"><span>배수 <output id="lb-L-out"></output></span><input type="range" id="lb-L" min="1.2" max="2.5" step="0.1" value="2"></label>
-          <label class="ctrl"><span>보유 기간 <output id="lb-y-out"></output></span><input type="range" id="lb-y" min="1" max="5" step="1" value="3"></label>
+          <label class="ctrl" for="lb-L"><span>배수 <output id="lb-L-out"></output></span><input type="range" id="lb-L" min="1.2" max="2.5" step="0.1" value="2"></label>
+          <label class="ctrl" for="lb-y"><span>보유 기간 <output id="lb-y-out"></output></span><input type="range" id="lb-y" min="1" max="5" step="1" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -587,7 +585,7 @@
         <div class="stat"><span class="k">매일 재조정</span><span class="v" id="lb-o-d">—</span></div>
         <div class="stat"><span class="k">반대매매된 시작일</span><span class="v" id="lb-o-p">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 지수 2배 3년에서 빨간 띠가 몰린 곳을 찾는다. 대개 급락·약세장 바로 앞, 즉 시장이 가장 좋아 보이던 때다. ② 시작일을 빨간 띠 위에 놓고 세 계좌를 비교한다. ③ 한빛·모아(변동성 약 40%)로 바꾸면 빨간 띠가 얼마나 넓어지는지 본다. ④ 배수를 1.3배로 낮추면 띠가 거의 사라지는지 본다. (가상 시장 데이터. 신용 이자 연 8.5%, 140% 미달 다음 날 전량 반대매매. 매일 재조정은 보수 연 0.65%, 차입 비용 연 3%)</div>
+      <div class="sim-note">해볼 것: ① 지수 2배 3년에서 빨간 띠가 몰린 곳을 찾는다. 대개 급락·약세장 바로 앞, 즉 시장이 가장 좋아 보이던 때다. ② 시작일을 빨간 띠 위에 놓고 세 계좌를 비교한다. ③ 한빛·모아(변동성 약 40%)로 바꿔 본다. 모아는 빨간 띠가 약 70%로 넓어지지만 한빛은 약 58%로 지수(약 59%)와 비슷하다. 2배 신용이면 지수의 급락만으로도 이미 대부분 청산되기 때문이다. ④ 배수를 1.3배로 낮추면 띠가 거의 사라지는지 본다. (가상 시장 데이터. 신용 이자 연 8.5%, 140% 미달 다음 날 전량 반대매매. 매일 재조정은 보수 연 0.65%, 차입 비용 연 3%)</div>
     </div>
 
     <p>빨간 띠는 무작위로 흩어져 있지 않다. 시장이 오래 올라 모두가 낙관할 때 시작한 신용이 가장 많이 무너진다. 그때가 신용 잔고가 가장 많이 쌓이는 때이기도 하다. 레버리지를 쓰고 싶은 마음이 가장 강할 때가 가장 위험한 때다.</p>

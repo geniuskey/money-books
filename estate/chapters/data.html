@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -70,10 +68,10 @@
     <div class="sim" id="sim-ask">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>호가와 실거래가 사이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ask-cv"></canvas><span class="hint">가로선(매수자 지불 의사)을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ask-cv" role="img" aria-label="호가와 실거래가 사이"></canvas><span class="hint">가로선(매수자 지불 의사)을 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집주인들의 기대(호가 수준) <output id="ask-m-out"></output></span><input type="range" id="ask-m" min="-6" max="15" step="1" value="6"></label>
-          <label class="ctrl"><span>깎아 줄 수 있는 폭(평균) <output id="ask-d-out"></output></span><input type="range" id="ask-d" min="1" max="8" step="0.5" value="3"></label>
+          <label class="ctrl" for="ask-m"><span>집주인들의 기대(호가 수준) <output id="ask-m-out"></output></span><input type="range" id="ask-m" min="-6" max="15" step="1" value="6"></label>
+          <label class="ctrl" for="ask-d"><span>깎아 줄 수 있는 폭(평균) <output id="ask-d-out"></output></span><input type="range" id="ask-d" min="1" max="8" step="0.5" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -133,10 +131,10 @@
     <div class="sim" id="sim-lag">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>오늘 보이는 거래량, 나중에 확정될 거래량</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lag-cv"></canvas><span class="hint">아래 '오늘' 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lag-cv" role="img" aria-label="오늘 보이는 거래량, 나중에 확정될 거래량"></canvas><span class="hint">아래 '오늘' 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>계약 뒤 평균 신고 일수 <output id="lag-d-out"></output></span><input type="range" id="lag-d" min="3" max="28" step="1" value="15"></label>
-          <label class="ctrl"><span>나중에 해제되는 비율 <output id="lag-c-out"></output></span><input type="range" id="lag-c" min="0" max="12" step="1" value="4"></label>
+          <label class="ctrl" for="lag-d"><span>계약 뒤 평균 신고 일수 <output id="lag-d-out"></output></span><input type="range" id="lag-d" min="3" max="28" step="1" value="15"></label>
+          <label class="ctrl" for="lag-c"><span>나중에 해제되는 비율 <output id="lag-c-out"></output></span><input type="range" id="lag-c" min="0" max="12" step="1" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -276,9 +274,9 @@
     <div class="sim" id="sim-idx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 거래로 만든 네 개의 지수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="idx-cv"></canvas><span class="hint">점선 위의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="idx-cv" role="img" aria-label="같은 거래로 만든 네 개의 지수"></canvas><span class="hint">점선 위의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한 달 거래 건수 <output id="idx-k-out"></output></span><input type="range" id="idx-k" min="4" max="60" step="1" value="25"></label>
+          <label class="ctrl" for="idx-k"><span>한 달 거래 건수 <output id="idx-k-out"></output></span><input type="range" id="idx-k" min="4" max="60" step="1" value="25"></label>
           <label class="check"><input type="checkbox" id="idx-mix" checked> 오를 때 비싼 집이 더 많이 팔린다</label>
           <div class="seg" id="idx-hl"><button data-value="all" class="on">모두</button><button data-value="mean">평균</button><button data-value="survey">표본 조사</button><button data-value="rs">반복매매</button><button data-value="hed">헤도닉</button></div>
         </div>
@@ -309,9 +307,9 @@
     <div class="sim" id="sim-med">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고가 거래 한 건이 평균을 끈다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="med-cv"></canvas><span class="hint">위쪽 선반의 점을 아래 거래 줄로 끌어 넣는다</span></div>
+        <div class="sim-view"><canvas id="med-cv" role="img" aria-label="고가 거래 한 건이 평균을 끈다"></canvas><span class="hint">위쪽 선반의 점을 아래 거래 줄로 끌어 넣는다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보통 거래 건수 <output id="med-n-out"></output></span><input type="range" id="med-n" min="5" max="40" step="1" value="15"></label>
+          <label class="ctrl" for="med-n"><span>보통 거래 건수 <output id="med-n-out"></output></span><input type="range" id="med-n" min="5" max="40" step="1" value="15"></label>
           <div class="btn-row"><button class="btn" id="med-re">고가 거래 선반으로 되돌리기</button></div>
         </div>
       </div>
@@ -337,10 +335,10 @@
     <div class="sim" id="sim-mix">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>어느 동네가 많이 팔렸나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mix-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mix-cv" role="img" aria-label="어느 동네가 많이 팔렸나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>이번 달 비싼 동네 거래 비중 <output id="mix-s-out"></output></span><input type="range" id="mix-s" min="5" max="85" step="1" value="50"></label>
-          <label class="ctrl"><span>동네별 실제 가격 변화 <output id="mix-g-out"></output></span><input type="range" id="mix-g" min="-6" max="6" step="0.5" value="-1"></label>
+          <label class="ctrl" for="mix-s"><span>이번 달 비싼 동네 거래 비중 <output id="mix-s-out"></output></span><input type="range" id="mix-s" min="5" max="85" step="1" value="50"></label>
+          <label class="ctrl" for="mix-g"><span>동네별 실제 가격 변화 <output id="mix-g-out"></output></span><input type="range" id="mix-g" min="-6" max="6" step="0.5" value="-1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -370,7 +368,7 @@
     <div class="sim" id="sim-cum">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>구간을 고르면 숫자가 바뀐다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cum-cv"></canvas><span class="hint">아래 두 손잡이를 끌어 구간을 고른다</span></div>
+        <div class="sim-view"><canvas id="cum-cv" role="img" aria-label="구간을 고르면 숫자가 바뀐다"></canvas><span class="hint">아래 두 손잡이를 끌어 구간을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="cum-v"><button data-value="lvl" class="on">지수</button><button data-value="mom">전월 대비</button><button data-value="yoy">전년 대비</button></div>
         </div>
@@ -400,7 +398,7 @@
     <div class="sim" id="sim-news">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>"B시 집값 반등" 다시 계산하기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="news-cv"></canvas><span class="hint">점을 누르면 그 거래의 정보가 보인다</span></div>
+        <div class="sim-view"><canvas id="news-cv" role="img" aria-label="&quot;B시 집값 반등&quot; 다시 계산하기"></canvas><span class="hint">점을 누르면 그 거래의 정보가 보인다</span></div>
         <div class="sim-controls">
           <div class="seg" id="news-m"><button data-value="mean" class="on">평균</button><button data-value="med">중위</button><button data-value="same">같은 종류끼리</button></div>
           <label class="check"><input type="checkbox" id="news-cx"> 해제된 거래 빼기</label>
@@ -443,9 +441,9 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>C아파트: 실거래, 호가, 하늘이 보던 지수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cs-cv"></canvas><span class="hint">실거래 점을 누르면 층과 가격이 보인다</span></div>
+        <div class="sim-view"><canvas id="cs-cv" role="img" aria-label="C아파트: 실거래, 호가, 하늘이 보던 지수"></canvas><span class="hint">실거래 점을 누르면 층과 가격이 보인다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시세 지수의 반응 속도 <output id="cs-k-out"></output></span><input type="range" id="cs-k" min="5" max="100" step="5" value="30"></label>
+          <label class="ctrl" for="cs-k"><span>시세 지수의 반응 속도 <output id="cs-k-out"></output></span><input type="range" id="cs-k" min="5" max="100" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="cs-ask" checked> 지금 나와 있는 호가 보기</label>
           <label class="check"><input type="checkbox" id="cs-low"> 저층(1~3층) 거래 빼기</label>
         </div>
@@ -463,7 +461,7 @@
       <div class="tag"><b>CASE 하늘네</b><span>집 노트 · 16장</span></div>
       <h4>기사는 '두 자릿수 반등', 같은 집끼리는 '1%가 안 되는 상승'</h4>
       <p>태호가 뽑아 준 C아파트 84㎡의 최근 1년 실거래는 열두 건이다(교육용 가상 데이터). 작년 가을 6억 1,000만원 안팎이던 거래가 올봄에는 5억 8,000만원대까지 내려왔고, 여름 이후 다시 6억원대 초반에서 몇 건이 찍혔다. 지금 나와 있는 매물 다섯 개의 호가는 6억 3,000만원에서 6억 7,000만원 사이다. 태호의 설명은 짧다. "호가는 집주인들 희망이고, 팔리는 건 그 아래쪽입니다. 올봄 5억 8,000만원대 두 건은 2층과 1층이었어요. 같은 9층대만 보면 바닥이 그렇게 깊지 않았습니다."</p>
-      <p>하늘은 아침에 본 기사를 이 장의 순서대로 다시 계산했다. 10월 2일까지 신고된 9월 거래는 15건으로 8월(40건)의 절반도 안 되고, 그중 5건이 신축 G아파트였다(8월에는 40건 중 4건). 평균으로는 18% 상승이 나오지만 중위로는 3% 남짓이었고, 11월에 신고가 다 들어온 자료로 같은 종류의 집끼리 비교하자 상승률은 1%가 안 됐다. 9억원대 '신고가' 한 건은 나중에 해제되었다. 하늘이 몇 달째 보던 민간 시세 지수가 아직 보합 근처인데 C아파트 실거래가 먼저 올라온 이유도 이제 설명이 된다. 지수는 표본의 시세를 조금씩 고쳐 가며 따라가는 숫자라 꺾임을 늦게 보여 주고, 실거래는 그달에 팔린 몇 집의 숫자라 빠르지만 시끄럽다. 재원이 정리한다. "그러니까 '반등'인지 아닌지는 아직 모르는 거고, 우리가 볼 건 C아파트 같은 평형, 같은 층대의 거래하고 거래량이네."</p>
+      <p>하늘은 아침에 본 기사를 이 장의 순서대로 다시 계산했다. 10월 2일까지 신고된 9월 거래는 15건으로 8월(40건)의 절반도 안 되고, 그중 5건이 신축 G아파트였다(8월에는 40건 중 4건). 평균으로는 18% 상승이 나오지만 중위로는 약 3%였고, 11월에 신고가 다 들어온 자료로 같은 종류의 집끼리 비교하자 상승률은 1%가 안 됐다. 9억원대 '신고가' 한 건은 나중에 해제되었다. 하늘이 몇 달째 보던 민간 시세 지수가 아직 보합 근처인데 C아파트 실거래가 먼저 올라온 이유도 이제 설명이 된다. 지수는 표본의 시세를 조금씩 고쳐 가며 따라가는 숫자라 꺾임을 늦게 보여 주고, 실거래는 그달에 팔린 몇 집의 숫자라 빠르지만 시끄럽다. 재원이 정리한다. "그러니까 '반등'인지 아닌지는 아직 모르는 거고, 우리가 볼 건 C아파트 같은 평형, 같은 층대의 거래하고 거래량이네."</p>
       <div class="clue"><div><b>이 장에서 정한 것</b>집값 숫자를 읽는 순서: 건수와 신고 기한 → 무엇이 팔렸나 → 평균·중위·같은 집 비교 → 해제·등기 여부 → 어디서부터 셌나. C아파트는 같은 평형·같은 층대의 실거래와 매물 수로 본다.</div><div><b>아직 남은 문제</b>숫자를 바로 읽어도, 지금 가격이 '높은가'의 질문은 남는다. "지금 안 사면 영영 못 산다"와 "곧 떨어진다" 사이에서 무엇을 점검해야 하는가?</div><div><b>다음 단계</b>17장: 거품과 하락의 구조를 보고, 하늘의 두 불안을 체크리스트로 점검한다.</div></div>
     </div>
   </section>

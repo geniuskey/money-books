@@ -77,8 +77,6 @@
   .co-table td small { display: block; color: var(--text-faint); font-size: 11.5px; }
   .disclaimer { font-size: 14px; color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../shared/css/book-shell.css">
 <script defer src="../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -99,14 +97,14 @@
     </div>
     <div class="hero-sim" id="hero">
       <div class="top"><b id="hero-name">SB 종합지수</b><span class="ticker" id="hero-px">—</span><span class="ticker" id="hero-chg">—</span><small id="hero-date">가상의 시장</small></div>
-      <canvas id="hero-cv"></canvas>
+      <canvas id="hero-cv" role="img" aria-label="가상 시장의 일봉 차트" aria-describedby="hero-cap"></canvas>
       <div class="ctl">
         <div class="row">
           <div class="seg" id="hero-sym"><button data-value="index" class="on">지수</button><button data-value="hanbit">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="moa">모아</button></div>
           <label class="check"><input type="checkbox" id="hero-ma" checked> 20일 이동평균</label>
         </div>
         <div class="row">
-          <label class="ctrl"><span>재생 속도 <output id="hero-speed-out"></output></span><input type="range" id="hero-speed" min="1" max="40" step="1" value="8"></label>
+          <label class="ctrl" for="hero-speed"><span>재생 속도 <output id="hero-speed-out"></output></span><input type="range" id="hero-speed" min="1" max="40" step="1" value="8"></label>
           <div class="btn-row"><button class="btn primary" id="hero-play">일시정지</button><button class="btn" id="hero-jump">다른 시점</button></div>
         </div>
         <div class="cap" id="hero-cap"></div>

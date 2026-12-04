@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -130,10 +128,10 @@
     <div class="sim" id="sim-yr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>광고의 5%는 통장에 몇 %로 남는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="yr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="yr-cv" role="img" aria-label="광고의 5%는 통장에 몇 %로 남는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1년 중 비는 기간 <output id="yr-v-out"></output></span><input type="range" id="yr-v" min="0" max="6" step="0.5" value="1"></label>
-          <label class="ctrl"><span>수선·관리비(매입가 대비 연) <output id="yr-u-out"></output></span><input type="range" id="yr-u" min="0" max="2" step="0.1" value="0.5"></label>
+          <label class="ctrl" for="yr-v"><span>1년 중 비는 기간 <output id="yr-v-out"></output></span><input type="range" id="yr-v" min="0" max="6" step="0.5" value="1"></label>
+          <label class="ctrl" for="yr-u"><span>수선·관리비(매입가 대비 연) <output id="yr-u-out"></output></span><input type="range" id="yr-u" min="0" max="2" step="0.1" value="0.5"></label>
           <div class="seg" id="yr-t"><button data-value="0">세금 빼고</button><button data-value="15" class="on">소득세율 15%</button><button data-value="24">24%</button><button data-value="35">35%</button></div>
         </div>
       </div>
@@ -156,10 +154,10 @@
     <div class="sim" id="sim-vac">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공실 기간을 끌면 내 돈의 수익률은</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vac-cv"></canvas><span class="hint">아래 손잡이를 끌어 공실 기간을 고른다</span></div>
+        <div class="sim-view"><canvas id="vac-cv" role="img" aria-label="공실 기간을 끌면 내 돈의 수익률은"></canvas><span class="hint">아래 손잡이를 끌어 공실 기간을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>공실 중 관리비(월) <output id="vac-f-out"></output></span><input type="range" id="vac-f" min="0" max="80" step="5" value="30"></label>
-          <label class="ctrl"><span>대출 금리 <output id="vac-r-out"></output></span><input type="range" id="vac-r" min="3" max="9" step="0.25" value="5"></label>
+          <label class="ctrl" for="vac-f"><span>공실 중 관리비(월) <output id="vac-f-out"></output></span><input type="range" id="vac-f" min="0" max="80" step="5" value="30"></label>
+          <label class="ctrl" for="vac-r"><span>대출 금리 <output id="vac-r-out"></output></span><input type="range" id="vac-r" min="3" max="9" step="0.25" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -215,10 +213,10 @@
     <div class="sim" id="sim-ot">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>오피스텔 한 채가 아파트의 세금을 바꾼다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ot-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ot-cv" role="img" aria-label="오피스텔 한 채가 아파트의 세금을 바꾼다"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ot-u"><button data-value="biz" class="on">업무용(사무실 임대)</button><button data-value="home">주거용(세입자가 산다)</button></div>
-          <label class="ctrl"><span>아파트 양도차익 <output id="ot-g-out"></output></span><input type="range" id="ot-g" min="0.2" max="4" step="0.1" value="1.6"></label>
+          <label class="ctrl" for="ot-g"><span>아파트 양도차익 <output id="ot-g-out"></output></span><input type="range" id="ot-g" min="0.2" max="4" step="0.1" value="1.6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -245,10 +243,10 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>핵심 시설이 옮겨 가면 내 상가는</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">핵심 시설(역 출구)을 끌어 옮긴다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="핵심 시설이 옮겨 가면 내 상가는"></canvas><span class="hint">핵심 시설(역 출구)을 끌어 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>상권 쏠림(좁을수록 강함) <output id="st-l-out"></output></span><input type="range" id="st-l" min="0.08" max="0.5" step="0.01" value="0.22"></label>
-          <label class="ctrl"><span>자본환원율(캡레이트) <output id="st-c-out"></output></span><input type="range" id="st-c" min="4" max="9" step="0.25" value="5.5"></label>
+          <label class="ctrl" for="st-l"><span>상권 쏠림(좁을수록 강함) <output id="st-l-out"></output></span><input type="range" id="st-l" min="0.08" max="0.5" step="0.01" value="0.22"></label>
+          <label class="ctrl" for="st-c"><span>자본환원율(캡레이트) <output id="st-c-out"></output></span><input type="range" id="st-c" min="4" max="9" step="0.25" value="5.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -280,10 +278,10 @@
     <div class="sim" id="sim-lq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>깎아서 빨리 팔까, 버티며 기다릴까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lq-cv"></canvas><span class="hint">손잡이를 끌어 호가 할인 폭을 고른다</span></div>
+        <div class="sim-view"><canvas id="lq-cv" role="img" aria-label="깎아서 빨리 팔까, 버티며 기다릴까"></canvas><span class="hint">손잡이를 끌어 호가 할인 폭을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="lq-a"><button data-value="apt">아파트</button><button data-value="ot">오피스텔</button><button data-value="store" class="on">상가</button><button data-value="land">토지</button><button data-value="reit">상장 리츠</button></div>
-          <label class="ctrl"><span>기다리는 동안 비용(월, 값 대비) <output id="lq-c-out"></output></span><input type="range" id="lq-c" min="0" max="1" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="lq-c"><span>기다리는 동안 비용(월, 값 대비) <output id="lq-c-out"></output></span><input type="range" id="lq-c" min="0" max="1" step="0.05" value="0.4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -305,10 +303,10 @@
     <div class="sim" id="sim-rt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상장 리츠의 10년: 배당과 가격</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rt-cv" role="img" aria-label="상장 리츠의 10년: 배당과 가격"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>3년 차 금리 충격 <output id="rt-s-out"></output></span><input type="range" id="rt-s" min="-1" max="3" step="0.25" value="1.5"></label>
-          <label class="ctrl"><span>시장 심리의 흔들림 <output id="rt-v-out"></output></span><input type="range" id="rt-v" min="0" max="30" step="1" value="12"></label>
+          <label class="ctrl" for="rt-s"><span>3년 차 금리 충격 <output id="rt-s-out"></output></span><input type="range" id="rt-s" min="-1" max="3" step="0.25" value="1.5"></label>
+          <label class="ctrl" for="rt-v"><span>시장 심리의 흔들림 <output id="rt-v-out"></output></span><input type="range" id="rt-v" min="0" max="30" step="1" value="12"></label>
           <div class="btn-row"><button class="btn" id="rt-re">다른 경로</button></div>
         </div>
       </div>
@@ -369,10 +367,10 @@
     <div class="sim" id="sim-ps">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보장 기간이 끝나는 날</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ps-cv"></canvas><span class="hint">세로선을 끌어 보장 기간을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="ps-cv" role="img" aria-label="보장 기간이 끝나는 날"></canvas><span class="hint">세로선을 끌어 보장 기간을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보장 수익률(분양가 대비 연) <output id="ps-g-out"></output></span><input type="range" id="ps-g" min="4" max="10" step="0.5" value="7"></label>
-          <label class="ctrl"><span>보장 뒤 실제 월 순수익(만실) <output id="ps-m-out"></output></span><input type="range" id="ps-m" min="20" max="120" step="5" value="70"></label>
+          <label class="ctrl" for="ps-g"><span>보장 수익률(분양가 대비 연) <output id="ps-g-out"></output></span><input type="range" id="ps-g" min="4" max="10" step="0.5" value="7"></label>
+          <label class="ctrl" for="ps-m"><span>보장 뒤 실제 월 순수익(만실) <output id="ps-m-out"></output></span><input type="range" id="ps-m" min="20" max="120" step="5" value="70"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -442,11 +440,11 @@
     <div class="sim" id="sim-fa">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>아버지의 노후 자금, 10년 뒤 무엇이 남는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fa-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fa-cv" role="img" aria-label="아버지의 노후 자금, 10년 뒤 무엇이 남는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보장 뒤 공실률 <output id="fa-v-out"></output></span><input type="range" id="fa-v" min="0" max="60" step="5" value="20"></label>
-          <label class="ctrl"><span>10년 뒤 매도 할인(환금성) <output id="fa-d-out"></output></span><input type="range" id="fa-d" min="0" max="40" step="5" value="10"></label>
-          <label class="ctrl"><span>리츠 가격 10년 변화 <output id="fa-p-out"></output></span><input type="range" id="fa-p" min="-40" max="30" step="5" value="0"></label>
+          <label class="ctrl" for="fa-v"><span>보장 뒤 공실률 <output id="fa-v-out"></output></span><input type="range" id="fa-v" min="0" max="60" step="5" value="20"></label>
+          <label class="ctrl" for="fa-d"><span>10년 뒤 매도 할인(환금성) <output id="fa-d-out"></output></span><input type="range" id="fa-d" min="0" max="40" step="5" value="10"></label>
+          <label class="ctrl" for="fa-p"><span>리츠 가격 10년 변화 <output id="fa-p-out"></output></span><input type="range" id="fa-p" min="-40" max="30" step="5" value="0"></label>
           <label class="check"><input type="checkbox" id="fa-loan"> 분양가 절반을 대출(연 5%)</label>
         </div>
       </div>

@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -140,11 +138,11 @@
     <div class="sim" id="sim-flow">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상속세 계단 내려가기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="flow-cv"></canvas></div>
+        <div class="sim-view"><canvas id="flow-cv" role="img" aria-label="상속세 계단 내려가기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="flow-sp"><button data-value="yes" class="on">배우자 있음</button><button data-value="no">배우자 없음</button></div>
-          <label class="ctrl"><span>상속재산 <output id="flow-e-out"></output></span><input type="range" id="flow-e" min="2" max="60" step="0.1" value="12.3"></label>
-          <label class="ctrl"><span>합산 기간 안 자녀에게 한 증여 <output id="flow-p-out"></output></span><input type="range" id="flow-p" min="0" max="10" step="0.1" value="0"></label>
+          <label class="ctrl" for="flow-e"><span>상속재산 <output id="flow-e-out"></output></span><input type="range" id="flow-e" min="2" max="60" step="0.1" value="12.3"></label>
+          <label class="ctrl" for="flow-p"><span>합산 기간 안 자녀에게 한 증여 <output id="flow-p-out"></output></span><input type="range" id="flow-p" min="0" max="10" step="0.1" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -171,11 +169,11 @@
     <div class="sim" id="sim-lump">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>일괄공제와 기초·인적공제 중 큰 것</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lump-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lump-cv" role="img" aria-label="일괄공제와 기초·인적공제 중 큰 것"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>자녀 수 <output id="lump-n-out"></output></span><input type="range" id="lump-n" min="0" max="8" step="1" value="2"></label>
-          <label class="ctrl"><span>그중 미성년 자녀 <output id="lump-m-out"></output></span><input type="range" id="lump-m" min="0" max="8" step="1" value="0"></label>
-          <label class="ctrl"><span>미성년 자녀의 나이 <output id="lump-a-out"></output></span><input type="range" id="lump-a" min="0" max="18" step="1" value="8"></label>
+          <label class="ctrl" for="lump-n"><span>자녀 수 <output id="lump-n-out"></output></span><input type="range" id="lump-n" min="0" max="8" step="1" value="2"></label>
+          <label class="ctrl" for="lump-m"><span>그중 미성년 자녀 <output id="lump-m-out"></output></span><input type="range" id="lump-m" min="0" max="8" step="1" value="0"></label>
+          <label class="ctrl" for="lump-a"><span>미성년 자녀의 나이 <output id="lump-a-out"></output></span><input type="range" id="lump-a" min="0" max="18" step="1" value="8"></label>
           <label class="check"><input type="checkbox" id="lump-sole"> 배우자 단독 상속(자녀 등 다른 상속인 없음)</label>
         </div>
       </div>
@@ -202,10 +200,10 @@
     <div class="sim" id="sim-sp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배우자공제의 울타리</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas><span class="hint">끌어서 배우자 몫을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="배우자공제의 울타리"></canvas><span class="hint">끌어서 배우자 몫을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>상속재산 <output id="sp-e-out"></output></span><input type="range" id="sp-e" min="5" max="100" step="0.5" value="20"></label>
-          <label class="ctrl"><span>자녀 수 <output id="sp-n-out"></output></span><input type="range" id="sp-n" min="1" max="4" step="1" value="2"></label>
+          <label class="ctrl" for="sp-e"><span>상속재산 <output id="sp-e-out"></output></span><input type="range" id="sp-e" min="5" max="100" step="0.5" value="20"></label>
+          <label class="ctrl" for="sp-n"><span>자녀 수 <output id="sp-n-out"></output></span><input type="range" id="sp-n" min="1" max="4" step="1" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -230,7 +228,7 @@
     <div class="sim" id="sim-fin">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금융재산공제의 계단과 한도</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="fin-cv"></canvas><span class="hint">끌어서 순금융재산을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="fin-cv" role="img" aria-label="금융재산공제의 계단과 한도"></canvas><span class="hint">끌어서 순금융재산을 바꾼다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">순금융재산</span><span class="v" id="fin-o-f">—</span></div>
@@ -299,10 +297,10 @@
     <div class="sim" id="sim-seesaw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배우자 몫의 시소: 1차 + 2차 상속세</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ss-cv"></canvas><span class="hint">끌어서 배우자 몫을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="ss-cv" role="img" aria-label="배우자 몫의 시소: 1차 + 2차 상속세"></canvas><span class="hint">끌어서 배우자 몫을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1차 상속재산 <output id="ss-e-out"></output></span><input type="range" id="ss-e" min="5" max="60" step="0.5" value="20"></label>
-          <label class="ctrl"><span>배우자 본인 재산 <output id="ss-m-out"></output></span><input type="range" id="ss-m" min="0" max="20" step="0.5" value="2"></label>
+          <label class="ctrl" for="ss-e"><span>1차 상속재산 <output id="ss-e-out"></output></span><input type="range" id="ss-e" min="5" max="60" step="0.5" value="20"></label>
+          <label class="ctrl" for="ss-m"><span>배우자 본인 재산 <output id="ss-m-out"></output></span><input type="range" id="ss-m" min="0" max="20" step="0.5" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">

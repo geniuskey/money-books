@@ -16,7 +16,7 @@ window.BOOK_GLOSSARY = {
     {"ko":"원천징수","en":"Withholding","abbr":"","def":"소득을 주는 쪽이 줄 때 세금을 미리 떼어 대신 내는 것. 월급, 이자, 3.3% 사업소득이 대표적이고, 연말정산이나 5월 신고에서 정산한다.","chapters":["overview"],"category":"b"},
     {"ko":"종합소득","en":"Global income","abbr":"","def":"이자·배당·사업·근로·연금·기타소득을 한 사람 단위로 합친 소득. 합친 뒤 누진세율을 적용해 5월에 신고한다.","chapters":["overview"],"category":"b"},
     {"ko":"분리과세","en":"Separate taxation","abbr":"","def":"다른 소득과 합치지 않고 정해진 세율로 따로 과세해 끝내는 방식. 원천징수로 납세가 끝나면 신고할 필요가 없다.","chapters":["income"],"category":"b"},
-    {"ko":"가산세","en":"Penalty tax","abbr":"","def":"신고·납부 의무를 지키지 않았을 때 더 내는 세금. 무신고는 일반적으로 산출세액의 {penalty.noFiling|pct}, 과소신고는 {penalty.underFiling|pct}, 늦게 내면 하루 {penalty.lateDaily|pct}씩 붙는다.","chapters":["income"],"category":"b"},
+    {"ko":"가산세","en":"Penalty tax","abbr":"","def":"신고·납부 의무를 지키지 않았을 때 더 내는 세금. 무신고는 일반적으로 산출세액의 {penalty.noFiling|pct}, 과소신고는 {penalty.underFiling|pct}, 늦게 내면 하루 {penalty.lateDaily|pct3}씩 붙는다.","chapters":["income"],"category":"b"},
     {"ko":"간이세액표","en":"Simplified withholding table","abbr":"","def":"월급과 공제대상가족 수에 따라 매달 뗄 소득세를 정해 둔 표(소득세법 시행령 별표). 연말정산 전의 어림값이다.","chapters":["payslip"],"category":"w"},
     {"ko":"원천징수 비율","en":"Withholding ratio","abbr":"","def":"간이세액표 금액의 {simplified.ratios.0|pct}·{simplified.ratios.1|pct}·{simplified.ratios.2|pct} 가운데 근로자가 고르는 비율. 한 해 세금은 같고 미리 내는 몫과 정산 몫만 바뀐다.","chapters":["payslip"],"category":"w"},
     {"ko":"4대보험","en":"Social insurance","abbr":"","def":"국민연금·건강보험(장기요양 포함)·고용보험·산재보험. 근로자 몫은 월급에서 뗀다. 산재보험은 회사만 낸다.","chapters":["payslip"],"category":"w"},

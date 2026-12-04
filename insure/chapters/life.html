@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -92,11 +90,11 @@
     <div class="sim" id="sim-nd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우가 오늘 사망한다면: 필요와 공백</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="nd-cv" role="img" aria-label="지우가 오늘 사망한다면: 필요와 공백"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>월 생활비 부족분 <output id="nd-me-out"></output></span><input type="range" id="nd-me" min="0" max="4000000" step="100000" value="1200000"></label>
-          <label class="ctrl"><span>부족분이 이어지는 기간 <output id="nd-y-out"></output></span><input type="range" id="nd-y" min="0" max="35" step="1" value="25"></label>
-          <label class="ctrl"><span>자녀 교육비(합계) <output id="nd-ed-out"></output></span><input type="range" id="nd-ed" min="0" max="200000000" step="5000000" value="50000000"></label>
+          <label class="ctrl" for="nd-me"><span>월 생활비 부족분 <output id="nd-me-out"></output></span><input type="range" id="nd-me" min="0" max="4000000" step="100000" value="1200000"></label>
+          <label class="ctrl" for="nd-y"><span>부족분이 이어지는 기간 <output id="nd-y-out"></output></span><input type="range" id="nd-y" min="0" max="35" step="1" value="25"></label>
+          <label class="ctrl" for="nd-ed"><span>자녀 교육비(합계) <output id="nd-ed-out"></output></span><input type="range" id="nd-ed" min="0" max="200000000" step="5000000" value="50000000"></label>
           <label class="check"><input type="checkbox" id="nd-pen" checked> 유족연금 월 약 30만원 반영(가정)</label>
         </div>
       </div>
@@ -127,10 +125,10 @@
     <div class="sim" id="sim-dec">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>줄어드는 필요 vs 정기보험 설계</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dec-cv"></canvas><span class="hint">세로선을 끌어 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="dec-cv" role="img" aria-label="줄어드는 필요 vs 정기보험 설계"></canvas><span class="hint">세로선을 끌어 나이를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="dec-plan"><button data-value="flat4">정기 4억(60세)</button><button data-value="ladder" class="on">사다리 2억+2억</button><button data-value="flat2">정기 2억(60세)</button></div>
-          <label class="ctrl"><span>해마다 늘어나는 저축 <output id="dec-s-out"></output></span><input type="range" id="dec-s" min="0" max="20000000" step="1000000" value="6000000"></label>
+          <label class="ctrl" for="dec-s"><span>해마다 늘어나는 저축 <output id="dec-s-out"></output></span><input type="range" id="dec-s" min="0" max="20000000" step="1000000" value="6000000"></label>
           <div class="btn-row"><button class="btn" id="dec-play">자동 재생</button></div>
         </div>
       </div>
@@ -156,11 +154,11 @@
     <div class="sim" id="sim-tw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>정기 + 투자 vs 종신, 90세까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tw-cv"></canvas><span class="hint">세로선을 끌어 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="tw-cv" role="img" aria-label="정기 + 투자 vs 종신, 90세까지"></canvas><span class="hint">세로선을 끌어 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>차액 투자 수익률(연) <output id="tw-r-out"></output></span><input type="range" id="tw-r" min="0" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="tw-r"><span>차액 투자 수익률(연) <output id="tw-r-out"></output></span><input type="range" id="tw-r" min="0" max="8" step="0.5" value="4"></label>
           <div class="seg" id="tw-d"><button data-value="1" class="on">차액 100% 투자</button><button data-value="0.5">절반만</button><button data-value="0">다 써 버림</button></div>
-          <label class="ctrl"><span>나이 <output id="tw-a-out"></output></span><input type="range" id="tw-a" min="33" max="90" step="1" value="52"></label>
+          <label class="ctrl" for="tw-a"><span>나이 <output id="tw-a-out"></output></span><input type="range" id="tw-a" min="33" max="90" step="1" value="52"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent-2)"></i>종신: 사망 시</span><span><i style="background:var(--accent-2);opacity:.5"></i>종신: 해지환급금(점선)</span><span><i style="background:var(--accent)"></i>정기+투자: 사망 시</span><span><i style="background:var(--accent);opacity:.5"></i>정기+투자: 투자 잔고(점선)</span></div>
@@ -213,12 +211,12 @@
     <div class="sim" id="sim-irr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>환급률을 연 수익률로: 단기납 종신 vs 예금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="irr-cv"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="irr-cv" role="img" aria-label="환급률을 연 수익률로: 단기납 종신 vs 예금"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="irr-pay"><button data-value="5" class="on">5년납</button><button data-value="7">7년납</button><button data-value="10">10년납</button></div>
-          <label class="ctrl"><span>10년 시점 환급률(광고) <output id="irr-r-out"></output></span><input type="range" id="irr-r" min="100" max="135" step="1" value="130"></label>
-          <label class="ctrl"><span>비교 예금 금리(세전) <output id="irr-d-out"></output></span><input type="range" id="irr-d" min="1" max="5" step="0.25" value="3"></label>
-          <label class="ctrl"><span>해지 시점 <output id="irr-t-out"></output></span><input type="range" id="irr-t" min="1" max="15" step="1" value="10"></label>
+          <label class="ctrl" for="irr-r"><span>10년 시점 환급률(광고) <output id="irr-r-out"></output></span><input type="range" id="irr-r" min="100" max="135" step="1" value="130"></label>
+          <label class="ctrl" for="irr-d"><span>비교 예금 금리(세전) <output id="irr-d-out"></output></span><input type="range" id="irr-d" min="1" max="5" step="0.25" value="3"></label>
+          <label class="ctrl" for="irr-t"><span>해지 시점 <output id="irr-t-out"></output></span><input type="range" id="irr-t" min="1" max="15" step="1" value="10"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--bad)"></i>낸 돈(누적)</span><span><i style="background:var(--accent-2)"></i>해지환급금</span><span><i style="background:var(--ok)"></i>같은 돈을 예금(세후)</span></div>
@@ -237,10 +235,10 @@
     <div class="sim" id="sim-lapse">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>130%는 누가 만들어 주나: 해지율과 환급률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lp-cv"></canvas><span class="hint">곡선 위 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lp-cv" role="img" aria-label="130%는 누가 만들어 주나: 해지율과 환급률"></canvas><span class="hint">곡선 위 점을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="lp-pay"><button data-value="5">5년납</button><button data-value="7" class="on">7년납</button><button data-value="10">10년납</button></div>
-          <label class="ctrl"><span>납입 중 연 해지율 <output id="lp-l-out"></output></span><input type="range" id="lp-l" min="0" max="15" step="1" value="10"></label>
+          <label class="ctrl" for="lp-l"><span>납입 중 연 해지율 <output id="lp-l-out"></output></span><input type="range" id="lp-l" min="0" max="15" step="1" value="10"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent-2)"></i>10년 시점 환급률</span><span><i style="background:var(--text-dim)"></i>10년까지 남아 있는 가입자 비율</span></div>
@@ -313,7 +311,7 @@
     <div class="sim" id="sim-tax">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>누가 내고, 누가 사망하고, 누가 받나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tax-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tax-cv" role="img" aria-label="누가 내고, 누가 사망하고, 누가 받나"></canvas></div>
         <div class="sim-controls">
           <span style="font-size:13px;color:var(--text-dim)">계약자(보험료를 실제로 낸 사람)</span>
           <div class="seg" id="tax-c"><button data-value="jiwoo" class="on">지우</button><button data-value="minseo">민서</button></div>
@@ -348,9 +346,9 @@
     <div class="sim" id="sim-grp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>단체보험이 사라지는 날: 지금 살까, 그때 살까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="grp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="grp-cv" role="img" aria-label="단체보험이 사라지는 날: 지금 살까, 그때 살까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>민서의 퇴사·이직 나이 <output id="grp-q-out"></output></span><input type="range" id="grp-q" min="32" max="58" step="1" value="36"></label>
+          <label class="ctrl" for="grp-q"><span>민서의 퇴사·이직 나이 <output id="grp-q-out"></output></span><input type="range" id="grp-q" min="32" max="58" step="1" value="36"></label>
           <div class="seg" id="grp-plan"><button data-value="now" class="on">지금 개인 정기 가입</button><button data-value="later">퇴사 때 가입</button></div>
         </div>
       </div>

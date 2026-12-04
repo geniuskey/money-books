@@ -21,7 +21,9 @@ MANIFEST = json.loads((ROOT / "migration/books.json").read_text())
 DOMAIN = MANIFEST["origin"].split("://", 1)[1]
 HOST = re.escape(MANIFEST["origin"]) + "/"
 STATE_PATH = ROOT / "migration/import-state.json"
-EXCLUDED = {".git", ".github", ".book-dist", "node_modules", "CNAME", "package.json", "package-lock.json", "pnpm-lock.yaml", ".nojekyll"}
+# robots.txt and sitemap.xml belong to the shelf root (tools/build.mjs), not to each book.
+EXCLUDED = {".git", ".github", ".book-dist", "node_modules", "CNAME", "package.json", "package-lock.json", "pnpm-lock.yaml", ".nojekyll",
+            "robots.txt", "sitemap.xml"}
 TEXT = {".html", ".css", ".js", ".json", ".py", ".cjs", ".mjs", ".md", ".xml", ".txt", ".svg"}
 BEACON = re.compile(r"<script\b(?=[^>]*\bsrc\s*=\s*['\"]https://static\.cloudflareinsights\.com/beacon\.min\.js['\"])[^>]*>\s*</script>\s*", re.I)
 
@@ -82,6 +84,10 @@ def main():
         if not re.fullmatch(r"[a-z][a-z0-9-]*", slug):
             raise ValueError("unsafe or reserved destination: " + slug)
         repo = (ROOT / book["sourceDirectory"]).resolve()
+        if not (repo / ".git").exists():
+            # The original repository was retired; this repository is now the only source of the book.
+            reports.append(f"{slug}: {book['sourceDirectory']} is gone; skipped (edit /{slug}/ here)")
+            continue
         # A book may be one folder of another repository (sourceSubdirectory) and may need files from
         # outside that folder (extraFiles: destination path -> path in the source repository).
         subdirectory = book.get("sourceSubdirectory", "")

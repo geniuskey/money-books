@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -92,10 +90,10 @@
     <div class="sim" id="sim-loan">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보증금 1억의 값은 누구에게 얼마인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="loan-cv"></canvas><span class="hint">선 위의 손잡이를 끌어 보증금을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="loan-cv" role="img" aria-label="보증금 1억의 값은 누구에게 얼마인가"></canvas><span class="hint">선 위의 손잡이를 끌어 보증금을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세입자 금리(전세대출·예금) <output id="loan-t-out"></output></span><input type="range" id="loan-t" min="1" max="8" step="0.1" value="3.8"></label>
-          <label class="ctrl"><span>집주인 금리(갚을 대출·굴릴 곳) <output id="loan-l-out"></output></span><input type="range" id="loan-l" min="1" max="8" step="0.1" value="4.5"></label>
+          <label class="ctrl" for="loan-t"><span>세입자 금리(전세대출·예금) <output id="loan-t-out"></output></span><input type="range" id="loan-t" min="1" max="8" step="0.1" value="3.8"></label>
+          <label class="ctrl" for="loan-l"><span>집주인 금리(갚을 대출·굴릴 곳) <output id="loan-l-out"></output></span><input type="range" id="loan-l" min="1" max="8" step="0.1" value="4.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -103,7 +101,7 @@
         <div class="stat"><span class="k">세입자 연 비용</span><span class="v" id="loan-o-t">—</span></div>
         <div class="stat"><span class="k">집주인 연 수입</span><span class="v" id="loan-o-l">—</span></div>
       </div>
-      <div class="sim-note" id="loan-msg">해볼 것: ① 기본값(세입자 금리 3.8%, 전환율 5%)에서 손잡이를 4억(전세)에서 0(월세)으로 끈다. 세입자 비용 선이 올라간다. 전세대출 금리가 전환율보다 낮으니 세입자는 보증금을 많이 맡길수록 이득이다. ② 같은 손잡이에서 집주인 선은 내려간다. 집주인 금리 4.5%가 전환율 5%보다 낮아 집주인은 월세를 더 받는 쪽이 낫다. 같은 집을 두고 둘의 이해가 반대다. ③ 세입자 금리를 6%로 올린다. 세입자 선이 뒤집혀 월세 쪽이 싸진다. 금리가 오르면 세입자가 먼저 전세를 떠나는 이유다. (전환율은 2026년 기준 법정 상한 5%로 고정했다. 보증금 0이라도 실제 월세 계약에는 작은 보증금이 붙는다.)</div>
+      <div class="sim-note" id="loan-msg">해볼 것: ① 기본값(세입자 금리 3.8%, 전환율 5%)에서 손잡이를 4억(전세)에서 0(월세)으로 끈다. 세입자 비용 선이 올라간다. 전세대출 금리가 전환율보다 낮으니 세입자는 보증금을 많이 맡길수록 이득이다. ② 같은 손잡이에서 집주인 수입 선도 올라간다. 집주인 금리 4.5%가 전환율 5%보다 낮아 집주인은 월세를 더 받는 쪽이 낫다. 같은 집을 두고 둘의 이해가 반대다. ③ 세입자 금리를 6%로 올린다. 세입자 선이 뒤집혀 월세 쪽이 싸진다. 금리가 오르면 세입자가 먼저 전세를 떠나는 이유다. (전환율은 2026년 기준 법정 상한 5%로 고정했다. 보증금 0이라도 실제 월세 계약에는 작은 보증금이 붙는다.)</div>
     </div>
 
     <p>이 그래프 하나에 전세 시장의 긴장이 다 들어 있다. 세입자는 자기 금리가 전환율보다 낮을 때 전세를 원하고, 집주인은 자기 금리가 전환율보다 높을 때 전세를 원한다. 둘 다 전세를 원하는 때는 집주인이 보증금으로 아주 비싼 빚을 갚거나, 보증금으로 산 집이 크게 오를 것으로 기대할 때다. 바로 그 두 번째 조건이 한국에서 전세가 오래 살아남은 이유다. 다음 절이 그 셈법이다.</p>
@@ -123,12 +121,12 @@
     <div class="sim" id="sim-own">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>전세를 놓을까, 월세를 놓을까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="own-cv"></canvas></div>
+        <div class="sim-view"><canvas id="own-cv" role="img" aria-label="전세를 놓을까, 월세를 놓을까"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="own-m"><button data-value="j" class="on">전세</button><button data-value="w">월세(보증금 5천)</button></div>
-          <label class="ctrl"><span>기대 집값 상승률(연) <output id="own-g-out"></output></span><input type="range" id="own-g" min="-6" max="8" step="0.5" value="2"></label>
-          <label class="ctrl"><span>대출 금리 <output id="own-r-out"></output></span><input type="range" id="own-r" min="2" max="8" step="0.25" value="4.5"></label>
-          <label class="ctrl"><span>전세가율 <output id="own-j-out"></output></span><input type="range" id="own-j" min="40" max="90" step="5" value="65"></label>
+          <label class="ctrl" for="own-g"><span>기대 집값 상승률(연) <output id="own-g-out"></output></span><input type="range" id="own-g" min="-6" max="8" step="0.5" value="2"></label>
+          <label class="ctrl" for="own-r"><span>대출 금리 <output id="own-r-out"></output></span><input type="range" id="own-r" min="2" max="8" step="0.25" value="4.5"></label>
+          <label class="ctrl" for="own-j"><span>전세가율 <output id="own-j-out"></output></span><input type="range" id="own-j" min="40" max="90" step="5" value="65"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -136,7 +134,7 @@
         <div class="stat"><span class="k">한 해 손익</span><span class="v" id="own-o-n">—</span></div>
         <div class="stat"><span class="k">자기 돈 수익률</span><span class="v" id="own-o-r">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(전세, 상승률 2%, 전세가율 65%)에서 갭 약 2억 1,700만원으로 한 해 약 870만원, 자기 돈의 약 4%를 번다. 이익은 전부 시세차익에서 나온다. ② 상승률을 0으로 내린다. 보유비용만 남아 수익률이 마이너스가 된다. 전세를 놓는 집주인은 집값이 오르지 않으면 버는 돈이 없다. ③ '월세'로 바꾼다. 금리 4.5%가 전환율 5%보다 낮으면 월세 쪽이 조금 낫고, 금리를 6% 넘게 올리면 전세 쪽이 낫다. ④ 상승률을 −5%로 내린다. 전세든 월세든 자기 돈의 15% 넘게 사라진다. 갭이 작을수록 손실이 커진다. (보유세·수선비를 집값의 0.6%로 묶은 교육용 값, 월세는 전환율 5%로 계산했다. 세금과 거래비용, 공실은 넣지 않았다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(전세, 상승률 2%, 전세가율 65%)에서 갭 약 2억 1,700만원으로 한 해 약 870만원, 자기 돈의 약 4%를 번다. 이익은 전부 시세차익에서 나온다. ② 상승률을 0으로 내린다. 보유비용만 남아 수익률이 마이너스가 된다. 전세를 놓는 집주인은 집값이 오르지 않으면 버는 돈이 없다. ③ '월세'로 바꾼다. 금리 4.5%가 전환율 5%보다 낮으면 월세 쪽이 조금 낫고, 금리를 5% 넘게 올리면 전세 쪽이 낫다. ④ 상승률을 −5%로 내린다. 전세든 월세든 자기 돈의 15% 넘게 사라진다. 갭이 작을수록 손실이 커진다. (보유세·수선비를 집값의 0.6%로 묶은 교육용 값, 월세는 전환율 5%로 계산했다. 세금과 거래비용, 공실은 넣지 않았다.)</div>
     </div>
 
     <p>그래프에서 본 것을 정리한다. 전세를 놓는 집주인의 수익은 거의 전부 <b>시세차익 기대</b>에서 나온다. 보증금 자체는 이자를 낳지 않지만, 그 돈 덕분에 적은 자기 돈으로 비싼 집을 가질 수 있다. 그래서 집값이 오를 것이라는 기대가 강할 때 전세 공급이 늘고, 기대가 꺾이면 집주인은 매달 현금이 들어오는 월세를 찾는다. 반대로 월세는 집값과 상관없이 현금이 들어오지만, 그만큼 대출이 필요해 <b>금리</b>에 민감하다. 같은 집이라도 집주인이 무엇을 기대하고 얼마에 돈을 빌릴 수 있느냐에 따라 전세와 월세 중 다른 답이 나온다.</p>
@@ -161,10 +159,10 @@
     <div class="sim" id="sim-rate">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리가 오르면 같은 집의 전세가는</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rate-cv"></canvas><span class="hint">곡선 위의 점을 끌어 금리를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="rate-cv" role="img" aria-label="금리가 오르면 같은 집의 전세가는"></canvas><span class="hint">곡선 위의 점을 끌어 금리를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>위험 대가 s <output id="rate-s-out"></output></span><input type="range" id="rate-s" min="0.4" max="3" step="0.1" value="1.2"></label>
-          <label class="ctrl"><span>월세 시세(보증금 0 기준) <output id="rate-m-out"></output></span><input type="range" id="rate-m" min="120" max="220" step="1" value="167"></label>
+          <label class="ctrl" for="rate-s"><span>위험 대가 s <output id="rate-s-out"></output></span><input type="range" id="rate-s" min="0.4" max="3" step="0.1" value="1.2"></label>
+          <label class="ctrl" for="rate-m"><span>월세 시세(보증금 0 기준) <output id="rate-m-out"></output></span><input type="range" id="rate-m" min="120" max="220" step="1" value="167"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -172,7 +170,7 @@
         <div class="stat"><span class="k">이론 전세가</span><span class="v" id="rate-o-j">—</span></div>
         <div class="stat"><span class="k">2년 전 보증금 4억 대비</span><span class="v" id="rate-o-d">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 점을 3.8%에서 4.5%로 끈다. 월세는 그대로인데 전세가가 약 3억 5,100만원으로 내려간다. 2년 전 4억원에 계약한 집주인은 재계약 때 약 4,900만원을 돌려줘야 한다. 이것이 금리가 만든 역전세다. 6% 넘게 끌면 차액이 1억원을 넘는다. ② 점을 2.5%로 끈다. 저금리에는 같은 집의 전세가가 5억 4,000만원 넘게 오른다. 전세가가 오르면 갭이 작아져 갭투자가 쉬워진다. ③ 금리를 3.8%에 두고 위험 대가를 2.5%p로 올린다. 전세사기 소식이 이어져 세입자들이 목돈 맡기기를 꺼리는 상황이다. 금리가 그대로여도 전세가가 3억원대 초반으로 내려간다. (교육용 모형. 세입자가 전세와 월세의 비용을 비교해 전세가가 정해진다고 단순화했다. 월세 시세 자체도 금리와 공급에 따라 움직이지만 여기서는 고정했다.)</div>
+      <div class="sim-note">해볼 것: ① 점을 3.8%에서 4.5%로 끈다. 월세는 그대로인데 전세가가 약 3억 5,200만원으로 내려간다. 2년 전 4억원에 계약한 집주인은 재계약 때 약 4,800만원을 돌려줘야 한다. 이것이 금리가 만든 역전세다. 6% 넘게 끌면 차액이 1억원을 넘는다. ② 점을 2.5%로 끈다. 저금리에는 같은 집의 전세가가 5억 4,000만원 넘게 오른다. 전세가가 오르면 갭이 작아져 갭투자가 쉬워진다. ③ 금리를 3.8%에 두고 위험 대가를 2.5%p로 올린다. 전세사기 소식이 이어져 세입자들이 목돈 맡기기를 꺼리는 상황이다. 금리가 그대로여도 전세가가 3억원대 초반으로 내려간다. (교육용 모형. 세입자가 전세와 월세의 비용을 비교해 전세가가 정해진다고 단순화했다. 월세 시세 자체도 금리와 공급에 따라 움직이지만 여기서는 고정했다.)</div>
     </div>
 
     <p>금리가 오르면 세입자에게 보증금은 비싼 돈이 된다. 전세대출 이자가 월세보다 커지면 세입자는 보증금을 줄이고 월세를 늘린다. 이것을 <span class="term">월세화</span>라 한다. 전세 수요가 줄면 전세가가 내려가고, 2년 전보다 낮은 전세가로 재계약해야 하는 집주인은 차액을 돌려줘야 한다. 금리가 내리면 반대로 전세가가 오르고 갭이 줄어 갭투자가 늘어난다. 같은 금리가 전세가와 매매가를 함께 움직이지만, 세입자의 비교는 월세라는 기준이 바로 옆에 있어서 전세가가 더 빨리 반응한다.</p>
@@ -186,15 +184,15 @@
   <section id="gap">
     <h2>전세가율과 갭: 내 돈은 얼마나 들어 있나</h2>
     <p>집값에서 전세 보증금이 차지하는 비율을 <span class="term">전세가율</span><span class="en">(Jeonse-to-price ratio)</span>이라 한다. 6억 2,000만원 집의 전세가 4억원이면 전세가율은 약 65%다. 집값에서 보증금을 뺀 나머지가 <span class="term">갭</span>이고, 갭투자자에게 갭은 그 집에 들어간 자기 돈이다. 전세가율이 높을수록 갭이 작아 적은 돈으로 집을 살 수 있다. 전세가율 80%면 집값의 5분의 1만 있으면 된다.</p>
-    <p>2026년 서울의 숫자는 이 예와 다르다. KB부동산 기준 서울 아파트 전세가율은 2026년 1월 50% 아래로 내려왔고, 송파(39.4%)·용산(39.7%)·서초(41.6%)처럼 값이 높은 곳은 40% 안팎이다. 2026년 8월 KB 기준 서울 아파트 평균 매매가격은 16억원대이고, 평균 전세가격은 6억 8,000만원대(2026년 4월)다. 서울 강남권에서 84㎡가 40억원대에 거래되는 집을 전세가율 40%로 보면 전세는 16억원, 갭은 24억원이다. 전세가율이 낮으면 갭이 집값에서 차지하는 몫이 커지고, 집값 자체가 크면 그 갭이 수십억원 단위가 된다. 매매가격에는 쓰는 값에 더해 앞으로의 기대가 들어가고 전세가격에는 쓰는 값만 들어가므로(앞 절의 셈법), 두 값이 벌어지는 곳일수록 전세가율이 낮게 나타난다. 이런 곳에서는 '전세를 끼고 적은 돈으로 산다'는 갭투자의 전제가 성립하기 어렵고, 서울 전역이 토지거래허가구역(2025년 10월 20일~2026년 12월 31일)이라 실거주 의무 때문에 전세를 낀 매수 자체가 막혀 있다(<a href="policy.html">15장</a>).</p>
+    <p>2026년 서울의 숫자는 이 예와 다르다. KB부동산 기준 서울 아파트 전세가율은 2026년 1월 50% 아래로 내려왔고, 송파(39.4%)·용산(39.7%)·서초(41.6%)처럼 값이 높은 곳은 40% 안팎이다. 2026년 8월 KB 기준 서울 아파트 평균 매매가격은 16억원대이고, 평균 전세가격은 6억 8,000만원대(2026년 4월)다. 서울 강남권에서 84㎡가 40억원대에 거래되는 집을 전세가율 40%로 보면 전세는 16억원, 갭은 24억원이다. 전세가율이 낮으면 갭이 집값에서 차지하는 몫이 커지고, 집값 자체가 크면 그 갭이 수십억원 단위가 된다. 매매가격에는 쓰는 값에 더해 앞으로의 기대가 들어가고 전세가격에는 쓰는 값만 들어가므로(앞 절의 셈법), 두 값이 벌어지는 곳일수록 전세가율이 낮게 나타난다. 이런 곳에서는 '전세를 끼고 적은 돈으로 산다'는 갭투자의 전제가 성립하기 어렵고, 서울 전역이 토지거래허가구역(2025년 10월 20일~2026년 12월 31일)이라 실거주 의무 때문에 전세를 낀 매수가 원칙적으로 막혀 있다. 무주택자가 세입자 있는 집을 사서 입주를 미루는 한시 특례가 있을 뿐이다(<a href="policy.html">15장</a>).</p>
     <p>갭이 작다는 것은 레버리지가 크다는 뜻이다. 세입자의 보증금은 집주인에게 이자 없는 빚이고, 빚의 비율이 높을수록 집값 변화가 자기 돈에서 몇 배로 커진다(<a href="overview.html">1장</a>, <a href="leverage.html">10장</a>). 아래 막대의 왼쪽은 산 날, 오른쪽은 지금이다. 오른쪽 막대의 꼭대기를 위아래로 끌어 집값을 바꿔 본다.</p>
 
     <div class="sim" id="sim-gap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갭은 집값 하락을 몇 배로 받는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gap-cv"></canvas><span class="hint">오른쪽 막대의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="gap-cv" role="img" aria-label="갭은 집값 하락을 몇 배로 받는가"></canvas><span class="hint">오른쪽 막대의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>살 때 전세가율 <output id="gap-r-out"></output></span><input type="range" id="gap-r" min="40" max="95" step="5" value="70"></label>
+          <label class="ctrl" for="gap-r"><span>살 때 전세가율 <output id="gap-r-out"></output></span><input type="range" id="gap-r" min="40" max="95" step="5" value="70"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -216,10 +214,10 @@
     <div class="sim" id="sim-chain">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보증금의 사슬이 끊어지는 곳</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="chain-cv"></canvas></div>
+        <div class="sim-view"><canvas id="chain-cv" role="img" aria-label="보증금의 사슬이 끊어지는 곳"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>전세가 하락률 <output id="chain-x-out"></output></span><input type="range" id="chain-x" min="0" max="30" step="1" value="10"></label>
-          <label class="ctrl"><span>집주인 여유자금(보증금 대비, 평균) <output id="chain-b-out"></output></span><input type="range" id="chain-b" min="0" max="25" step="1" value="8"></label>
+          <label class="ctrl" for="chain-x"><span>전세가 하락률 <output id="chain-x-out"></output></span><input type="range" id="chain-x" min="0" max="30" step="1" value="10"></label>
+          <label class="ctrl" for="chain-b"><span>집주인 여유자금(보증금 대비, 평균) <output id="chain-b-out"></output></span><input type="range" id="chain-b" min="0" max="25" step="1" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -273,11 +271,11 @@
     <div class="sim" id="sim-risk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>깡통전세: 낙찰가가 보증금을 자르는 선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="risk-cv"></canvas><span class="hint">곡선 위의 점을 끌어 집값 하락률을 고른다</span></div>
+        <div class="sim-view"><canvas id="risk-cv" role="img" aria-label="깡통전세: 낙찰가가 보증금을 자르는 선"></canvas><span class="hint">곡선 위의 점을 끌어 집값 하락률을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>전세가율 <output id="risk-j-out"></output></span><input type="range" id="risk-j" min="50" max="100" step="1" value="90"></label>
-          <label class="ctrl"><span>선순위 채권(시세 대비) <output id="risk-s-out"></output></span><input type="range" id="risk-s" min="0" max="40" step="1" value="0"></label>
-          <label class="ctrl"><span>낙찰가율 <output id="risk-a-out"></output></span><input type="range" id="risk-a" min="60" max="100" step="1" value="80"></label>
+          <label class="ctrl" for="risk-j"><span>전세가율 <output id="risk-j-out"></output></span><input type="range" id="risk-j" min="50" max="100" step="1" value="90"></label>
+          <label class="ctrl" for="risk-s"><span>선순위 채권(시세 대비) <output id="risk-s-out"></output></span><input type="range" id="risk-s" min="0" max="40" step="1" value="0"></label>
+          <label class="ctrl" for="risk-a"><span>낙찰가율 <output id="risk-a-out"></output></span><input type="range" id="risk-a" min="60" max="100" step="1" value="80"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -382,10 +380,10 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 집, 두 사람의 장부: 남궁현과 하늘네</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">오른쪽 곡선 위의 점을 끌어 집값 하락률을 고른다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="같은 집, 두 사람의 장부: 남궁현과 하늘네"></canvas><span class="hint">오른쪽 곡선 위의 점을 끌어 집값 하락률을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>낙찰가율 <output id="case-a-out"></output></span><input type="range" id="case-a" min="60" max="100" step="1" value="80"></label>
-          <label class="ctrl"><span>선순위 근저당(가정) <output id="case-s-out"></output></span><input type="range" id="case-s" min="0" max="2" step="0.1" value="0"></label>
+          <label class="ctrl" for="case-a"><span>낙찰가율 <output id="case-a-out"></output></span><input type="range" id="case-a" min="60" max="100" step="1" value="80"></label>
+          <label class="ctrl" for="case-s"><span>선순위 근저당(가정) <output id="case-s-out"></output></span><input type="range" id="case-s" min="0" max="2" step="0.1" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">

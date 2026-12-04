@@ -36,8 +36,6 @@
   .sim-view .hint { position: static; display: block; text-align: right; background: none; padding: 2px 10px 6px; }
   @media (max-width: 640px) { figure.diagram { padding: 12px; } }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -110,11 +108,11 @@
     <div class="sim" id="sim-nd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>필요 자금 역산기: 부족분을 몇 칸 쌓아야 하나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="nd-cv" role="img" aria-label="필요 자금 역산기: 부족분을 몇 칸 쌓아야 하나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은퇴 후 생활비 <output id="nd-sp-out"></output></span><input type="range" id="nd-sp" min="1200" max="24000" step="100" value="3600"></label>
-          <label class="ctrl"><span>연금 등 평생 소득 <output id="nd-pen-out"></output></span><input type="range" id="nd-pen" min="0" max="10000" step="10" value="1760"></label>
-          <label class="ctrl"><span>인출률 <output id="nd-wr-out"></output></span><input type="range" id="nd-wr" min="2.5" max="6" step="0.1" value="4"></label>
+          <label class="ctrl" for="nd-sp"><span>은퇴 후 생활비 <output id="nd-sp-out"></output></span><input type="range" id="nd-sp" min="1200" max="24000" step="100" value="3600"></label>
+          <label class="ctrl" for="nd-pen"><span>연금 등 평생 소득 <output id="nd-pen-out"></output></span><input type="range" id="nd-pen" min="0" max="10000" step="10" value="1760"></label>
+          <label class="ctrl" for="nd-wr"><span>인출률 <output id="nd-wr-out"></output></span><input type="range" id="nd-wr" min="2.5" max="6" step="0.1" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -139,10 +137,10 @@
     <div class="sim" id="sim-wr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>인출률이 0.5%p 오르면 성공 확률은 얼마나 떨어지나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wr-cv"></canvas><span class="hint">좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="wr-cv" role="img" aria-label="인출률이 0.5%p 오르면 성공 확률은 얼마나 떨어지나"></canvas><span class="hint">좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>주식 비중(나머지 채권)</span><div class="seg" id="wr-mix"><button data-value="0.3">30%</button><button data-value="0.5" class="on">50%</button><button data-value="0.7">70%</button><button data-value="1">100%</button></div></div>
-          <label class="ctrl"><span>은퇴 기간 <output id="wr-yr-out"></output></span><input type="range" id="wr-yr" min="20" max="45" step="5" value="30"></label>
+          <label class="ctrl" for="wr-yr"><span>은퇴 기간 <output id="wr-yr-out"></output></span><input type="range" id="wr-yr" min="20" max="45" step="5" value="30"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -172,11 +170,11 @@
     <div class="sim" id="sim-mc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>은퇴 몬테카를로: 600개의 미래와 성공 확률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="은퇴 몬테카를로: 600개의 미래와 성공 확률"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은퇴 자산 <output id="mc-bal-out"></output></span><input type="range" id="mc-bal" min="2" max="100" step="0.5" value="10"></label>
-          <label class="ctrl"><span>첫해 인출액(물가만큼 늘림) <output id="mc-wd-out"></output></span><input type="range" id="mc-wd" min="1000" max="40000" step="100" value="4000"></label>
-          <label class="ctrl"><span>주식 비중 <output id="mc-st-out"></output></span><input type="range" id="mc-st" min="0" max="100" step="10" value="60"></label>
+          <label class="ctrl" for="mc-bal"><span>은퇴 자산 <output id="mc-bal-out"></output></span><input type="range" id="mc-bal" min="2" max="100" step="0.5" value="10"></label>
+          <label class="ctrl" for="mc-wd"><span>첫해 인출액(물가만큼 늘림) <output id="mc-wd-out"></output></span><input type="range" id="mc-wd" min="1000" max="40000" step="100" value="4000"></label>
+          <label class="ctrl" for="mc-st"><span>주식 비중 <output id="mc-st-out"></output></span><input type="range" id="mc-st" min="0" max="100" step="10" value="60"></label>
           <div class="ctrl"><span>물가 상승률</span><div class="seg" id="mc-inf"><button data-value="0.02">2%</button><button data-value="0.025" class="on">2.5%</button><button data-value="0.04">4%</button></div></div>
           <div class="btn-row"><button class="btn primary" id="mc-play">다시 재생</button></div>
         </div>
@@ -205,9 +203,9 @@
     <div class="sim" id="sim-sq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>순서 위험: 같은 수익률, 다른 순서</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sq-cv"></canvas><span class="hint">막대를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="sq-cv" role="img" aria-label="순서 위험: 같은 수익률, 다른 순서"></canvas><span class="hint">막대를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>인출률(오늘 돈, 고정) <output id="sq-wr-out"></output></span><input type="range" id="sq-wr" min="3" max="6" step="0.5" value="4"></label>
+          <label class="ctrl" for="sq-wr"><span>인출률(오늘 돈, 고정) <output id="sq-wr-out"></output></span><input type="range" id="sq-wr" min="3" max="6" step="0.5" value="4"></label>
           <div class="btn-row">
             <button class="btn sm" id="sq-bad">나쁜 해를 앞으로</button>
             <button class="btn sm" id="sq-good">나쁜 해를 뒤로</button>
@@ -237,7 +235,7 @@
     <div class="sim" id="sim-lv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>60세가 각 나이까지 살아 있을 확률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lv-cv"></canvas><span class="hint">좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lv-cv" role="img" aria-label="60세가 각 나이까지 살아 있을 확률"></canvas><span class="hint">좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="lv-who"><button data-value="m">남성</button><button data-value="f">여성</button><button data-value="c" class="on">부부 중 한 명</button></div>
         </div>
@@ -334,10 +332,10 @@
     <div class="sim" id="sim-gp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연금 공백기: 은퇴 나이와 연금 시작 나이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gp-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="gp-cv" role="img" aria-label="연금 공백기: 은퇴 나이와 연금 시작 나이"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은퇴 나이 <output id="gp-ret-out"></output></span><input type="range" id="gp-ret" min="55" max="65" step="1" value="60"></label>
-          <label class="ctrl"><span>국민연금 시작 나이 <output id="gp-nps-out"></output></span><input type="range" id="gp-nps" min="60" max="70" step="1" value="65"></label>
+          <label class="ctrl" for="gp-ret"><span>은퇴 나이 <output id="gp-ret-out"></output></span><input type="range" id="gp-ret" min="55" max="65" step="1" value="60"></label>
+          <label class="ctrl" for="gp-nps"><span>국민연금 시작 나이 <output id="gp-nps-out"></output></span><input type="range" id="gp-nps" min="60" max="70" step="1" value="65"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -361,10 +359,10 @@
     <div class="sim" id="sim-ws">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>정액 vs 정률 vs 가드레일: 생활의 흔들림과 고갈 위험</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ws-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ws-cv" role="img" aria-label="정액 vs 정률 vs 가드레일: 생활의 흔들림과 고갈 위험"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ws-mode"><button data-value="fixed" class="on">정액</button><button data-value="pct">정률</button><button data-value="guard">가드레일</button></div>
-          <label class="ctrl"><span>처음 인출률 <output id="ws-wr-out"></output></span><input type="range" id="ws-wr" min="3" max="6" step="0.5" value="4"></label>
+          <label class="ctrl" for="ws-wr"><span>처음 인출률 <output id="ws-wr-out"></output></span><input type="range" id="ws-wr" min="3" max="6" step="0.5" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -384,7 +382,7 @@
     <div class="sim" id="sim-bk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>버킷 전략: 통 사이로 돈이 흐른다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bk-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bk-cv" role="img" aria-label="버킷 전략: 통 사이로 돈이 흐른다"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>시장</span><div class="seg" id="bk-mkt"><button data-value="rand" class="on">무작위</button><button data-value="crash">은퇴 직후 폭락</button></div></div>
           <div class="btn-row"><button class="btn primary" id="bk-play">일시정지</button><button class="btn" id="bk-re">새 시장으로 다시</button></div>
@@ -410,9 +408,9 @@
     <div class="sim" id="sim-an">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연금화 비율: 성공 확률과 남기는 돈의 교환</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="an-cv"></canvas><span class="hint">좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="an-cv" role="img" aria-label="연금화 비율: 성공 확률과 남기는 돈의 교환"></canvas><span class="hint">좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>종신 연금으로 바꾸는 비율 <output id="an-p-out"></output></span><input type="range" id="an-p" min="0" max="100" step="5" value="0"></label>
+          <label class="ctrl" for="an-p"><span>종신 연금으로 바꾸는 비율 <output id="an-p-out"></output></span><input type="range" id="an-p" min="0" max="100" step="5" value="0"></label>
           <div class="ctrl"><span>계획 기간(60세부터)</span><div class="seg" id="an-h"><button data-value="35" class="on">95세까지</button><button data-value="40">100세까지</button></div></div>
         </div>
       </div>
@@ -451,7 +449,7 @@
 
   <section id="case">
     <h2>한결의 은퇴 계획</h2>
-    <p>이제 한결의 숫자로 돌아간다. <a href="overview.html">1장</a>에서 한결이 아무것도 바꾸지 않으면 60세에 약 2억 5,372만원(이자 없이 모은 명목 금액)을 갖게 된다는 계산이 나왔다. 그 사이 한결은 많은 것을 바꿨다. 예산을 다시 짜 <b>월 100만원</b>을 모으기 시작했고(<a href="budget.html">7장</a>), 그 가운데 75만원을 연금저축·IRP에(<a href="tax.html">18장</a>), 25만원을 일반 계좌에 넣는다. 회사는 DC형 퇴직연금에 해마다 연봉의 1/12을 넣어 준다. <a href="pension.html">20장</a>과 같은 가정(명목 연 5%, 물가 2.5%, 33년)으로 60세에 모인 돈을 오늘 돈으로 바꾸면 다음과 같다.</p>
+    <p>이제 한결의 숫자로 돌아간다. <a href="overview.html">1장</a>에서 한결이 아무것도 바꾸지 않으면 60세에 약 2억 5,371만원(이자 없이 모은 명목 금액)을 갖게 된다는 계산이 나왔다. 그 사이 한결은 많은 것을 바꿨다. 예산을 다시 짜 <b>월 100만원</b>을 모으기 시작했고(<a href="budget.html">7장</a>), 그 가운데 75만원을 연금저축·IRP에(<a href="tax.html">18장</a>), 25만원을 일반 계좌에 넣는다. 회사는 DC형 퇴직연금에 해마다 연봉의 1/12을 넣어 준다. <a href="pension.html">20장</a>과 같은 가정(명목 연 5%, 물가 2.5%, 33년)으로 60세에 모인 돈을 오늘 돈으로 바꾸면 다음과 같다.</p>
     <div class="slip">
       <div class="row"><span>DC형 퇴직연금 (첫해 월 25만원, 해마다 3% 증가)</span><span>159,660,000</span></div>
       <div class="row"><span>연금저축 + IRP (월 75만원)</span><span>326,250,000</span></div>
@@ -464,11 +462,11 @@
     <div class="sim" id="sim-hg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결의 은퇴: 60세에 멈출 수 있을까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hg-cv" role="img" aria-label="한결의 은퇴: 60세에 멈출 수 있을까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은퇴 나이 <output id="hg-age-out"></output></span><input type="range" id="hg-age" min="55" max="65" step="1" value="60"></label>
-          <label class="ctrl"><span>연 생활비(오늘 돈) <output id="hg-sp-out"></output></span><input type="range" id="hg-sp" min="2400" max="4800" step="100" value="3600"></label>
-          <label class="ctrl"><span>은퇴 후 주식 비중 <output id="hg-st-out"></output></span><input type="range" id="hg-st" min="0" max="100" step="10" value="70"></label>
+          <label class="ctrl" for="hg-age"><span>은퇴 나이 <output id="hg-age-out"></output></span><input type="range" id="hg-age" min="55" max="65" step="1" value="60"></label>
+          <label class="ctrl" for="hg-sp"><span>연 생활비(오늘 돈) <output id="hg-sp-out"></output></span><input type="range" id="hg-sp" min="2400" max="4800" step="100" value="3600"></label>
+          <label class="ctrl" for="hg-st"><span>은퇴 후 주식 비중 <output id="hg-st-out"></output></span><input type="range" id="hg-st" min="0" max="100" step="10" value="70"></label>
         </div>
       </div>
       <div class="sim-readout">

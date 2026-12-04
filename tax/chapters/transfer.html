@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -87,9 +85,9 @@
     <div class="sim" id="sim-last">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>증여 시점과 세금 합계의 절벽</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="last-cv"></canvas><span class="hint">끌어서 증여 시점을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="last-cv" role="img" aria-label="증여 시점과 세금 합계의 절벽"></canvas><span class="hint">끌어서 증여 시점을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>자녀 1명당 현금 증여 <output id="last-g-out"></output></span><input type="range" id="last-g" min="0.5" max="1.5" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="last-g"><span>자녀 1명당 현금 증여 <output id="last-g-out"></output></span><input type="range" id="last-g" min="0.5" max="1.5" step="0.05" value="0.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -111,10 +109,10 @@
     <div class="sim" id="sim-freeze">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가치 고정: 오를 자산과 현금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fz-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fz-cv" role="img" aria-label="가치 고정: 오를 자산과 현금"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>자산의 연 상승률(가정) <output id="fz-g-out"></output></span><input type="range" id="fz-g" min="-2" max="8" step="0.5" value="4"></label>
-          <label class="ctrl"><span>상속까지 남은 기간 <output id="fz-n-out"></output></span><input type="range" id="fz-n" min="1" max="25" step="1" value="8"></label>
+          <label class="ctrl" for="fz-g"><span>자산의 연 상승률(가정) <output id="fz-g-out"></output></span><input type="range" id="fz-g" min="-2" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="fz-n"><span>상속까지 남은 기간 <output id="fz-n-out"></output></span><input type="range" id="fz-n" min="1" max="25" step="1" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -136,11 +134,11 @@
     <div class="sim" id="sim-plan">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3><span data-t="gift.windowYears" data-f="num"></span>년 단위 증여 계획과 상속 대기의 세금 합계</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="plan-cv"></canvas></div>
+        <div class="sim-view"><canvas id="plan-cv" role="img" aria-label="년 단위 증여 계획과 상속 대기의 세금 합계"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>상속까지 남은 기간 <output id="plan-n-out"></output></span><input type="range" id="plan-n" min="3" max="35" step="1" value="21"></label>
-          <label class="ctrl"><span>집값 연 상승률(가정) <output id="plan-g-out"></output></span><input type="range" id="plan-g" min="-2" max="6" step="0.5" value="2"></label>
-          <label class="ctrl"><span>한 번에 자녀 1명당 <output id="plan-a-out"></output></span><input type="range" id="plan-a" min="0.3" max="2" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="plan-n"><span>상속까지 남은 기간 <output id="plan-n-out"></output></span><input type="range" id="plan-n" min="3" max="35" step="1" value="21"></label>
+          <label class="ctrl" for="plan-g"><span>집값 연 상승률(가정) <output id="plan-g-out"></output></span><input type="range" id="plan-g" min="-2" max="6" step="0.5" value="2"></label>
+          <label class="ctrl" for="plan-a"><span>한 번에 자녀 1명당 <output id="plan-a-out"></output></span><input type="range" id="plan-a" min="0.3" max="2" step="0.05" value="0.5"></label>
           <div class="seg" id="plan-k"><button data-value="1">1회</button><button data-value="2" class="on">2회</button><button data-value="3">3회</button><button data-value="4">4회</button></div>
         </div>
       </div>
@@ -163,9 +161,9 @@
     <div class="sim" id="sim-sib">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>남매에게 나누는 비율과 증여세 합계</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sib-cv"></canvas><span class="hint">끌어서 나누는 비율을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="sib-cv" role="img" aria-label="남매에게 나누는 비율과 증여세 합계"></canvas><span class="hint">끌어서 나누는 비율을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>총 증여액 <output id="sib-s-out"></output></span><input type="range" id="sib-s" min="0.5" max="8" step="0.1" value="3"></label>
+          <label class="ctrl" for="sib-s"><span>총 증여액 <output id="sib-s-out"></output></span><input type="range" id="sib-s" min="0.5" max="8" step="0.1" value="3"></label>
           <label class="check"><input type="checkbox" id="sib-used"> 다온은 <span data-t="gift.windowYears" data-f="num"></span>년 안에 공제를 이미 썼다(13장)</label>
         </div>
       </div>
@@ -188,9 +186,9 @@
     <div class="sim" id="sim-acq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 금액, 현금으로 줄까 집으로 줄까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="acq-cv"></canvas></div>
+        <div class="sim-view"><canvas id="acq-cv" role="img" aria-label="같은 금액, 현금으로 줄까 집으로 줄까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>증여하는 가치(시가) <output id="acq-v-out"></output></span><input type="range" id="acq-v" min="0.5" max="10" step="0.1" value="3"></label>
+          <label class="ctrl" for="acq-v"><span>증여하는 가치(시가) <output id="acq-v-out"></output></span><input type="range" id="acq-v" min="0.5" max="10" step="0.1" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -268,8 +266,8 @@
     <div class="casefile">
       <div class="tag"><b>NOTE 다온</b><span>세금 노트 · 2027년 3월</span></div>
       <h4>세금보다 부모의 노후 현금 흐름이 먼저다</h4>
-      <p><b>계획.</b> 민재가 지금(2027년) <span data-t="gift.deduction.parentToAdult"></span>을 받고, <span data-t="gift.windowYears" data-f="num"></span>년 뒤(2037년) 다온과 민재가 같은 금액을 한 번 더 받는다. 다온은 2026년 11월에 공제를 다 썼으니 2036년 11월이 지나야 다시 받을 수 있다. 세 번 모두 공제 안이라 증여세는 없다. 21년 뒤 상속개시라면 세 증여 모두 합산 기간 밖이다.</p>
-      <p><b>결과.</b> 이 책의 모델로(배우자 없이 마지막 상속 한 번으로 단순화) 기다릴 때의 상속세는 <b id="tn-wait"></b>, 계획대로 나눠 줄 때는 <b id="tn-plan"></b>로 <b id="tn-diff"></b>가 줄어든다. 그런데 계획대로 하면 부모님 예금은 <b id="tn-cash"></b>만 남는다. 아버지는 일흔이 넘어서 손에 쥔 현금이 거의 없게 된다. 세 번째 증여(2047년)는 상속 전 합산 기간 안이라 효과가 없고, 줄 돈도 남지 않는다.</p>
+      <p><b>계획.</b> 민재가 지금(2027년) <span data-t="gift.deduction.parentToAdult"></span>을 받고, <span data-t="gift.windowYears" data-f="num"></span>년 뒤(2037년) 다온과 민재가 같은 금액을 한 번 더 받는다. 다온은 2026년 11월에 공제를 다 썼으니 2036년 11월이 지나야 다시 받을 수 있다. 세 번 모두 공제 안이라 증여세는 없다. 21년 뒤(2048년) 상속개시라면 세 번 모두 합산 기간 밖이다.</p>
+      <p><b>결과.</b> 이 책의 모델로(배우자 없이 마지막 상속 한 번으로 단순화) 기다릴 때의 상속세는 <b id="tn-wait"></b>, 계획대로 나눠 줄 때는 <b id="tn-plan"></b>로 <b id="tn-diff"></b>가 줄어든다. 그런데 계획대로 하면 부모님 예금은 <b id="tn-cash"></b>만 남는다. 아버지는 일흔이 넘어서 손에 쥔 현금이 거의 없게 된다. 10년을 더 기다린 다음 차례(2047년)는 상속 전 합산 기간 안이라 효과가 없고, 줄 돈도 남지 않는다.</p>
       <p><b>정한 것.</b> 부모님의 노후 현금 흐름이 먼저다. 부모님 연금과 이자로 생활비가 충분한지 먼저 확인하고, 예금은 노후 자금으로 남겨 두기로 했다. 민재는 결혼이나 집 마련처럼 필요한 때에 받기로 하고, 그때 증여 신고를 한다. 아파트 지분 증여는 취득세와 아버지의 1세대 1주택 판정 문제가 있어 하지 않는다. 상속세가 생긴다면 그건 부모님이 집값이 오른 집에서 끝까지 편히 사신 결과로 받아들이기로 했다. 14장에서 본 대로 1차 상속에는 배우자공제가 있어 실제 세금은 이 모델보다 작다.</p>
       <p><b>확인할 것.</b> 부모님의 월 생활비와 국민연금 수령액. 형제가 각자 받은 것(다온의 결혼 자금)을 기록으로 남기기. 유산취득세 개편이 확정되면 다시 계산하기.</p>
       <div class="clue"><div><b>이 장에서 정리한 것</b>사전증여는 합산 기간 밖에서만 효과가 있고, 오를 자산의 가치를 고정한다. 현금 증여는 집값 상승을 막지 못하고, 부모의 노후 자금을 줄인다.</div><div><b>아직 남은 문제</b>2027년에 바뀌는 세법이 다온의 연말정산과 5월 신고에 영향을 주는가.</div><div><b>다음 장</b>16장: 올해 바뀐 세법과 추진 중인 개정안을 정리한다.</div></div>

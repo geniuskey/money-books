@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="economics"></script>
 </head>
@@ -92,11 +90,11 @@
     <div class="sim" id="sim-chain">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빵 한 봉지의 GDP: 판매액이 아니라 부가가치를 더한다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ch-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ch-cv" role="img" aria-label="빵 한 봉지의 GDP: 판매액이 아니라 부가가치를 더한다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>밀 값(원) <output id="ch-w-out"></output></span><input type="range" id="ch-w" min="200" max="2400" step="100" value="1000"></label>
-          <label class="ctrl"><span>밀가루 값(원) <output id="ch-f-out"></output></span><input type="range" id="ch-f" min="200" max="2800" step="100" value="1700"></label>
-          <label class="ctrl"><span>빵 값(원) <output id="ch-b-out"></output></span><input type="range" id="ch-b" min="1000" max="4000" step="100" value="3000"></label>
+          <label class="ctrl" for="ch-w"><span>밀 값(원) <output id="ch-w-out"></output></span><input type="range" id="ch-w" min="200" max="2400" step="100" value="1000"></label>
+          <label class="ctrl" for="ch-f"><span>밀가루 값(원) <output id="ch-f-out"></output></span><input type="range" id="ch-f" min="200" max="2800" step="100" value="1700"></label>
+          <label class="ctrl" for="ch-b"><span>빵 값(원) <output id="ch-b-out"></output></span><input type="range" id="ch-b" min="1000" max="4000" step="100" value="3000"></label>
           <div class="seg" id="ch-src"><button data-value="import" class="on">밀을 수입</button><button data-value="home">밀을 국내 재배</button></div>
         </div>
       </div>
@@ -160,11 +158,11 @@
     <div class="sim" id="sim-deflator">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빵과 반도체 두 가지만 만드는 나라의 명목·실질 GDP</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="df-cv"></canvas></div>
+        <div class="sim-view"><canvas id="df-cv" role="img" aria-label="빵과 반도체 두 가지만 만드는 나라의 명목·실질 GDP"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>빵 생산량 변화 <output id="df-qb-out"></output></span><input type="range" id="df-qb" min="-10" max="20" step="1" value="1"></label>
-          <label class="ctrl"><span>반도체 생산량 변화 <output id="df-qc-out"></output></span><input type="range" id="df-qc" min="-20" max="40" step="1" value="5"></label>
-          <label class="ctrl"><span>반도체 가격 변화 <output id="df-pc-out"></output></span><input type="range" id="df-pc" min="-40" max="80" step="5" value="0"></label>
+          <label class="ctrl" for="df-qb"><span>빵 생산량 변화 <output id="df-qb-out"></output></span><input type="range" id="df-qb" min="-10" max="20" step="1" value="1"></label>
+          <label class="ctrl" for="df-qc"><span>반도체 생산량 변화 <output id="df-qc-out"></output></span><input type="range" id="df-qc" min="-20" max="40" step="1" value="5"></label>
+          <label class="ctrl" for="df-pc"><span>반도체 가격 변화 <output id="df-pc-out"></output></span><input type="range" id="df-pc" min="-40" max="80" step="5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -198,7 +196,7 @@
     <div class="sim" id="sim-three">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 분기를 세 가지로 읽기: 전기비·전년동기비·연율</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="th-cv"></canvas><span class="hint">세로선을 끌어 분기를 고른다</span></div>
+        <div class="sim-view"><canvas id="th-cv" role="img" aria-label="같은 분기를 세 가지로 읽기: 전기비·전년동기비·연율"></canvas><span class="hint">세로선을 끌어 분기를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="th-show"><button data-value="q" class="on">전기비</button><button data-value="y">전년동기비</button><button data-value="a">연율</button></div>
           <label class="check"><input type="checkbox" id="th-all" checked> 세 가지를 함께 그리기</label>
@@ -210,7 +208,7 @@
         <div class="stat"><span class="k">전년동기비(계산)</span><span class="v" id="th-o-y">—</span></div>
         <div class="stat"><span class="k">연율(계산)</span><span class="v" id="th-o-a">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 2026년 1분기를 고른다. 전기비 1.8%는 연율로 7%가 넘는다. 미국식으로 보도했다면 "7% 성장"이 제목이 되었을 것이다. ② 2025년 4분기를 고른다. 전기비는 마이너스인데 전년동기비는 플러스다. 앞선 두 분기에 많이 자랐기 때문이다. 방향이 꺾이는 신호는 전기비가 먼저 보여 준다. ③ 2026년 1분기와 2분기를 번갈아 고른다. 전기비는 1.8%에서 0.6%로 크게 줄었는데 전년동기비는 3%대 중후반으로 거의 그대로다. 전년동기비는 지난 네 분기의 누적이라 속도 변화를 늦게 보여 준다. 2025년 상반기의 낮은 수준이 1년 뒤의 높은 전년동기비를 받쳐 주는 기저효과도 함께 들어 있다. (자료: 한국은행 분기 국민소득 발표의 계절조정 전기비. 2024년 분기는 2026-01-22 속보 자료에 실린 값, 2025년 1~3분기는 2026년 1~3월 발표 값, 2025년 4분기는 이후 수정치 −0.1%, 2026년 1·2분기는 최신 발표값이다. 발표 시점이 섞여 있고 반올림한 전기비로 다시 계산했으므로 한국은행이 발표한 전년동기비와 조금 다를 수 있다.)</div>
+      <div class="sim-note">해볼 것: ① 2026년 1분기를 고른다. 전기비 1.8%는 연율로 7%가 넘는다. 미국식으로 보도했다면 "7% 성장"이 제목이 되었을 것이다. ② 2025년 4분기를 고른다. 전기비는 마이너스인데 전년동기비는 플러스다. 앞선 두 분기에 많이 자랐기 때문이다. 방향이 꺾이는 신호는 전기비가 먼저 보여 준다. ③ 2026년 1분기와 2분기를 번갈아 고른다. 전기비는 1.8%에서 0.6%로 크게 줄었는데 전년동기비는 3%대 중후반으로 거의 그대로다. 전년동기비는 지난 네 분기의 누적이라 속도 변화를 늦게 보여 준다. 2025년 상반기의 낮은 수준이 1년 뒤의 높은 전년동기비를 받쳐 주는 기저효과도 함께 들어 있다. (자료: 2024년 1분기~2026년 2분기는 ECOS 「주요지표(분기지표)」의 현재 계절조정 전기비(2026-10-09 조회)다. 반올림한 전기비로 다시 계산했으므로 한국은행이 발표한 전년동기비와 조금 다를 수 있다.)</div>
     </div>
 
     <p>반올림한 전기비 네 개(2025년 3분기~2026년 2분기)를 곱해 2026년 2분기의 전년동기비를 계산하면 약 3.7%가 나와 한국은행 발표치 3.7%와 같다 <span class="src">(한국은행, 2026년 2/4분기 국민소득(잠정)·2026-09-08, ECOS 200Y102 2026-10-09 조회)</span>. 늘 이렇게 맞지는 않는다. 발표치는 계절조정 계열이 아니라 원계열로 따로 계산하므로, 반올림과 계절 요인 때문에 0.1~0.2%p 어긋나는 분기가 흔하다. 직접 계산한 값은 방향과 크기를 확인하는 데 쓰고, 인용할 때는 발표치를 쓴다. 세 숫자는 같은 경제의 같은 분기를 가리키지만 전하는 이야기가 다르다. 전기비는 "지금 속도", 전년동기비는 "1년 동안의 누적", 연율은 "이 속도가 1년 이어진다면"이다. 지금 경기가 돌아서는지 보려면 전기비를, 1년 전보다 얼마나 나아졌는지 보려면 전년동기비를 본다.</p>
@@ -228,11 +226,11 @@
     <div class="sim" id="sim-contrib">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>성장률을 쌓아 올린 블록: 지출 항목별 성장 기여도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ct-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ct-cv" role="img" aria-label="성장률을 쌓아 올린 블록: 지출 항목별 성장 기여도"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>소비(민간+정부) 증가율 <output id="ct-c-out"></output></span><input type="range" id="ct-c" min="-3" max="3" step="0.1" value="0.5"></label>
-          <label class="ctrl"><span>투자 증가율 <output id="ct-i-out"></output></span><input type="range" id="ct-i" min="-8" max="8" step="0.2" value="-1"></label>
-          <label class="ctrl"><span>수출 증가율 <output id="ct-x-out"></output></span><input type="range" id="ct-x" min="-8" max="8" step="0.2" value="2"></label>
+          <label class="ctrl" for="ct-c"><span>소비(민간+정부) 증가율 <output id="ct-c-out"></output></span><input type="range" id="ct-c" min="-3" max="3" step="0.1" value="0.5"></label>
+          <label class="ctrl" for="ct-i"><span>투자 증가율 <output id="ct-i-out"></output></span><input type="range" id="ct-i" min="-8" max="8" step="0.2" value="-1"></label>
+          <label class="ctrl" for="ct-x"><span>수출 증가율 <output id="ct-x-out"></output></span><input type="range" id="ct-x" min="-8" max="8" step="0.2" value="2"></label>
           <label class="check"><input type="checkbox" id="ct-m" checked> 수출·투자에 들어가는 수입도 함께 늘기</label>
         </div>
       </div>
@@ -277,10 +275,10 @@
     <div class="sim" id="sim-gni">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>1인당 국민소득 4만 달러는 환율에 달렸나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gn-cv"></canvas><span class="hint">점을 끌어 환율을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="gn-cv" role="img" aria-label="1인당 국민소득 4만 달러는 환율에 달렸나"></canvas><span class="hint">점을 끌어 환율을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>원화 1인당 GNI 증가율(1년) <output id="gn-g-out"></output></span><input type="range" id="gn-g" min="-2" max="10" step="0.1" value="0"></label>
-          <label class="ctrl"><span>연평균 원/달러 환율 <output id="gn-fx-out"></output></span><input type="range" id="gn-fx" min="1000" max="1800" step="10" value="1420"></label>
+          <label class="ctrl" for="gn-g"><span>원화 1인당 GNI 증가율(1년) <output id="gn-g-out"></output></span><input type="range" id="gn-g" min="-2" max="10" step="0.1" value="0"></label>
+          <label class="ctrl" for="gn-fx"><span>연평균 원/달러 환율 <output id="gn-fx-out"></output></span><input type="range" id="gn-fx" min="1000" max="1800" step="10" value="1420"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -343,10 +341,10 @@
     <div class="sim" id="sim-board">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>성장률 읽기 판: 분기 수준을 끌어 전기비·전년동기비·연율·연간 성장률을 함께 본다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas><span class="hint">점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="성장률 읽기 판: 분기 수준을 끌어 전기비·전년동기비·연율·연간 성장률을 함께 본다"></canvas><span class="hint">점을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="bd-mode"><button data-value="one" class="on">그 분기만</button><button data-value="after">그 뒤도 함께</button></div>
-          <label class="ctrl"><span>2026년 하반기 분기 성장률 가정 <output id="bd-h-out"></output></span><input type="range" id="bd-h" min="-1.5" max="2" step="0.1" value="0"></label>
+          <label class="ctrl" for="bd-h"><span>2026년 하반기 분기 성장률 가정 <output id="bd-h-out"></output></span><input type="range" id="bd-h" min="-1.5" max="2" step="0.1" value="0"></label>
           <div class="btn-row"><button class="btn primary" id="bd-dip">4분기 −2% 충격</button><button class="btn" id="bd-re">실제 경로로</button></div>
         </div>
       </div>

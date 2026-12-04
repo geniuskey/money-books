@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -112,10 +110,10 @@
     <div class="sim" id="sim-see">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보증금과 월세의 시소</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="see-cv"></canvas><span class="hint">아래 막대의 손잡이를 끌어 보증금을 정한다</span></div>
+        <div class="sim-view"><canvas id="see-cv" role="img" aria-label="보증금과 월세의 시소"></canvas><span class="hint">아래 막대의 손잡이를 끌어 보증금을 정한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>전세 가격 <output id="see-j-out"></output></span><input type="range" id="see-j" min="1" max="8" step="0.5" value="4"></label>
-          <label class="ctrl"><span>전월세 전환율(연) <output id="see-c-out"></output></span><input type="range" id="see-c" min="2" max="10" step="0.25" value="5"></label>
+          <label class="ctrl" for="see-j"><span>전세 가격 <output id="see-j-out"></output></span><input type="range" id="see-j" min="1" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="see-c"><span>전월세 전환율(연) <output id="see-c-out"></output></span><input type="range" id="see-c" min="2" max="10" step="0.25" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -137,7 +135,7 @@
     <div class="sim" id="sim-cap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준금리를 따라 움직이는 전환율 상한</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="cap-cv"></canvas><span class="hint">기준금리 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="cap-cv" role="img" aria-label="기준금리를 따라 움직이는 전환율 상한"></canvas><span class="hint">기준금리 손잡이를 좌우로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">기준금리</span><span class="v" id="cap-o-b">—</span></div>
@@ -163,11 +161,11 @@
     <div class="sim" id="sim-zone">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>두 사람의 돈값과 합의 구간</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="zone-cv"></canvas></div>
+        <div class="sim-view"><canvas id="zone-cv" role="img" aria-label="두 사람의 돈값과 합의 구간"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세입자의 돈값(전세대출 금리 등) <output id="zone-t-out"></output></span><input type="range" id="zone-t" min="1" max="8" step="0.1" value="4"></label>
-          <label class="ctrl"><span>집주인의 돈값(예금·대출 금리) <output id="zone-l-out"></output></span><input type="range" id="zone-l" min="1" max="8" step="0.1" value="2.5"></label>
-          <label class="ctrl"><span>집주인이 보는 월세의 위험·수고 <output id="zone-p-out"></output></span><input type="range" id="zone-p" min="0" max="3" step="0.1" value="1"></label>
+          <label class="ctrl" for="zone-t"><span>세입자의 돈값(전세대출 금리 등) <output id="zone-t-out"></output></span><input type="range" id="zone-t" min="1" max="8" step="0.1" value="4"></label>
+          <label class="ctrl" for="zone-l"><span>집주인의 돈값(예금·대출 금리) <output id="zone-l-out"></output></span><input type="range" id="zone-l" min="1" max="8" step="0.1" value="2.5"></label>
+          <label class="ctrl" for="zone-p"><span>집주인이 보는 월세의 위험·수고 <output id="zone-p-out"></output></span><input type="range" id="zone-p" min="0" max="3" step="0.1" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -226,10 +224,10 @@
     <div class="sim" id="sim-ren">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갱신 가격과 신규 계약 가격, 이중 가격</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ren-cv"></canvas><span class="hint">오른쪽 끝 손잡이를 위아래로 끌어 시세를 정한다</span></div>
+        <div class="sim-view"><canvas id="ren-cv" role="img" aria-label="갱신 가격과 신규 계약 가격, 이중 가격"></canvas><span class="hint">오른쪽 끝 손잡이를 위아래로 끌어 시세를 정한다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ren-use"><button data-value="yes" class="on">갱신청구권 사용</button><button data-value="no">2년마다 시세로 재계약</button></div>
-          <label class="ctrl"><span>갱신 증액 상한 <output id="ren-cap-out"></output></span><input type="range" id="ren-cap" min="0" max="10" step="0.5" value="5"></label>
+          <label class="ctrl" for="ren-cap"><span>갱신 증액 상한 <output id="ren-cap-out"></output></span><input type="range" id="ren-cap" min="0" max="10" step="0.5" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -277,11 +275,11 @@
     <div class="sim" id="sim-cost">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보증금을 늘릴까, 월세를 늘릴까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cost-cv"></canvas><span class="hint">곡선 위 손잡이를 좌우로 끌어 보증금을 정한다</span></div>
+        <div class="sim-view"><canvas id="cost-cv" role="img" aria-label="보증금을 늘릴까, 월세를 늘릴까"></canvas><span class="hint">곡선 위 손잡이를 좌우로 끌어 보증금을 정한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>전월세 전환율 <output id="cost-c-out"></output></span><input type="range" id="cost-c" min="3" max="9" step="0.25" value="5"></label>
-          <label class="ctrl"><span>내 돈의 기회비용 금리 <output id="cost-o-out"></output></span><input type="range" id="cost-o" min="0.5" max="7" step="0.25" value="3"></label>
-          <label class="ctrl"><span>전세대출 금리 <output id="cost-l-out"></output></span><input type="range" id="cost-l" min="2" max="8" step="0.1" value="3.8"></label>
+          <label class="ctrl" for="cost-c"><span>전월세 전환율 <output id="cost-c-out"></output></span><input type="range" id="cost-c" min="3" max="9" step="0.25" value="5"></label>
+          <label class="ctrl" for="cost-o"><span>내 돈의 기회비용 금리 <output id="cost-o-out"></output></span><input type="range" id="cost-o" min="0.5" max="7" step="0.25" value="3"></label>
+          <label class="ctrl" for="cost-l"><span>전세대출 금리 <output id="cost-l-out"></output></span><input type="range" id="cost-l" min="2" max="8" step="0.1" value="3.8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -289,7 +287,7 @@
         <div class="stat"><span class="k">연 주거비</span><span class="v" id="cost-o-y">—</span></div>
         <div class="stat"><span class="k">가장 싼 보증금</span><span class="v" id="cost-o-b">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(전환율 5%, 기회비용 3%, 대출 3.8%)에서 곡선은 보증금이 클수록 내려간다. 두 금리가 모두 전환율보다 낮아 보증금을 늘릴수록 싸다. 전세가 가장 싸다. ② 전세대출 금리를 6%로 올린다. 내 돈 2억원까지는 보증금이 유리하지만 그 뒤로는 대출 이자가 월세보다 비싸 곡선이 다시 올라간다. 가장 싼 점이 '내 돈만큼만 보증금'으로 옮겨 간다. ③ 기회비용을 6%로 올린다. 내 돈을 6%에 굴릴 수 있다면 보증금 0원 월세가 가장 싸다. 시소의 받침점(전환율)과 내 돈의 금리를 비교하는 것이 이 그래프의 전부다. (중개보수·이사 비용은 어느 계약이든 비슷하다고 보고 뺐다. 세액공제는 다음 절에서 더한다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(전환율 5%, 기회비용 3%, 대출 3.8%)에서 곡선은 보증금이 클수록 내려간다. 두 금리가 모두 전환율보다 낮아 보증금을 늘릴수록 싸다. 전세가 가장 싸다. ② 전세대출 금리를 6%로 올린다. 내 돈 2억원까지는 보증금이 유리하지만 그 뒤로는 대출 이자가 월세보다 비싸 곡선이 다시 올라간다. 가장 싼 점이 '내 돈만큼만 보증금'으로 옮겨 간다. ③ 기회비용을 6.5%로 올린다. 내 돈을 6.5%에 굴릴 수 있다면 보증금 0원 월세가 가장 싸다. 시소의 받침점(전환율)과 내 돈의 금리를 비교하는 것이 이 그래프의 전부다. (중개보수·이사 비용은 어느 계약이든 비슷하다고 보고 뺐다. 세액공제는 다음 절에서 더한다.)</div>
     </div>
 
     <p>그래프의 모양은 단 하나의 비교로 정해진다. 보증금 1원을 늘리면 월세는 전환율만큼 줄고, 그 1원의 비용은 내 돈이면 기회비용 금리, 빌린 돈이면 대출 금리만큼 는다. 전환율이 그 금리보다 높으면 보증금을 늘리는 쪽이, 낮으면 월세를 늘리는 쪽이 싸다. 2026년의 전세대출 금리가 법정 상한 5%보다 낮다면, 같은 집을 같은 전환율로 바꾼다고 할 때 전세가 월세보다 대개 싸게 나온다. 다만 이것은 보증금을 돌려받지 못할 위험을 0으로 본 계산이다. 보증금이 클수록 깡통전세가 되었을 때 잃는 돈도 크다(<a href="jeonse.html">5장</a>, <a href="contract.html">7장</a>). 월세의 한 해 비용이 조금 더 비싸더라도 보증금이 작은 계약이 위험을 줄이는 보험이 된다는 관점도 있다.</p>
@@ -316,10 +314,10 @@
     <div class="sim" id="sim-tax">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>월세 세액공제로 줄어드는 월세</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tax-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tax-cv" role="img" aria-label="월세 세액공제로 줄어드는 월세"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>월세 <output id="tax-m-out"></output></span><input type="range" id="tax-m" min="10" max="200" step="1" value="83"></label>
-          <label class="ctrl"><span>세대주의 총급여 <output id="tax-s-out"></output></span><input type="range" id="tax-s" min="2500" max="10000" step="100" value="4800"></label>
+          <label class="ctrl" for="tax-m"><span>월세 <output id="tax-m-out"></output></span><input type="range" id="tax-m" min="10" max="200" step="1" value="83"></label>
+          <label class="ctrl" for="tax-s"><span>세대주의 총급여 <output id="tax-s-out"></output></span><input type="range" id="tax-s" min="2500" max="10000" step="100" value="4800"></label>
           <label class="check"><input type="checkbox" id="tax-ok" checked> 무주택 세대주이고 집·주소 요건을 갖췄다</label>
         </div>
       </div>
@@ -328,7 +326,7 @@
         <div class="stat"><span class="k">한 해 세액공제</span><span class="v" id="tax-o-c">—</span></div>
         <div class="stat"><span class="k">공제 뒤 실질 월세</span><span class="v" id="tax-o-n">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(월세 83만원, 총급여 4,800만원)에서 한 해 월세 1,000만원 남짓의 17%인 약 170만원이 돌아온다. 실질 월세는 약 69만원이다. ② 월세를 150만원으로 올린다. 공제 대상이 연 1,000만원에서 막혀 공제액은 그대로이고, 공제 비율이 떨어진다. ③ 총급여를 8,000만원 넘게 올린다. 공제가 0이 된다. 하늘네처럼 맞벌이라면 누가 세대주인지에 따라 공제율이 달라진다. (2026년 기준 요건을 단순화했다. 결정세액 한도, 지방소득세, 현금영수증 소득공제와의 선택은 넣지 않았다. 실제 공제는 국세청 홈택스에서 확인한다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(월세 83만원, 총급여 4,800만원)에서 한 해 월세 약 1,000만원의 17%인 약 170만원이 돌아온다. 실질 월세는 약 69만원이다. ② 월세를 150만원으로 올린다. 공제 대상이 연 1,000만원에서 막혀 공제액은 그대로이고, 공제 비율이 떨어진다. ③ 총급여를 8,000만원 넘게 올린다. 공제가 0이 된다. 하늘네처럼 맞벌이라면 누가 세대주인지에 따라 공제율이 달라진다. (2026년 기준 요건을 단순화했다. 결정세액 한도, 지방소득세, 현금영수증 소득공제와의 선택은 넣지 않았다. 실제 공제는 국세청 홈택스에서 확인한다.)</div>
     </div>
 
     <p>세액공제는 같은 반전세라도 세입자의 실제 부담을 15~17% 가량 줄인다. 앞 절의 비교에서 전세가 조금 싸게 나왔다면, 공제를 넣으면 그 차이가 거의 사라지기도 한다. 다만 공제를 받으려면 전입신고로 주소를 맞춰야 하고, 월세를 냈다는 증빙(계좌이체 내역 등)이 있어야 한다. 집주인 쪽에서 보면 세입자의 세액공제 신청이나 임대차 신고로 임대소득이 드러나는 것을 꺼려 "공제를 신청하지 않는 조건"을 붙이려는 경우가 있다. 세입자는 계약이 끝난 뒤에도 일정 기간 안에 경정청구로 공제를 받을 수 있다고 안내되므로, 이런 조건이 있더라도 권리가 사라지는 것은 아니다(구체적인 기한은 국세청 안내로 확인한다).</p>
@@ -395,11 +393,11 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네 만기의 세 갈래: 한 해 주거비</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">막대를 누르면 그 선택지의 내역을 본다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="하늘네 만기의 세 갈래: 한 해 주거비"></canvas><span class="hint">막대를 누르면 그 선택지의 내역을 본다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>① 갱신 때 증액률 <output id="case-m-out"></output></span><input type="range" id="case-m" min="-10" max="5" step="0.5" value="5"></label>
-          <label class="ctrl"><span>내 돈의 기회비용 금리 <output id="case-o-out"></output></span><input type="range" id="case-o" min="1" max="7" step="0.25" value="3"></label>
-          <label class="ctrl"><span>전세대출 금리 <output id="case-l-out"></output></span><input type="range" id="case-l" min="2" max="7" step="0.1" value="3.8"></label>
+          <label class="ctrl" for="case-m"><span>① 갱신 때 증액률 <output id="case-m-out"></output></span><input type="range" id="case-m" min="-10" max="5" step="0.5" value="5"></label>
+          <label class="ctrl" for="case-o"><span>내 돈의 기회비용 금리 <output id="case-o-out"></output></span><input type="range" id="case-o" min="1" max="7" step="0.25" value="3"></label>
+          <label class="ctrl" for="case-l"><span>전세대출 금리 <output id="case-l-out"></output></span><input type="range" id="case-l" min="2" max="7" step="0.1" value="3.8"></label>
           <label class="check"><input type="checkbox" id="case-tc" checked> 월세 세액공제(하늘이 세대주, 17%)</label>
         </div>
       </div>

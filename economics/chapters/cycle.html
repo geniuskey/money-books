@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="economics"></script>
 </head>
@@ -88,11 +86,11 @@
     <div class="sim" id="sim-phase">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>성장률이 플러스인데 수축 국면? 추세와 순환 나누기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ph-cv"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="ph-cv" role="img" aria-label="성장률이 플러스인데 수축 국면? 추세와 순환 나누기"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>추세 성장률(연) <output id="ph-g-out"></output></span><input type="range" id="ph-g" min="0" max="5" step="0.1" value="2"></label>
-          <label class="ctrl"><span>순환의 진폭 <output id="ph-a-out"></output></span><input type="range" id="ph-a" min="0" max="5" step="0.1" value="1.5"></label>
-          <label class="ctrl"><span>한 순환의 길이 <output id="ph-p-out"></output></span><input type="range" id="ph-p" min="8" max="32" step="1" value="18"></label>
+          <label class="ctrl" for="ph-g"><span>추세 성장률(연) <output id="ph-g-out"></output></span><input type="range" id="ph-g" min="0" max="5" step="0.1" value="2"></label>
+          <label class="ctrl" for="ph-a"><span>순환의 진폭 <output id="ph-a-out"></output></span><input type="range" id="ph-a" min="0" max="5" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="ph-p"><span>한 순환의 길이 <output id="ph-p-out"></output></span><input type="range" id="ph-p" min="8" max="32" step="1" value="18"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -117,10 +115,10 @@
     <div class="sim" id="sim-gap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>수요 충격 하나가 산출 갭·실업률·물가로 번지는 길</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gp-cv" role="img" aria-label="수요 충격 하나가 산출 갭·실업률·물가로 번지는 길"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>수요 충격(분기, GDP 대비) <output id="gp-d-out"></output></span><input type="range" id="gp-d" min="-4" max="4" step="0.5" value="-2"></label>
-          <label class="ctrl"><span>충격이 이어지는 분기 수 <output id="gp-n-out"></output></span><input type="range" id="gp-n" min="1" max="6" step="1" value="2"></label>
+          <label class="ctrl" for="gp-d"><span>수요 충격(분기, GDP 대비) <output id="gp-d-out"></output></span><input type="range" id="gp-d" min="-4" max="4" step="0.5" value="-2"></label>
+          <label class="ctrl" for="gp-n"><span>충격이 이어지는 분기 수 <output id="gp-n-out"></output></span><input type="range" id="gp-n" min="1" max="6" step="1" value="2"></label>
           <div class="seg" id="gp-rule"><button data-value="off">금리 고정</button><button data-value="on" class="on">금리로 대응(준칙)</button></div>
         </div>
       </div>
@@ -183,11 +181,11 @@
     <div class="sim" id="sim-cli">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>선행지수는 얼마나 먼저, 얼마나 정확히 꺾이나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cl-cv"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
+        <div class="sim-view"><canvas id="cl-cv" role="img" aria-label="선행지수는 얼마나 먼저, 얼마나 정확히 꺾이나"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>선행 시차 <output id="cl-l-out"></output></span><input type="range" id="cl-l" min="0" max="9" step="1" value="5"></label>
-          <label class="ctrl"><span>잡음(코스피·심리의 출렁임) <output id="cl-s-out"></output></span><input type="range" id="cl-s" min="0" max="1.5" step="0.05" value="0.35"></label>
-          <label class="ctrl"><span>신호로 볼 연속 하락·상승 개월 <output id="cl-k-out"></output></span><input type="range" id="cl-k" min="1" max="6" step="1" value="3"></label>
+          <label class="ctrl" for="cl-l"><span>선행 시차 <output id="cl-l-out"></output></span><input type="range" id="cl-l" min="0" max="9" step="1" value="5"></label>
+          <label class="ctrl" for="cl-s"><span>잡음(코스피·심리의 출렁임) <output id="cl-s-out"></output></span><input type="range" id="cl-s" min="0" max="1.5" step="0.05" value="0.35"></label>
+          <label class="ctrl" for="cl-k"><span>신호로 볼 연속 하락·상승 개월 <output id="cl-k-out"></output></span><input type="range" id="cl-k" min="1" max="6" step="1" value="3"></label>
           <div class="btn-row"><button class="btn" id="cl-new">다른 잡음</button></div>
         </div>
       </div>
@@ -238,10 +236,10 @@
     <div class="sim" id="sim-bsi">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>BSI 계산기: 100이라는 숫자 뒤의 응답 분포</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bs-cv" role="img" aria-label="BSI 계산기: 100이라는 숫자 뒤의 응답 분포"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>"좋아졌다" 응답 <output id="bs-u-out"></output></span><input type="range" id="bs-u" min="0" max="100" step="1" value="22"></label>
-          <label class="ctrl"><span>"나빠졌다" 응답 <output id="bs-d-out"></output></span><input type="range" id="bs-d" min="0" max="100" step="1" value="30"></label>
+          <label class="ctrl" for="bs-u"><span>"좋아졌다" 응답 <output id="bs-u-out"></output></span><input type="range" id="bs-u" min="0" max="100" step="1" value="22"></label>
+          <label class="ctrl" for="bs-d"><span>"나빠졌다" 응답 <output id="bs-d-out"></output></span><input type="range" id="bs-d" min="0" max="100" step="1" value="30"></label>
           <div class="seg" id="bs-pre"><button data-value="x" class="on">직접</button><button data-value="calm">대부분 보통</button><button data-value="split">양극화</button></div>
         </div>
       </div>
@@ -266,7 +264,7 @@
     <div class="sim" id="sim-sam">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>새뮤얼슨의 승수-가속도 모형: 수렴·진동·폭발</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="sm-cv"></canvas><span class="hint">오른쪽 평면의 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="sm-cv" role="img" aria-label="새뮤얼슨의 승수-가속도 모형: 수렴·진동·폭발"></canvas><span class="hint">오른쪽 평면의 점을 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">한계소비성향 c · 가속도 v</span><span class="v" id="sm-o-p">—</span></div>
@@ -317,12 +315,12 @@
     <div class="sim" id="sim-board">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경기 순환 실험: 충격 · 승수 · 가속도 · 정책 대응과 선행·동행 지표</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas><span class="hint">세로선을 끌거나 재생한다</span></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="경기 순환 실험: 충격 · 승수 · 가속도 · 정책 대응과 선행·동행 지표"></canvas><span class="hint">세로선을 끌거나 재생한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>수요 충격 <output id="bd-s-out"></output></span><input type="range" id="bd-s" min="-4" max="4" step="0.5" value="-2"></label>
-          <label class="ctrl"><span>한계소비성향 c <output id="bd-c-out"></output></span><input type="range" id="bd-c" min="0.5" max="0.95" step="0.01" value="0.8"></label>
-          <label class="ctrl"><span>가속도 v(투자·재고의 민감도) <output id="bd-v-out"></output></span><input type="range" id="bd-v" min="0" max="2" step="0.05" value="1"></label>
-          <label class="ctrl"><span>정책 대응 강도 <output id="bd-k-out"></output></span><input type="range" id="bd-k" min="0" max="1" step="0.05" value="0"></label>
+          <label class="ctrl" for="bd-s"><span>수요 충격 <output id="bd-s-out"></output></span><input type="range" id="bd-s" min="-4" max="4" step="0.5" value="-2"></label>
+          <label class="ctrl" for="bd-c"><span>한계소비성향 c <output id="bd-c-out"></output></span><input type="range" id="bd-c" min="0.5" max="0.95" step="0.01" value="0.8"></label>
+          <label class="ctrl" for="bd-v"><span>가속도 v(투자·재고의 민감도) <output id="bd-v-out"></output></span><input type="range" id="bd-v" min="0" max="2" step="0.05" value="1"></label>
+          <label class="ctrl" for="bd-k"><span>정책 대응 강도 <output id="bd-k-out"></output></span><input type="range" id="bd-k" min="0" max="1" step="0.05" value="0"></label>
           <label class="check"><input type="checkbox" id="bd-n"> 작은 충격이 계속 온다</label>
           <div class="btn-row"><button class="btn primary" id="bd-go">10년 재생</button><button class="btn" id="bd-re">처음으로</button></div>
         </div>

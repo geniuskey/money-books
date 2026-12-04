@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -87,10 +85,10 @@
     <div class="sim" id="sim-vl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>100명 마을의 1년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="vl-cv" role="img" aria-label="100명 마을의 1년"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1년 사고 확률 <output id="vl-p-out"></output></span><input type="range" id="vl-p" min="1" max="20" step="1" value="5"></label>
-          <label class="ctrl"><span>사업비(보험료 중) <output id="vl-e-out"></output></span><input type="range" id="vl-e" min="0" max="50" step="5" value="20"></label>
+          <label class="ctrl" for="vl-p"><span>1년 사고 확률 <output id="vl-p-out"></output></span><input type="range" id="vl-p" min="1" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="vl-e"><span>사업비(보험료 중) <output id="vl-e-out"></output></span><input type="range" id="vl-e" min="0" max="50" step="5" value="20"></label>
           <div class="btn-row"><button class="btn primary" id="vl-go">한 해 돌리기</button><button class="btn" id="vl-auto">자동</button><button class="btn" id="vl-re">처음부터</button></div>
         </div>
       </div>
@@ -100,7 +98,7 @@
         <div class="stat"><span class="k">기금 잔고(누적)</span><span class="v" id="vl-o-f">—</span></div>
         <div class="stat"><span class="k">보험금 받은 사람(누적)</span><span class="v" id="vl-o-c">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(사고 5%, 사업비 20%)으로 몇 해를 돌린다. 보험료는 1인당 62.5만원인데 해마다 사고는 2명일 때도, 9명일 때도 있다. 기금은 출렁이지만 평균적으로 버틴다. ② 대부분의 사람은 여러 해 동안 한 번도 보험금을 받지 못한다. 그래도 그해에 1,000만원을 잃을 위험은 62.5만원으로 바뀌었다. ③ 사업비를 50%로 올린다. 보험료가 두 배인 100만원이 되고, 같은 보장을 사는 데 절반을 판매·관리에 쓴다. (사고는 사람마다 독립, 피해는 1,000만원으로 고정. 기금이 바닥나면 보험사가 자본으로 메운다고 본다. 보험료 = 확률 × 피해 ÷ (1 − 사업비 비율).)</div>
+      <div class="sim-note">해볼 것: ① 기본값(사고 5%, 사업비 20%)으로 몇 해를 돌린다. 보험료는 1인당 62.5만원인데 해마다 사고는 2명일 때도, 8명일 때도 있다. 기금은 출렁이지만 평균적으로 버틴다. ② 대부분의 사람은 여러 해 동안 한 번도 보험금을 받지 못한다. 그래도 그해에 1,000만원을 잃을 위험은 62.5만원으로 바뀌었다. ③ 사업비를 50%로 올린다. 보험료가 기대손실(50만원)의 두 배인 100만원이 되고, 같은 보장을 사는 데 절반을 판매·관리에 쓴다. (사고는 사람마다 독립, 피해는 1,000만원으로 고정. 기금이 바닥나면 보험사가 자본으로 메운다고 본다. 보험료 = 확률 × 피해 ÷ (1 − 사업비 비율).)</div>
     </div>
 
     <p>여기서 이 책 전체를 꿰는 세 가지가 보인다. 첫째, 혼자서는 0원 아니면 1,000만원이던 위험이 모이면 예측 가능한 비용이 된다. 이것이 <span class="term">위험의 결합</span><span class="en">(Risk pooling)</span>이고, <a href="pooling.html">2장</a>에서 수학으로 다룬다. 둘째, 보험료는 "평균 보험금 + 사업비"다. 가입자 전체로 보면 보험은 평균적으로 손해 보는 거래이고, 그런데도 사는 이유가 있다(<a href="pooling.html">2장</a>). 셋째, 사업비 슬라이더가 보여 주듯 같은 보장이라도 <b>어떻게 팔고 관리하느냐</b>에 따라 가격이 크게 달라진다(<a href="commission.html">15장</a>).</p>
@@ -158,11 +156,11 @@
     <div class="sim" id="sim-wh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험료 1만원은 어디로 가는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wh-cv"></canvas><span class="hint">조각에 손을 올리면 설명이 뜬다</span></div>
+        <div class="sim-view"><canvas id="wh-cv" role="img" aria-label="보험료 1만원은 어디로 가는가"></canvas><span class="hint">조각에 손을 올리면 설명이 뜬다</span></div>
         <div class="sim-controls">
           <div class="seg" id="wh-type"><button data-value="term" class="on">정기</button><button data-value="cancer">암 진단</button><button data-value="whole">종신</button><button data-value="pure">저축</button></div>
-          <label class="ctrl"><span>신계약비(첫해 보험료 대비) <output id="wh-a-out"></output></span><input type="range" id="wh-a" min="0" max="3" step="0.1" value="0.9"></label>
-          <label class="ctrl"><span>유지비(보험료 대비) <output id="wh-b-out"></output></span><input type="range" id="wh-b" min="0" max="0.2" step="0.01" value="0.08"></label>
+          <label class="ctrl" for="wh-a"><span>신계약비(첫해 보험료 대비) <output id="wh-a-out"></output></span><input type="range" id="wh-a" min="0" max="3" step="0.1" value="0.9"></label>
+          <label class="ctrl" for="wh-b"><span>유지비(보험료 대비) <output id="wh-b-out"></output></span><input type="range" id="wh-b" min="0" max="0.2" step="0.01" value="0.08"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -220,7 +218,7 @@
     <div class="sim" id="sim-pl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>설계서 한 장의 숫자들</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="pl-cv"></canvas><span class="hint">줄을 누르면 설명이 뜬다</span></div>
+        <div class="sim-view"><canvas id="pl-cv" role="img" aria-label="설계서 한 장의 숫자들"></canvas><span class="hint">줄을 누르면 설명이 뜬다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">고른 줄</span><span class="v" id="pl-o-k">—</span></div>
@@ -252,11 +250,11 @@
     <div class="sim" id="sim-dm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>스스로 가입하는 사람은 몇 명일까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dm-cv" role="img" aria-label="스스로 가입하는 사람은 몇 명일까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>체감 확률 ÷ 실제 확률 <output id="dm-k-out"></output></span><input type="range" id="dm-k" min="0.1" max="1.5" step="0.05" value="0.4"></label>
-          <label class="ctrl"><span>미래 손실을 깎아 보는 정도 <output id="dm-d-out"></output></span><input type="range" id="dm-d" min="0" max="0.6" step="0.05" value="0.3"></label>
-          <label class="ctrl"><span>보험료 부가율 <output id="dm-l-out"></output></span><input type="range" id="dm-l" min="0" max="100" step="5" value="30"></label>
+          <label class="ctrl" for="dm-k"><span>체감 확률 ÷ 실제 확률 <output id="dm-k-out"></output></span><input type="range" id="dm-k" min="0.1" max="1.5" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="dm-d"><span>미래 손실을 깎아 보는 정도 <output id="dm-d-out"></output></span><input type="range" id="dm-d" min="0" max="0.6" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="dm-l"><span>보험료 부가율 <output id="dm-l-out"></output></span><input type="range" id="dm-l" min="0" max="100" step="5" value="30"></label>
           <div class="btn-row"><button class="btn primary" id="dm-go">10년 흘려보내기</button><button class="btn" id="dm-re">다시</button></div>
         </div>
       </div>
@@ -284,7 +282,7 @@
     <div class="sim" id="sim-rd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>나에게 맞는 읽기 경로</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rd-cv"></canvas><span class="hint">장 상자를 누르면 그 장으로 간다</span></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="나에게 맞는 읽기 경로"></canvas><span class="hint">장 상자를 누르면 그 장으로 간다</span></div>
         <div class="sim-controls">
           <div class="seg" id="rd-who"><button data-value="first" class="on">처음 가입한다</button><button data-value="family">가족 보험을 정리한다</button><button data-value="claim">사고가 났다</button><button data-value="agent">설계사다</button></div>
         </div>
@@ -293,7 +291,7 @@
         <div class="stat"><span class="k">추천 장</span><span class="v" id="rd-o-l">—</span></div>
         <div class="stat"><span class="k">왜</span><span class="v" id="rd-o-w" style="font-size:14px;font-family:var(--font);font-weight:500">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 처지를 바꿔 가며 경로가 어떻게 달라지는지 본다. ② 어느 경로든 2장(위험을 나누는 수학)과 5장(복잡함)이 자주 들어간다. 나머지 모든 장의 바탕이기 때문이다. ③ 설계사 경로는 소비자 쪽 장도 포함한다. 고객이 무엇을 배우고 오는지 알아야 좋은 상담을 할 수 있다.</div>
+      <div class="sim-note">해볼 것: ① 처지를 바꿔 가며 경로가 어떻게 달라지는지 본다. ② 경로 대부분에 2장(위험을 나누는 수학)이나 5장(복잡함)이 들어간다. 나머지 모든 장의 바탕이기 때문이다. ③ 설계사 경로는 소비자 쪽 장도 포함한다. 고객이 무엇을 배우고 오는지 알아야 좋은 상담을 할 수 있다.</div>
     </div>
 
     <p>각 장에는 세 종류의 상자가 있다. <b>설계사 노트</b>는 현장 실무자를 위한 화법·서류·흔한 실수를, <b>가입자 체크</b>는 설계서와 증권에서 바로 확인할 항목을, <b>심화</b>는 수식이나 제도의 깊은 이야기를 담는다. 일반 독자는 설계사 노트를 건너뛰어도 되지만, 읽어 두면 상담을 받을 때 무엇을 기대해야 하는지 알게 된다.</p>
@@ -311,7 +309,7 @@
     <div class="sim" id="sim-dr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우네가 매달 내는 보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dr-cv"></canvas><span class="hint">조각에 손을 올린다</span></div>
+        <div class="sim-view"><canvas id="dr-cv" role="img" aria-label="지우네가 매달 내는 보험료"></canvas><span class="hint">조각에 손을 올린다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="dr-auto" checked> 자동차보험 포함(연납을 월로 환산)</label>
           <div class="seg" id="dr-who"><button data-value="all" class="on">둘 다</button><button data-value="jiwoo">지우</button><button data-value="minseo">민서</button></div>

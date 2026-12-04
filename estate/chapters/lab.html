@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   .lab-grid .sim-controls { border-top: 1px solid var(--border); }
@@ -117,7 +115,7 @@
 
     <div class="callout warn">
       <strong>제도와 수치는 해마다 바뀐다</strong>
-      LTV·DSR·스트레스 가산금리·주담대 금액 상한, 취득세·보유세, 청약 가점과 소액임차인 기준은 2026년 기준 대표값이다. 대출 규제는 2025년에만 두 번 크게 바뀌었고, 지방 주담대의 스트레스 가산 유예처럼 기한이 정해진 규칙도 있으며, 보유세와 장기보유특별공제를 고치는 세제 개편안은 국회 심사 중이다(확정 전). 이 실험실이 30년을 계산한다고 해서 30년 동안 제도가 그대로라는 뜻이 아니다. 결과는 원리를 보여 주는 교육용 계산이고, 집값 전망도 특정 지역·상품의 권유도 아니며, 투자·세무·법률 자문이 아니다. 실제 대출과 계약 전에는 그해의 은행 상담, 국토교통부·금융위원회·국세청 공식 자료와 전문가에게 다시 확인한다.
+      LTV·DSR·스트레스 가산금리·주담대 금액 상한, 취득세·보유세, 청약 가점과 소액임차인 기준은 2026년 기준 대표값이다. 대출 규제는 2025년에만 두 번 크게 바뀌었고, 지방 주담대의 스트레스 가산 유예처럼 기한이 정해진 규칙도 있으며, 보유세(종부세)와 장기보유특별공제를 고치는 세법 개정은 2026년 12월 2일 국회를 통과했다(공포 전, 2027~2028년부터 적용, 이 실험실은 현행 제도로 계산). 이 실험실이 30년을 계산한다고 해서 30년 동안 제도가 그대로라는 뜻이 아니다. 결과는 원리를 보여 주는 교육용 계산이고, 집값 전망도 특정 지역·상품의 권유도 아니며, 투자·세무·법률 자문이 아니다. 실제 대출과 계약 전에는 그해의 은행 상담, 국토교통부·금융위원회·국세청 공식 자료와 전문가에게 다시 확인한다.
     </div>
   </section>
 
@@ -139,26 +137,26 @@
         </div>
       </div>
       <div class="lab-grid">
-        <div class="sim-view"><canvas id="in-cv"></canvas></div>
+        <div class="sim-view"><canvas id="in-cv" role="img" aria-label="우리 집 입력"></canvas></div>
         <div class="sim-controls">
           <div class="lab-sub">소득과 살림(만원)</div>
-          <label class="ctrl"><span>가구 연소득(세전) <output id="in-inc-out"></output></span><input type="range" id="in-inc" min="1000" max="30000" step="100" value="9200"></label>
-          <label class="ctrl"><span>가구 월 실수령 <output id="in-net-out"></output></span><input type="range" id="in-net" min="100" max="2000" step="10" value="650"></label>
-          <label class="ctrl"><span>월 생활비(주거비 제외) <output id="in-cost-out"></output></span><input type="range" id="in-cost" min="50" max="1500" step="1" value="337"></label>
-          <label class="ctrl"><span>은퇴까지 남은 해 <output id="in-ret-out"></output></span><input type="range" id="in-ret" min="1" max="30" step="1" value="26"></label>
+          <label class="ctrl" for="in-inc"><span>가구 연소득(세전) <output id="in-inc-out"></output></span><input type="range" id="in-inc" min="1000" max="30000" step="100" value="9200"></label>
+          <label class="ctrl" for="in-net"><span>가구 월 실수령 <output id="in-net-out"></output></span><input type="range" id="in-net" min="100" max="2000" step="10" value="650"></label>
+          <label class="ctrl" for="in-cost"><span>월 생활비(주거비 제외) <output id="in-cost-out"></output></span><input type="range" id="in-cost" min="50" max="1500" step="1" value="337"></label>
+          <label class="ctrl" for="in-ret"><span>은퇴까지 남은 해 <output id="in-ret-out"></output></span><input type="range" id="in-ret" min="1" max="30" step="1" value="26"></label>
           <div class="lab-sub">자산과 지금의 집(만원)</div>
-          <label class="ctrl"><span>예금·투자(결정 시점) <output id="in-cash-out"></output></span><input type="range" id="in-cash" min="0" max="300000" step="100" value="9600"></label>
-          <label class="ctrl"><span>지금 보증금 <output id="in-dep-out"></output></span><input type="range" id="in-dep" min="0" max="200000" step="500" value="40000"></label>
-          <label class="ctrl"><span>그중 전세대출 <output id="in-jl-out"></output></span><input type="range" id="in-jl" min="0" max="100000" step="500" value="20000"></label>
-          <label class="ctrl"><span>비상금(생활비+상환 몇 달 치) <output id="in-rsv-out"></output></span><input type="range" id="in-rsv" min="0" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="in-cash"><span>예금·투자(결정 시점) <output id="in-cash-out"></output></span><input type="range" id="in-cash" min="0" max="300000" step="100" value="9600"></label>
+          <label class="ctrl" for="in-dep"><span>지금 보증금 <output id="in-dep-out"></output></span><input type="range" id="in-dep" min="0" max="200000" step="500" value="40000"></label>
+          <label class="ctrl" for="in-jl"><span>그중 전세대출 <output id="in-jl-out"></output></span><input type="range" id="in-jl" min="0" max="100000" step="500" value="20000"></label>
+          <label class="ctrl" for="in-rsv"><span>비상금(생활비+상환 몇 달 치) <output id="in-rsv-out"></output></span><input type="range" id="in-rsv" min="0" max="12" step="1" value="6"></label>
           <div class="lab-sub">살 집과 지역</div>
-          <label class="ctrl"><span>목표 집값 <output id="in-price-out"></output></span><input type="range" id="in-price" min="10000" max="500000" step="500" value="60000"></label>
+          <label class="ctrl" for="in-price"><span>목표 집값 <output id="in-price-out"></output></span><input type="range" id="in-price" min="10000" max="500000" step="500" value="60000"></label>
           <div class="lab-row"><span class="cap">지역</span><div class="seg" id="in-reg"><button data-value="seoul">서울 규제지역</button><button data-value="metro" class="on">수도권 비규제</button><button data-value="local">지방</button></div></div>
           <label class="check"><input type="checkbox" id="in-first" checked> 생애최초 구입(규제지역 LTV 70%, 취득세 감면)</label>
           <div class="lab-sub">청약 가점</div>
-          <label class="ctrl"><span>무주택 기간 <output id="in-hl-out"></output></span><input type="range" id="in-hl" min="0" max="20" step="1" value="4"></label>
-          <label class="ctrl"><span>부양가족 <output id="in-dp-out"></output></span><input type="range" id="in-dp" min="0" max="6" step="1" value="2"></label>
-          <label class="ctrl"><span>청약통장 가입 기간 <output id="in-ac-out"></output></span><input type="range" id="in-ac" min="0" max="20" step="1" value="9"></label>
+          <label class="ctrl" for="in-hl"><span>무주택 기간 <output id="in-hl-out"></output></span><input type="range" id="in-hl" min="0" max="20" step="1" value="4"></label>
+          <label class="ctrl" for="in-dp"><span>부양가족 <output id="in-dp-out"></output></span><input type="range" id="in-dp" min="0" max="6" step="1" value="2"></label>
+          <label class="ctrl" for="in-ac"><span>청약통장 가입 기간 <output id="in-ac-out"></output></span><input type="range" id="in-ac" min="0" max="20" step="1" value="9"></label>
         </div>
       </div>
       <div class="sim-readout lab-read">
@@ -192,10 +190,10 @@
     <div class="sim" id="sim-ln">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>대출 한도와 DSR 게이지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ln-cv"></canvas><span class="hint">아래 손잡이를 끌어 집값을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="ln-cv" role="img" aria-label="대출 한도와 DSR 게이지"></canvas><span class="hint">아래 손잡이를 끌어 집값을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지금의 주담대 금리 <output id="ln-r-out"></output></span><input type="range" id="ln-r" min="2" max="9" step="0.1" value="4"></label>
-          <label class="ctrl"><span>다른 빚의 한 해 원리금 <output id="ln-oth-out"></output></span><input type="range" id="ln-oth" min="0" max="3000" step="50" value="0"></label>
+          <label class="ctrl" for="ln-r"><span>지금의 주담대 금리 <output id="ln-r-out"></output></span><input type="range" id="ln-r" min="2" max="9" step="0.1" value="4"></label>
+          <label class="ctrl" for="ln-oth"><span>다른 빚의 한 해 원리금 <output id="ln-oth-out"></output></span><input type="range" id="ln-oth" min="0" max="3000" step="50" value="0"></label>
           <div class="lab-row"><span class="cap">은행</span><div class="seg" id="ln-bank"><button data-value="bank" class="on">은행 40%</button><button data-value="nonbank">2금융권 50%</button></div></div>
         </div>
       </div>
@@ -234,12 +232,12 @@
     <div class="sim" id="sim-rt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 곡선 끌기와 집값·전세가 시나리오</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rt-cv"></canvas><span class="hint">금리 곡선의 점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="rt-cv" role="img" aria-label="금리 곡선 끌기와 집값·전세가 시나리오"></canvas><span class="hint">금리 곡선의 점을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="rt-pre"><button data-value="flat" class="on">4% 유지</button><button data-value="down">서서히 하락</button><button data-value="spike">급등 후 복귀</button><button data-value="high">높게 유지</button></div>
-          <label class="ctrl"><span>집값 상승률(연) <output id="rt-g-out"></output></span><input type="range" id="rt-g" min="-4" max="8" step="0.5" value="2"></label>
-          <label class="ctrl"><span>전세가 상승률(연) <output id="rt-jg-out"></output></span><input type="range" id="rt-jg" min="-4" max="8" step="0.5" value="2"></label>
-          <label class="ctrl"><span>예금·투자 수익률(연) <output id="rt-ret-out"></output></span><input type="range" id="rt-ret" min="0" max="7" step="0.5" value="3"></label>
+          <label class="ctrl" for="rt-g"><span>집값 상승률(연) <output id="rt-g-out"></output></span><input type="range" id="rt-g" min="-4" max="8" step="0.5" value="2"></label>
+          <label class="ctrl" for="rt-jg"><span>전세가 상승률(연) <output id="rt-jg-out"></output></span><input type="range" id="rt-jg" min="-4" max="8" step="0.5" value="2"></label>
+          <label class="ctrl" for="rt-ret"><span>예금·투자 수익률(연) <output id="rt-ret-out"></output></span><input type="range" id="rt-ret" min="0" max="7" step="0.5" value="3"></label>
         </div>
       </div>
       <div class="sim-readout lab-read">
@@ -344,15 +342,15 @@
         <div class="seg" id="pa-real"><button data-value="nom" class="on">그 해의 돈</button><button data-value="real">오늘 돈(물가 2%)</button></div>
       </div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pa-cv"></canvas><span class="hint">아래 손잡이를 끌어 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="pa-cv" role="img" aria-label="30년 순자산 경로 비교"></canvas><span class="hint">아래 손잡이를 끌어 해를 고른다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="pa-on-jeonse" checked><i class="sw" id="pa-sw-jeonse"></i> 전세 계속</label>
           <label class="check"><input type="checkbox" id="pa-on-rent" checked><i class="sw" id="pa-sw-rent"></i> 월세로</label>
           <label class="check"><input type="checkbox" id="pa-on-buy" checked><i class="sw" id="pa-sw-buy"></i> 지금 매수</label>
           <label class="check"><input type="checkbox" id="pa-on-later" checked><i class="sw" id="pa-sw-later"></i> <span id="pa-later-name">N년 뒤 매수</span></label>
           <label class="check"><input type="checkbox" id="pa-on-sub" checked><i class="sw" id="pa-sw-sub"></i> 청약 당첨 가정</label>
-          <label class="ctrl"><span>몇 년 뒤 매수 <output id="pa-n-out"></output></span><input type="range" id="pa-n" min="1" max="10" step="1" value="2"></label>
-          <label class="ctrl"><span>청약 당첨 가정 해 <output id="pa-w-out"></output></span><input type="range" id="pa-w" min="1" max="10" step="1" value="2"></label>
+          <label class="ctrl" for="pa-n"><span>몇 년 뒤 매수 <output id="pa-n-out"></output></span><input type="range" id="pa-n" min="1" max="10" step="1" value="2"></label>
+          <label class="ctrl" for="pa-w"><span>청약 당첨 가정 해 <output id="pa-w-out"></output></span><input type="range" id="pa-w" min="1" max="10" step="1" value="2"></label>
           <div class="lab-row"><span class="cap">주담대 금리</span><div class="seg" id="pa-fix"><button data-value="fixed" class="on">주기형(5년)</button><button data-value="var">변동(매년)</button></div></div>
         </div>
       </div>
@@ -383,7 +381,7 @@
         <div class="seg" id="co-path"><button data-value="jeonse">전세 계속</button><button data-value="rent">월세로</button><button data-value="buy" class="on">지금 매수</button><button data-value="later">N년 뒤 매수</button><button data-value="sub">청약 당첨</button></div>
       </div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="co-cv"></canvas><span class="hint">막대를 누르면 그 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="co-cv" role="img" aria-label="연도별 주거비"></canvas><span class="hint">막대를 누르면 그 해를 고른다</span></div>
       </div>
       <div class="sim-readout lab-read">
         <div class="stat"><span class="k">1년째 월 주거비</span><span class="v" id="co-o-m1">—</span></div>
@@ -404,11 +402,11 @@
     <div class="sim" id="sim-dp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보증금 위험: 집값이 빠지면 얼마가 돌아오나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dp-cv"></canvas><span class="hint">손잡이를 끌어 집값 하락률을 고른다</span></div>
+        <div class="sim-view"><canvas id="dp-cv" role="img" aria-label="보증금 위험: 집값이 빠지면 얼마가 돌아오나"></canvas><span class="hint">손잡이를 끌어 집값 하락률을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지금 사는 집 시세 <output id="dp-hp-out"></output></span><input type="range" id="dp-hp" min="5000" max="500000" step="500" value="62000"></label>
-          <label class="ctrl"><span>선순위 채권(근저당 등) <output id="dp-sr-out"></output></span><input type="range" id="dp-sr" min="0" max="100000" step="500" value="0"></label>
-          <label class="ctrl"><span>낙찰가율 <output id="dp-ar-out"></output></span><input type="range" id="dp-ar" min="50" max="100" step="1" value="80"></label>
+          <label class="ctrl" for="dp-hp"><span>지금 사는 집 시세 <output id="dp-hp-out"></output></span><input type="range" id="dp-hp" min="5000" max="500000" step="500" value="62000"></label>
+          <label class="ctrl" for="dp-sr"><span>선순위 채권(근저당 등) <output id="dp-sr-out"></output></span><input type="range" id="dp-sr" min="0" max="100000" step="500" value="0"></label>
+          <label class="ctrl" for="dp-ar"><span>낙찰가율 <output id="dp-ar-out"></output></span><input type="range" id="dp-ar" min="50" max="100" step="1" value="80"></label>
         </div>
       </div>
       <div class="sim-readout lab-read">
@@ -434,10 +432,10 @@
         <div class="seg" id="mc-path"><button data-value="jeonse">전세 계속</button><button data-value="rent">월세로</button><button data-value="buy" class="on">지금 매수</button><button data-value="later">N년 뒤 매수</button><button data-value="sub">청약 당첨</button></div>
       </div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="몬테카를로: 300번 돌린 순자산의 분포"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 변동성(연) <output id="mc-sp-out"></output></span><input type="range" id="mc-sp" min="0" max="15" step="0.5" value="6"></label>
-          <label class="ctrl"><span>금리 변동성(연) <output id="mc-sr-out"></output></span><input type="range" id="mc-sr" min="0" max="1.5" step="0.1" value="0.6"></label>
+          <label class="ctrl" for="mc-sp"><span>집값 변동성(연) <output id="mc-sp-out"></output></span><input type="range" id="mc-sp" min="0" max="15" step="0.5" value="6"></label>
+          <label class="ctrl" for="mc-sr"><span>금리 변동성(연) <output id="mc-sr-out"></output></span><input type="range" id="mc-sr" min="0" max="1.5" step="0.1" value="0.6"></label>
           <div class="btn-row"><button class="btn primary" id="mc-go">다른 300개 뽑기</button><button class="btn" id="mc-re">처음 300개</button></div>
         </div>
       </div>
@@ -477,9 +475,9 @@
         <div class="seg" id="bk-path"><button data-value="jeonse">전세 계속</button><button data-value="rent">월세로</button><button data-value="buy" class="on">지금 매수</button><button data-value="later">N년 뒤 매수</button><button data-value="sub">청약 당첨</button></div>
       </div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bk-cv"></canvas><span class="hint">점을 끌어 조건을 고른다</span></div>
+        <div class="sim-view"><canvas id="bk-cv" role="img" aria-label="스트레스 지도: 금리 급등 × 집값 하락 × 소득 감소"></canvas><span class="hint">점을 끌어 조건을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>소득 감소(1~3년째) <output id="bk-inc-out"></output></span><input type="range" id="bk-inc" min="0" max="100" step="10" value="0"></label>
+          <label class="ctrl" for="bk-inc"><span>소득 감소(1~3년째) <output id="bk-inc-out"></output></span><input type="range" id="bk-inc" min="0" max="100" step="10" value="0"></label>
           <div class="legend" style="padding:0">
             <span><i style="background:var(--ok);height:10px;opacity:.5"></i>버틴다</span>
             <span><i style="background:var(--warn);height:10px;opacity:.7"></i>상환 부담</span>

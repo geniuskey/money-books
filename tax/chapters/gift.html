@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -147,11 +145,11 @@
     <div class="sim" id="sim-grp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공제는 그룹에 하나: 공제 소진 막대</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="grp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="grp-cv" role="img" aria-label="공제는 그룹에 하나: 공제 소진 막대"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>아버지가 주는 돈 <output id="grp-d-out"></output></span><input type="range" id="grp-d" min="0" max="3" step="0.05" value="1"></label>
-          <label class="ctrl"><span>어머니가 주는 돈 <output id="grp-m-out"></output></span><input type="range" id="grp-m" min="0" max="3" step="0.05" value="1"></label>
-          <label class="ctrl"><span>할머니가 주는 돈 <output id="grp-g-out"></output></span><input type="range" id="grp-g" min="0" max="2" step="0.05" value="0"></label>
+          <label class="ctrl" for="grp-d"><span>아버지가 주는 돈 <output id="grp-d-out"></output></span><input type="range" id="grp-d" min="0" max="3" step="0.05" value="1"></label>
+          <label class="ctrl" for="grp-m"><span>어머니가 주는 돈 <output id="grp-m-out"></output></span><input type="range" id="grp-m" min="0" max="3" step="0.05" value="1"></label>
+          <label class="ctrl" for="grp-g"><span>할머니가 주는 돈 <output id="grp-g-out"></output></span><input type="range" id="grp-g" min="0" max="2" step="0.05" value="0"></label>
           <label class="check"><input type="checkbox" id="grp-mar" checked> 혼인·출산 공제 요건을 채운다</label>
         </div>
       </div>
@@ -191,10 +189,10 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3><span data-t="gift.windowYears" data-f="num"></span>년 타임라인: 합산 창 끌기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tl-cv"></canvas><span class="hint">두 번째 증여를 끈다</span></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="년 타임라인: 합산 창 끌기"></canvas><span class="hint">두 번째 증여를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>첫 증여(2026년) <output id="tl-a-out"></output></span><input type="range" id="tl-a" min="0.1" max="3" step="0.05" value="1"></label>
-          <label class="ctrl"><span>두 번째 증여 <output id="tl-b-out"></output></span><input type="range" id="tl-b" min="0.1" max="3" step="0.05" value="1"></label>
+          <label class="ctrl" for="tl-a"><span>첫 증여(2026년) <output id="tl-a-out"></output></span><input type="range" id="tl-a" min="0.1" max="3" step="0.05" value="1"></label>
+          <label class="ctrl" for="tl-b"><span>두 번째 증여 <output id="tl-b-out"></output></span><input type="range" id="tl-b" min="0.1" max="3" step="0.05" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -224,7 +222,7 @@
     <div class="sim" id="sim-rate">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>증여액별 세율 계단</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rate-cv"></canvas><span class="hint">끌어서 증여액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="rate-cv" role="img" aria-label="증여액별 세율 계단"></canvas><span class="hint">끌어서 증여액을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="rate-rel"><button data-value="parentToAdult" class="on">성년 자녀</button><button data-value="parentToMinor">미성년 자녀</button><button data-value="spouse">배우자</button><button data-value="relative">기타친족</button></div>
         </div>
@@ -249,10 +247,10 @@
     <div class="sim" id="sim-file">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>신고할 때와 하지 않았다가 적발될 때</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="file-cv"></canvas></div>
+        <div class="sim-view"><canvas id="file-cv" role="img" aria-label="신고할 때와 하지 않았다가 적발될 때"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>성년 자녀가 받은 돈 <output id="file-v-out"></output></span><input type="range" id="file-v" min="0.5" max="10" step="0.1" value="2"></label>
-          <label class="ctrl"><span>적발까지 걸린 기간 <output id="file-m-out"></output></span><input type="range" id="file-m" min="1" max="60" step="1" value="24"></label>
+          <label class="ctrl" for="file-v"><span>성년 자녀가 받은 돈 <output id="file-v-out"></output></span><input type="range" id="file-v" min="0.5" max="10" step="0.1" value="2"></label>
+          <label class="ctrl" for="file-m"><span>적발까지 걸린 기간 <output id="file-m-out"></output></span><input type="range" id="file-m" min="1" max="60" step="1" value="24"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -277,9 +275,9 @@
     <div class="sim" id="sim-kid">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>0세·10세·20세에 나눠 주기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="kid-cv"></canvas></div>
+        <div class="sim-view"><canvas id="kid-cv" role="img" aria-label="0세·10세·20세에 나눠 주기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>자녀에게 줄 총액 <output id="kid-t-out"></output></span><input type="range" id="kid-t" min="0.2" max="5" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="kid-t"><span>자녀에게 줄 총액 <output id="kid-t-out"></output></span><input type="range" id="kid-t" min="0.2" max="5" step="0.1" value="1.5"></label>
           <label class="check"><input type="checkbox" id="kid-0" checked> 0세(출생 직후)</label>
           <label class="check"><input type="checkbox" id="kid-10" checked> 10세</label>
           <label class="check"><input type="checkbox" id="kid-20" checked> 20세</label>

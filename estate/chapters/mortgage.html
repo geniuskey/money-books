@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -130,13 +128,13 @@
     <div class="sim" id="sim-lim">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 한도의 경주: 가장 짧은 막대가 한도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lim-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lim-cv" role="img" aria-label="세 한도의 경주: 가장 짧은 막대가 한도"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="lim-reg"><button data-value="B" class="on">수도권 비규제(B시)</button><button data-value="A">서울 규제지역</button><button data-value="D">지방 비규제</button></div>
-          <label class="ctrl"><span>집값 <output id="lim-p-out"></output></span><input type="range" id="lim-p" min="1" max="50" step="0.1" value="6.2"></label>
-          <label class="ctrl"><span>부부 연소득 <output id="lim-i-out"></output></span><input type="range" id="lim-i" min="3000" max="20000" step="100" value="9200"></label>
-          <label class="ctrl"><span>주담대 금리 <output id="lim-r-out"></output></span><input type="range" id="lim-r" min="2.5" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>다른 빚의 연 원리금 <output id="lim-o-out"></output></span><input type="range" id="lim-o" min="0" max="2400" step="50" value="0"></label>
+          <label class="ctrl" for="lim-p"><span>집값 <output id="lim-p-out"></output></span><input type="range" id="lim-p" min="1" max="50" step="0.1" value="6.2"></label>
+          <label class="ctrl" for="lim-i"><span>부부 연소득 <output id="lim-i-out"></output></span><input type="range" id="lim-i" min="3000" max="20000" step="100" value="9200"></label>
+          <label class="ctrl" for="lim-r"><span>주담대 금리 <output id="lim-r-out"></output></span><input type="range" id="lim-r" min="2.5" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="lim-o"><span>다른 빚의 연 원리금 <output id="lim-o-out"></output></span><input type="range" id="lim-o" min="0" max="2400" step="50" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -159,10 +157,10 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가산 금리가 한도를 깎는 폭</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">아래 손잡이를 끌어 실제 금리를 고른다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="가산 금리가 한도를 깎는 폭"></canvas><span class="hint">아래 손잡이를 끌어 실제 금리를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="st-s"><button data-value="0">가산 0</button><button data-value="0.75">0.75%p</button><button data-value="1.5">1.5%p</button><button data-value="3" class="on">3.0%p</button></div>
-          <label class="ctrl"><span>연소득 <output id="st-i-out"></output></span><input type="range" id="st-i" min="4000" max="16000" step="100" value="9200"></label>
+          <label class="ctrl" for="st-i"><span>연소득 <output id="st-i-out"></output></span><input type="range" id="st-i" min="4000" max="16000" step="100" value="9200"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -190,10 +188,10 @@
     <div class="sim" id="sim-af">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 상승과 지불 가능 집값의 무너짐</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="af-cv"></canvas><span class="hint">손잡이를 끌거나 재생한다</span></div>
+        <div class="sim-view"><canvas id="af-cv" role="img" aria-label="금리 상승과 지불 가능 집값의 무너짐"></canvas><span class="hint">손잡이를 끌거나 재생한다</span></div>
         <div class="sim-controls">
           <div class="seg" id="af-reg"><button data-value="B" class="on">수도권 비규제(LTV 70%)</button><button data-value="A">서울 규제지역(LTV 40%)</button></div>
-          <label class="ctrl"><span>내 돈(집값에 넣는 돈) <output id="af-e-out"></output></span><input type="range" id="af-e" min="1" max="45" step="0.1" value="2.4"></label>
+          <label class="ctrl" for="af-e"><span>내 돈(집값에 넣는 돈) <output id="af-e-out"></output></span><input type="range" id="af-e" min="1" max="45" step="0.1" value="2.4"></label>
           <label class="check"><input type="checkbox" id="af-st" checked> 스트레스 가산 3.0%p</label>
           <div class="btn-row"><button class="btn primary" id="af-go">금리 상승 재생</button><button class="btn" id="af-re">4%로</button></div>
         </div>
@@ -225,11 +223,11 @@
     <div class="sim" id="sim-pay">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>30년의 달력: 매달 내는 돈의 이자와 원금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pay-cv"></canvas><span class="hint">손잡이를 끌어 달을 고른다</span></div>
+        <div class="sim-view"><canvas id="pay-cv" role="img" aria-label="30년의 달력: 매달 내는 돈의 이자와 원금"></canvas><span class="hint">손잡이를 끌어 달을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="pay-m"><button data-value="level" class="on">원리금균등</button><button data-value="principal">원금균등</button><button data-value="grace">거치 3년</button><button data-value="bullet">만기일시</button></div>
-          <label class="ctrl"><span>대출 원금 <output id="pay-p-out"></output></span><input type="range" id="pay-p" min="1" max="6" step="0.1" value="3.8"></label>
-          <label class="ctrl"><span>금리 <output id="pay-r-out"></output></span><input type="range" id="pay-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="pay-p"><span>대출 원금 <output id="pay-p-out"></output></span><input type="range" id="pay-p" min="1" max="6" step="0.1" value="3.8"></label>
+          <label class="ctrl" for="pay-r"><span>금리 <output id="pay-r-out"></output></span><input type="range" id="pay-r" min="2" max="8" step="0.25" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -238,7 +236,7 @@
         <div class="stat"><span class="k">첫 달 상환액</span><span class="v" id="pay-o-f">—</span></div>
         <div class="stat"><span class="k">30년 총이자</span><span class="v" id="pay-o-t">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 원리금균등(3억 8,000만원, 4%)에서 손잡이를 첫 달에 둔다. 181만원 중 127만원이 이자다. 손잡이를 끌어 이자와 원금의 몫이 뒤바뀌는 달(약 13년 차)을 찾는다. ② 원금균등을 고른다. 첫 달 232만원으로 51만원 더 무겁지만 30년 총이자가 2억 7,310만원에서 2억 2,863만원으로 약 4,400만원 준다. 원금을 빨리 줄일수록 이자가 덜 붙는다. ③ 만기일시를 고른다. 매달 127만원만 내다 마지막 달에 3억 8,000만원을 한꺼번에 갚아야 하고, 총이자는 4억 5,600만원이다. 금리를 8%로 올리면 원리금균등의 이자가 원금보다 커진다. (엔진 RE.payment, 금리는 30년 고정으로 가정했다.)</div>
+      <div class="sim-note">해볼 것: ① 원리금균등(3억 8,000만원, 4%)에서 손잡이를 첫 달에 둔다. 181만원 중 127만원이 이자다. 손잡이를 끌어 이자와 원금의 몫이 뒤바뀌는 달(약 13년 차)을 찾는다. ② 원금균등을 고른다. 첫 달 232만원으로 51만원 더 무겁지만 30년 총이자가 2억 7,310만원에서 2억 2,863만원으로 약 4,400만원 준다. 원금을 빨리 줄일수록 이자가 덜 붙는다. ③ 만기일시를 고른다. 매달 127만원만 내다 마지막 달에 3억 8,000만원을 한꺼번에 갚아야 하고, 총이자는 4억 5,600만원이다. 원리금균등도 금리가 약 5.3%를 넘으면 총이자가 원금보다 커진다. (엔진 RE.payment, 금리는 30년 고정으로 가정했다.)</div>
     </div>
 
     <p>원리금균등은 매달 같은 돈이 나가 가계부를 짜기 쉽고, 원금균등은 초반이 무겁지만 총이자가 적다. DSR 계산에서는 첫해 원리금을 쓰므로 원금균등을 고르면 같은 소득에서 한도가 작아진다. 거치와 만기일시는 초반 부담을 줄여 주는 대신 원금이 줄지 않아 총이자가 커지고, 거치가 끝나는 순간 월 상환액이 뛴다. 이 갑작스러운 증가를 <span class="term">상환 절벽</span>이라 부르기도 한다. 거치 3년을 고르면 3년 차 끝에서 막대가 127만원에서 192만원으로 뛰는 모습이 보인다. 상환 방식의 기초는 MoneyBook <a href="/money/chapters/loan.html">대출 상환의 구조</a>에 더 자세히 있다.</p>
@@ -252,7 +250,7 @@
     <div class="sim" id="sim-path">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리의 길을 그리면: 변동·혼합·주기형·고정</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="path-cv"></canvas><span class="hint">점선 위의 점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="path-cv" role="img" aria-label="금리의 길을 그리면: 변동·혼합·주기형·고정"></canvas><span class="hint">점선 위의 점을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="path-up">금리 상승 길</button><button class="btn" id="path-down">금리 하락 길</button><button class="btn" id="path-flat">제자리</button></div>
         </div>
@@ -263,7 +261,7 @@
         <div class="stat"><span class="k">주기형(5년)</span><span class="v" id="path-o-2">—</span></div>
         <div class="stat"><span class="k">순수 고정</span><span class="v" id="path-o-3">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① '금리 상승 길'을 누른다. 변동금리의 이자가 가장 많고, 처음에 비싸게 고정한 상품이 이긴다. ② '금리 하락 길'을 누른다. 이번에는 변동금리가 가장 싸고, 고정금리는 비싸게 고정한 값을 10년 내내 낸다. ③ 점을 끌어 처음 5년은 오르고 뒤 5년은 내리는 길을 만든다. 혼합형이 앞의 상승을 피하고 뒤의 하락을 누리는 길이 된다. 어느 상품이 유리한지는 길을 미리 알아야 정할 수 있는데, 그 길은 아무도 모른다. (3억 8,000만원, 30년 원리금균등, 금리가 바뀔 때마다 남은 원금과 기간으로 다시 계산한다. 가산금리는 변동 +1.0%p, 혼합 +1.4%p, 주기형 +1.3%p, 순수 고정 +1.8%p로 둔 교육용 가정이고, 시장 금리의 길은 교육용 가상 데이터다.)</div>
+      <div class="sim-note">해볼 것: ① '금리 상승 길'을 누른다. 변동금리의 이자가 가장 많고, 처음에 비싸게 고정한 상품이 이긴다. ② '금리 하락 길'을 누른다. 이번에는 변동금리가 가장 싸고, 고정금리는 비싸게 고정한 값을 10년 내내 낸다. ③ 점을 끌어 처음 5년은 오르고 뒤 5년은 내리는 길을 만든다. 혼합형은 앞의 상승을 피하고 뒤의 하락을 누리지만, 순수 고정을 이기려면 뒤의 하락이 가팔라야 한다. 완만하게 오르내리면 여전히 순수 고정이 싸다. 어느 상품이 유리한지는 길을 미리 알아야 정할 수 있는데, 그 길은 아무도 모른다. (3억 8,000만원, 30년 원리금균등, 금리가 바뀔 때마다 남은 원금과 기간으로 다시 계산한다. 가산금리는 변동 +1.0%p, 혼합 +1.4%p, 주기형 +1.3%p, 순수 고정 +1.8%p로 둔 교육용 가정이고, 시장 금리의 길은 교육용 가상 데이터다.)</div>
     </div>
 
     <p>네 상품의 차이는 '누가 금리 위험을 지느냐'와 '그 값으로 얼마를 내느냐'의 차이다. 변동금리는 위험을 대출자가 지는 대신 처음 금리가 낮다. 순수 고정금리는 위험을 은행이 지는 대신 처음부터 웃돈을 낸다. 혼합형과 주기형은 그 사이에서 고정 기간만큼만 위험을 넘긴다. 금리 경로를 맞히려고 하기보다 '금리가 3%p 올라도 우리 가계가 원리금을 낼 수 있는가'를 기준으로 고르는 편이 안전하다. 그 질문이 곧 스트레스 DSR이 묻는 것이다. 월 상환액이 소득에서 차지하는 몫이 크고 다른 완충(비상금, 맞벌이)이 작을수록 고정 쪽이 맞고, 몇 년 안에 갈아타거나 크게 갚을 계획이 있으면 변동 쪽이 맞을 수 있다.</p>
@@ -281,11 +279,11 @@
     <div class="sim" id="sim-pre">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지금 갚을까, 수수료가 없어질 때까지 기다릴까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pre-cv"></canvas><span class="hint">손잡이를 끌어 갚는 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="pre-cv" role="img" aria-label="지금 갚을까, 수수료가 없어질 때까지 기다릴까"></canvas><span class="hint">손잡이를 끌어 갚는 시점을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>미리 갚을 돈 <output id="pre-a-out"></output></span><input type="range" id="pre-a" min="1000" max="20000" step="500" value="5000"></label>
-          <label class="ctrl"><span>수수료율 <output id="pre-f-out"></output></span><input type="range" id="pre-f" min="0.3" max="1.5" step="0.05" value="0.65"></label>
-          <label class="ctrl"><span>대출 금리 <output id="pre-r-out"></output></span><input type="range" id="pre-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="pre-a"><span>미리 갚을 돈 <output id="pre-a-out"></output></span><input type="range" id="pre-a" min="1000" max="20000" step="500" value="5000"></label>
+          <label class="ctrl" for="pre-f"><span>수수료율 <output id="pre-f-out"></output></span><input type="range" id="pre-f" min="0.3" max="1.5" step="0.05" value="0.65"></label>
+          <label class="ctrl" for="pre-r"><span>대출 금리 <output id="pre-r-out"></output></span><input type="range" id="pre-r" min="2" max="8" step="0.25" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -373,10 +371,10 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네 주담대 종합: 한도, 필요한 대출, 월 상환</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">손잡이를 끌어 금리를 고른다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="하늘네 주담대 종합: 한도, 필요한 대출, 월 상환"></canvas><span class="hint">손잡이를 끌어 금리를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="case-a"><button data-value="A">서울 A구</button><button data-value="B" class="on">경기 B시</button><button data-value="E">경기 E시</button></div>
-          <label class="ctrl"><span>넣을 내 돈 <output id="case-e-out"></output></span><input type="range" id="case-e" min="1" max="14" step="0.1" value="2.4"></label>
+          <label class="ctrl" for="case-e"><span>넣을 내 돈 <output id="case-e-out"></output></span><input type="range" id="case-e" min="1" max="14" step="0.1" value="2.4"></label>
           <div class="seg" id="case-m"><button data-value="level" class="on">원리금균등</button><button data-value="principal">원금균등</button></div>
           <label class="check"><input type="checkbox" id="case-f" checked> 생애최초(규제지역 LTV 70%)</label>
         </div>
@@ -387,10 +385,10 @@
         <div class="stat"><span class="k">첫 달 상환액</span><span class="v" id="case-o-p">—</span></div>
         <div class="stat"><span class="k">월 실수령 대비 · 실제 DSR</span><span class="v" id="case-o-d">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(B시 6억 2,000만원, 내 돈 2억 4,000만원, 금리 4%)에서 필요한 대출 3억 8,000만원은 한도 4억 3,400만원(LTV가 구속) 안에 들어온다. 첫 달 181만원, 월 실수령 650만원의 28%다. ② 손잡이를 6%로 끈다. DSR 한도가 3억 8,113만원으로 내려와 필요한 대출에 거의 닿고, 월 상환은 228만원이 된다. 그 너머로 가면 한도가 모자라 빨간 영역이 된다. ③ 서울 A구를 고른다. 17억원은 시가 15억원 초과 구간이라 주담대 상한이 4억원이다. 생애최초 LTV 70%(11억 9,000만원)도, DSR 한도(4% 기준 약 4억 6,094만원)도 아닌 금액 상한 4억원이 한도를 정해, 내 돈이 13억원 필요하다. 내 돈 2억 4,000만원이면 한도가 10억 6,000만원 모자란다. 금리를 6% 가까이 올리면 DSR 한도(약 3억 8,113만원)가 상한보다 짧아진다. (연소득 9,200만원, 30년, 은행 DSR 40%, 수도권 스트레스 3.0%p, 주담대 상한은 시가 15억원 이하 6억·25억원 이하 4억·그 위 2억원. 전세대출은 이사하며 보증금으로 갚는다고 보아 DSR에 넣지 않았다. 거래 비용과 비상금은 내 돈과 따로 둔다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(B시 6억 2,000만원, 내 돈 2억 4,000만원, 금리 4%)에서 필요한 대출 3억 8,000만원은 한도 4억 3,400만원(LTV가 구속) 안에 들어온다. 첫 달 181만원, 월 실수령 650만원의 28%다. ② 손잡이를 6%로 끈다. DSR 한도가 3억 8,113만원으로 내려와 필요한 대출에 거의 닿고, 월 상환은 228만원이 된다. 그 너머로 가면 한도가 모자라 빨간 영역이 된다. ③ 서울 A구를 고른다. 17억원은 시가 15억원 초과 구간이라 주담대 상한이 4억원이다. 생애최초 LTV 70%(11억 9,000만원)도, DSR 한도(4% 기준 약 4억 6,094만원)도 아닌 금액 상한 4억원이 한도를 정해, 내 돈이 13억원 필요하다. 내 돈 2억 4,000만원이면 한도가 10억 6,000만원 모자란다. 금리를 5.5%로 올리면 DSR 한도(약 3억 9,883만원)가 상한보다 작아진다. (연소득 9,200만원, 30년, 은행 DSR 40%, 수도권 스트레스 3.0%p, 주담대 상한은 시가 15억원 이하 6억·25억원 이하 4억·그 위 2억원. 전세대출은 이사하며 보증금으로 갚는다고 보아 DSR에 넣지 않았다. 거래 비용과 비상금은 내 돈과 따로 둔다.)</div>
     </div>
 
-    <p>하늘네의 계산서에서 보이는 것은 두 가지다. 첫째, B시라면 지금 금리에서 대출 한도는 문제가 아니다. 한도를 정하는 것은 집값(LTV)이고, 필요한 대출은 그보다 5,000만원 넘게 작다. 둘째, 문제는 한도가 아니라 매달 내는 돈이다. 금리가 4%에서 6%로 오르면 월 상환이 47만원 늘고, DSR 한도도 필요한 대출에 바짝 붙는다. 같은 대출이 금리에 따라 '여유 있는 빚'에서 '아슬아슬한 빚'으로 바뀐다. 이 차이를 고정금리로 사 둘지, 변동금리의 낮은 첫 금리를 택할지가 하늘네가 은행에서 정해야 할 일이다.</p>
+    <p>하늘네의 계산서에서 보이는 것은 두 가지다. 첫째, B시라면 지금 금리에서 대출 한도는 문제가 아니다. 한도를 정하는 것은 집값(LTV)이고, 필요한 대출은 그보다 5,000만원 넘게 작다. 둘째, 문제는 한도가 아니라 매달 내는 돈이다. 금리가 4%에서 6%로 오르면 월 상환이 약 46만원 늘고, DSR 한도도 필요한 대출에 바짝 붙는다. 같은 대출이 금리에 따라 '여유 있는 빚'에서 '아슬아슬한 빚'으로 바뀐다. 이 차이를 고정금리로 사 둘지, 변동금리의 낮은 첫 금리를 택할지가 하늘네가 은행에서 정해야 할 일이다.</p>
   </section>
 
   <section id="case">

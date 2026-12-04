@@ -10,7 +10,7 @@
    - 불러오기: TX.ready(fn)  fn(D)는 세법 값이 준비되면 실행된다. D = TX.D (JSON 그대로)
                node: const TX = require("./js/tax.js"); TX.use(JSON.parse(fs.readFileSync("data/tax-2026.json")))
    - 본문 채우기: <span data-t="경로" data-f="형식"></span>  (TX.fill 이 자동 실행)
-               형식: won(기본, "1억 2,346만원"), wonfull("1,234,567원"), man("300만원"), pct("15%"), pct1, num, raw
+               형식: won(기본, "1억 2,346만원"), wonfull("1,234,567원"), man("300만원"), pct("15%"), pct1, pct3("3.595%"), num, raw
                <a data-src="키"></a> → D.refs[키]의 법령·조문 이름과 링크
    - 기본: TX.progressive(표, 과세표준) → {tax, rate, steps}, TX.local(소득세), TX.v("경로")
    - 직장인: TX.payroll, TX.earnedDeduction, TX.earnedCredit, TX.personalDeduction, TX.cardDeduction, TX.housingDeduction, TX.yearEnd
@@ -93,6 +93,7 @@
     man: (x) => (isFinite(x) ? (Math.round(x / 1e4 * 10) / 10).toLocaleString("ko-KR") + "만원" : "—"),
     pct: (x) => (isFinite(x) ? +(x * 100).toFixed(2) + "%" : "—"),
     pct1: (x) => (isFinite(x) ? (x * 100).toFixed(1) + "%" : "—"),
+    pct3: (x) => (isFinite(x) ? +(x * 100).toFixed(3) + "%" : "—"),   // 3.595%, 0.022%처럼 소수 셋째 자리까지
     num: (x) => (isFinite(x) ? Number(x).toLocaleString("ko-KR") : "—"),
     raw: (x) => (x == null ? "" : String(x)),
   };

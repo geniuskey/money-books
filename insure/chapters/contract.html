@@ -48,8 +48,6 @@
   .pp-exp { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 14.5px; line-height: 1.55; min-height: 6.5em; }
   .pp-exp b:first-child { display: block; margin-bottom: 2px; color: var(--accent); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -259,7 +257,7 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>진단일을 끌어 보는 면책·감액 기간</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tl-cv"></canvas><span class="hint" style="top:8px;bottom:auto">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="진단일을 끌어 보는 면책·감액 기간"></canvas><span class="hint" style="top:8px;bottom:auto">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="tl-kind"><button data-value="cancer" class="on">일반암 3,000만</button><button data-value="minor">유사암 300만</button><button data-value="cardio">뇌·심장 1,000만</button></div>
           <label class="check"><input type="checkbox" id="tl-red" checked> 1년 이내 50% 감액 조항</label>
@@ -291,7 +289,7 @@
     <div class="sim" id="sim-df">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>이 경우 보험금이 나올까: 정의 따라가기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="df-cv"></canvas></div>
+        <div class="sim-view"><canvas id="df-cv" role="img" aria-label="이 경우 보험금이 나올까: 정의 따라가기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="df-case"><button data-value="0" class="on">조직검사 확정</button><button data-value="1">CT 의심 소견</button><button data-value="2">내시경 용종 절제</button><button data-value="3">신경차단 주사</button><button data-value="4">응급실 8시간</button><button data-value="5">3일 입원</button></div>
         </div>
@@ -336,10 +334,10 @@
     <div class="sim" id="sim-ud">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지금 되돌리면 얼마를 돌려받나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ud-cv"></canvas><span class="hint" style="top:8px;bottom:auto">세로선을 끌어 날짜를 고른다</span></div>
+        <div class="sim-view"><canvas id="ud-cv" role="img" aria-label="지금 되돌리면 얼마를 돌려받나"></canvas><span class="hint" style="top:8px;bottom:auto">세로선을 끌어 날짜를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>청약 후 지난 날 <output id="ud-d-out"></output></span><input type="range" id="ud-d" min="0" max="100" step="0.5" value="7.5"></label>
-          <label class="ctrl"><span>증권 받은 날(청약 후) <output id="ud-r-out"></output></span><input type="range" id="ud-r" min="1" max="25" step="1" value="5"></label>
+          <label class="ctrl" for="ud-d"><span>청약 후 지난 날 <output id="ud-d-out"></output></span><input type="range" id="ud-d" min="0" max="100" step="0.5" value="7.5"></label>
+          <label class="ctrl" for="ud-r"><span>증권 받은 날(청약 후) <output id="ud-r-out"></output></span><input type="range" id="ud-r" min="1" max="25" step="1" value="5"></label>
           <div class="seg" id="ud-why"><button data-value="mind" class="on">단순 변심</button><button data-value="doc">설명·서류 누락</button><button data-value="law">부적합 권유</button></div>
         </div>
       </div>
@@ -373,9 +371,9 @@
     <div class="sim" id="sim-ia">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상령일 전후로 가입하면 얼마나 다른가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ia-cv"></canvas><span class="hint" style="top:8px;bottom:auto">손잡이를 끌어 가입일을 고른다</span></div>
+        <div class="sim-view"><canvas id="ia-cv" role="img" aria-label="상령일 전후로 가입하면 얼마나 다른가"></canvas><span class="hint" style="top:8px;bottom:auto">손잡이를 끌어 가입일을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>생년월일 <output id="ia-b-out"></output></span><input type="range" id="ia-b" min="0" max="729" step="1" value="226"></label>
+          <label class="ctrl" for="ia-b"><span>생년월일 <output id="ia-b-out"></output></span><input type="range" id="ia-b" min="0" max="729" step="1" value="226"></label>
           <div class="seg" id="ia-prod"><button data-value="whole" class="on">종신 1억</button><button data-value="term">정기 1억(60세)</button><button data-value="cancer">암 3,000만(20년)</button></div>
         </div>
       </div>
@@ -442,10 +440,10 @@
     <div class="sim" id="sim-lp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>미납 기간에 따라 계약은 어떻게 되나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lp-cv"></canvas><span class="hint">손잡이를 끌어 미납 기간을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="lp-cv" role="img" aria-label="미납 기간에 따라 계약은 어떻게 되나"></canvas><span class="hint">손잡이를 끌어 미납 기간을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="lp-prod"><button data-value="whole" class="on">종신 1억(표준형)</button><button data-value="cancer">암 3,000만(표준형)</button><button data-value="nh">암 3,000만(무해지)</button></div>
-          <label class="ctrl"><span>미납이 시작된 때 <output id="lp-y-out"></output></span><input type="range" id="lp-y" min="1" max="19" step="1" value="5"></label>
+          <label class="ctrl" for="lp-y"><span>미납이 시작된 때 <output id="lp-y-out"></output></span><input type="range" id="lp-y" min="1" max="19" step="1" value="5"></label>
           <label class="check"><input type="checkbox" id="lp-auto"> 자동대출납입 신청</label>
         </div>
       </div>

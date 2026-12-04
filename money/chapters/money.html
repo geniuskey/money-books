@@ -39,8 +39,6 @@
     figure.diagram svg.fig-n { display: block; max-width: 420px; }
   }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -68,11 +66,11 @@
     <div class="sim" id="sim-barter">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>물물교환 마을: 장이 열리면 몇 명이나 원하는 것을 얻는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bv-cv" role="img" aria-label="물물교환 마을: 장이 열리면 몇 명이나 원하는 것을 얻는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>마을 사람 수 <output id="bv-n-out"></output></span><input type="range" id="bv-n" min="10" max="50" step="2" value="30"></label>
-          <label class="ctrl"><span>물건 종류 <output id="bv-k-out"></output></span><input type="range" id="bv-k" min="2" max="12" step="1" value="8"></label>
-          <label class="ctrl"><span>하루에 만나 보는 사람 <output id="bv-m-out"></output></span><input type="range" id="bv-m" min="1" max="20" step="1" value="8"></label>
+          <label class="ctrl" for="bv-n"><span>마을 사람 수 <output id="bv-n-out"></output></span><input type="range" id="bv-n" min="10" max="50" step="2" value="30"></label>
+          <label class="ctrl" for="bv-k"><span>물건 종류 <output id="bv-k-out"></output></span><input type="range" id="bv-k" min="2" max="12" step="1" value="8"></label>
+          <label class="ctrl" for="bv-m"><span>하루에 만나 보는 사람 <output id="bv-m-out"></output></span><input type="range" id="bv-m" min="1" max="20" step="1" value="8"></label>
           <div class="seg" id="bv-mode"><button data-value="b" class="on">물물교환</button><button data-value="m">화폐</button></div>
           <div class="btn-row"><button class="btn primary" id="bv-go">시장 하루</button><button class="btn" id="bv-ten">10일 돌리기</button><button class="btn" id="bv-re">다시</button></div>
         </div>
@@ -92,9 +90,9 @@
     <div class="sim" id="sim-prices">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>교환비율의 그물 vs 가격표 한 장</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pn-cv"></canvas><span class="hint">점을 가리키거나 누른다</span></div>
+        <div class="sim-view"><canvas id="pn-cv" role="img" aria-label="교환비율의 그물 vs 가격표 한 장"></canvas><span class="hint">점을 가리키거나 누른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>물건 종류 <output id="pn-k-out"></output></span><input type="range" id="pn-k" min="3" max="40" step="1" value="8"></label>
+          <label class="ctrl" for="pn-k"><span>물건 종류 <output id="pn-k-out"></output></span><input type="range" id="pn-k" min="3" max="40" step="1" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -214,10 +212,10 @@
     <div class="sim" id="sim-gold">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금본위의 족쇄: 금이 경제를 못 따라가면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gf-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gf-cv" role="img" aria-label="금본위의 족쇄: 금이 경제를 못 따라가면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>금 공급 증가율 (연) <output id="gf-g-out"></output></span><input type="range" id="gf-g" min="0" max="6" step="0.1" value="1.5"></label>
-          <label class="ctrl"><span>실질 경제 성장률 (연) <output id="gf-y-out"></output></span><input type="range" id="gf-y" min="0" max="6" step="0.1" value="3"></label>
+          <label class="ctrl" for="gf-g"><span>금 공급 증가율 (연) <output id="gf-g-out"></output></span><input type="range" id="gf-g" min="0" max="6" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="gf-y"><span>실질 경제 성장률 (연) <output id="gf-y-out"></output></span><input type="range" id="gf-y" min="0" max="6" step="0.1" value="3"></label>
           <label class="check"><input type="checkbox" id="gf-s"> 15년째에 큰 금광 발견 (금 +40%)</label>
         </div>
       </div>
@@ -237,12 +235,12 @@
   <section id="ledger">
     <h2>대부분의 돈은 장부의 숫자다</h2>
     <p>오늘 한국에서 '돈'이라고 부르는 것 가운데 지폐와 동전은 아주 작은 부분이다. 대부분은 은행 전산 장부에 적힌 <b>예금 잔액</b>이다. 월급날 회사가 월급을 '보낸다'고 하지만 실제로 움직이는 지폐는 한 장도 없다. 회사 계좌의 숫자가 줄고 내 계좌의 숫자가 늘 뿐이다.</p>
-    <p>아래는 한결의 첫 월급날이다. 실수령 2,655,840원이 회사 계좌에서 한결 계좌로 옮겨진다. 회사와 한결이 같은 은행을 쓸 때와 다른 은행을 쓸 때를 바꿔 가며 이체해 본다.</p>
+    <p>아래는 한결의 첫 월급날이다. 실수령 2,655,830원이 회사 계좌에서 한결 계좌로 옮겨진다. 회사와 한결이 같은 은행을 쓸 때와 다른 은행을 쓸 때를 바꿔 가며 이체해 본다.</p>
 
     <div class="sim" id="sim-ledger">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>월급날의 장부: 움직이는 것은 숫자뿐이다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lg-cv" role="img" aria-label="월급날의 장부: 움직이는 것은 숫자뿐이다"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="lg-mode"><button data-value="same" class="on">같은 은행</button><button data-value="diff">다른 은행</button></div>
           <div class="btn-row"><button class="btn primary" id="lg-pay">월급 이체</button><button class="btn" id="lg-cash">현금 10만원 찾기</button><button class="btn" id="lg-re">다시</button></div>
@@ -276,10 +274,10 @@
     <div class="sim" id="sim-chain">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>신용 창조의 연쇄: 300만원이 어디까지 불어나는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cc-cv" role="img" aria-label="신용 창조의 연쇄: 300만원이 어디까지 불어나는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지급준비율 r <output id="cc-r-out"></output></span><input type="range" id="cc-r" min="1" max="50" step="1" value="10"></label>
-          <label class="ctrl"><span>현금으로 빠지는 비율 <output id="cc-c-out"></output></span><input type="range" id="cc-c" min="0" max="40" step="1" value="0"></label>
+          <label class="ctrl" for="cc-r"><span>지급준비율 r <output id="cc-r-out"></output></span><input type="range" id="cc-r" min="1" max="50" step="1" value="10"></label>
+          <label class="ctrl" for="cc-c"><span>현금으로 빠지는 비율 <output id="cc-c-out"></output></span><input type="range" id="cc-c" min="0" max="40" step="1" value="0"></label>
           <div class="btn-row"><button class="btn primary" id="cc-step">한 단계</button><button class="btn" id="cc-auto">자동 재생</button><button class="btn" id="cc-re">다시</button></div>
         </div>
       </div>
@@ -338,9 +336,9 @@
     <div class="sim" id="sim-mult">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>통화승수: 씨앗 돈 1원이 몇 원의 통화량이 되는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mm-cv"></canvas><span class="hint">곡선 위 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="mm-cv" role="img" aria-label="통화승수: 씨앗 돈 1원이 몇 원의 통화량이 되는가"></canvas><span class="hint">곡선 위 점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>현금 보유 비율 c <output id="mm-c-out"></output></span><input type="range" id="mm-c" min="0" max="40" step="1" value="5"></label>
+          <label class="ctrl" for="mm-c"><span>현금 보유 비율 c <output id="mm-c-out"></output></span><input type="range" id="mm-c" min="0" max="40" step="1" value="5"></label>
           <div class="btn-row"><button class="btn sm" id="mm-kr">한국 대략값</button><button class="btn sm" id="mm-cash">현금 사회</button></div>
         </div>
       </div>
@@ -358,7 +356,7 @@
     <div class="sim" id="sim-scale">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한국 통화량의 크기 감각</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">상자를 가리킨다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="한국 통화량의 크기 감각"></canvas><span class="hint">상자를 가리킨다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sc-mode"><button data-value="all" class="on">나라 전체</button><button data-value="per">1인당</button></div>
         </div>
@@ -391,10 +389,10 @@
     <div class="sim" id="sim-run">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>뱅크런: 소문이 은행의 현금을 바닥낸다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="br-cv"></canvas></div>
+        <div class="sim-view"><canvas id="br-cv" role="img" aria-label="뱅크런: 소문이 은행의 현금을 바닥낸다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은행이 쥔 현금 비율 <output id="br-r-out"></output></span><input type="range" id="br-r" min="5" max="60" step="1" value="10"></label>
-          <label class="ctrl"><span>소문 전파력 <output id="br-s-out"></output></span><input type="range" id="br-s" min="0" max="1" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="br-r"><span>은행이 쥔 현금 비율 <output id="br-r-out"></output></span><input type="range" id="br-r" min="5" max="60" step="1" value="10"></label>
+          <label class="ctrl" for="br-s"><span>소문 전파력 <output id="br-s-out"></output></span><input type="range" id="br-s" min="0" max="1" step="0.05" value="0.5"></label>
           <label class="check"><input type="checkbox" id="br-ins"> 예금자 보호 (1인 1억원까지)</label>
           <label class="check"><input type="checkbox" id="br-lolr"> 한국은행 긴급 대출</label>
           <div class="btn-row"><button class="btn primary" id="br-go">소문 퍼뜨리기</button><button class="btn" id="br-re">다시</button></div>
@@ -455,7 +453,7 @@
     <div class="sim" id="sim-rate">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준금리 경로를 그리면 통화량이 따라온다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rp-cv"></canvas><span class="hint">해마다의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="rp-cv" role="img" aria-label="기준금리 경로를 그리면 통화량이 따라온다"></canvas><span class="hint">해마다의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn sm" id="rp-flat">2.5% 동결</button><button class="btn sm" id="rp-cut">인하 사이클</button><button class="btn sm" id="rp-hike">인상 사이클</button></div>
         </div>
@@ -481,11 +479,11 @@
     <div class="sim" id="sim-qty">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>MV = PY: 돈이 물건보다 빨리 늘면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="qt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="qt-cv" role="img" aria-label="MV = PY: 돈이 물건보다 빨리 늘면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>통화량 증가율 M <output id="qt-m-out"></output></span><input type="range" id="qt-m" min="-5" max="80" step="1" value="6"></label>
-          <label class="ctrl"><span>유통속도 변화 V <output id="qt-v-out"></output></span><input type="range" id="qt-v" min="-5" max="5" step="0.5" value="-1"></label>
-          <label class="ctrl"><span>실질 성장률 Y <output id="qt-y-out"></output></span><input type="range" id="qt-y" min="-5" max="8" step="0.5" value="2.5"></label>
+          <label class="ctrl" for="qt-m"><span>통화량 증가율 M <output id="qt-m-out"></output></span><input type="range" id="qt-m" min="-5" max="80" step="1" value="6"></label>
+          <label class="ctrl" for="qt-v"><span>유통속도 변화 V <output id="qt-v-out"></output></span><input type="range" id="qt-v" min="-5" max="5" step="0.5" value="-1"></label>
+          <label class="ctrl" for="qt-y"><span>실질 성장률 Y <output id="qt-y-out"></output></span><input type="range" id="qt-y" min="-5" max="8" step="0.5" value="2.5"></label>
           <div class="btn-row"><button class="btn sm" id="qt-p1">평상시</button><button class="btn sm" id="qt-p2">돈 많이 풀기</button><button class="btn sm" id="qt-p3">초인플레이션</button><button class="btn sm" id="qt-p4">성장이 흡수</button></div>
         </div>
       </div>
@@ -506,8 +504,8 @@
     <h2>한결의 가계부: 월급은 장부의 숫자다</h2>
     <div class="casefile">
       <div class="tag"><b>LEDGER 한결</b><span>한결의 가계부 · 2장</span></div>
-      <h4>회사 통장에서 한결 통장으로 옮겨진 2,655,840원</h4>
-      <p>1월 월급날, 한결의 첫 월급 실수령 <span class="won plus">+2,655,840원</span>이 들어왔다. 지폐는 한 장도 움직이지 않았다. 회사가 거래하는 은행의 장부에서 숫자가 줄고, 한결 은행의 장부에서 숫자가 늘었다. 두 은행이 다르다면 은행끼리는 한국은행에 맡겨 둔 지급준비금으로 차액을 맞췄다.</p>
+      <h4>회사 통장에서 한결 통장으로 옮겨진 2,655,830원</h4>
+      <p>1월 월급날, 한결의 첫 월급 실수령 <span class="won plus">+2,655,830원</span>이 들어왔다. 지폐는 한 장도 움직이지 않았다. 회사가 거래하는 은행의 장부에서 숫자가 줄고, 한결 은행의 장부에서 숫자가 늘었다. 두 은행이 다르다면 은행끼리는 한국은행에 맡겨 둔 지급준비금으로 차액을 맞췄다.</p>
       <p>입사 전부터 있던 통장 잔고 300만원도 다시 보자. 한결에게 이 돈은 '내 돈'이지만, 은행에게는 한결에게 진 빚이다. 수시입출식 통장이니 은행은 지급준비율 7%인 <b>21만원</b>만 남기고 <b>279만원</b>을 다른 사람에게 빌려줄 수 있다. 그 돈이 누군가의 통장에 다시 예금으로 들어가고, 또 빌려 나가기를 끝까지 되풀이하면 한결의 300만원 한 덩이에서 세상의 예금이 이론상 최대 약 <b>4,286만원</b>(300만원 ÷ 0.07)까지 불어날 수 있다. 한결의 잔고는 그동안 1원도 줄지 않는다.</p>
       <div class="clue">
         <div><b>이 장에서 정한 것</b>한결의 돈은 대부분 은행 장부의 숫자이고, 예금은 은행이 한결에게 진 빚이다. 1억원까지는 예금자 보호를 받는다.</div>

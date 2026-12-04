@@ -40,8 +40,6 @@
   .ad-box .big { font-size: 26px; font-weight: 800; color: var(--up); font-family: var(--mono); }
   .ad-box small { color: var(--text-faint); display: block; margin-top: 6px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -116,10 +114,10 @@
     <div class="sim" id="sim-engine">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>백테스트 엔진: 이동평균 교차 규칙</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="en-cv"></canvas></div>
+        <div class="sim-view"><canvas id="en-cv" role="img" aria-label="백테스트 엔진: 이동평균 교차 규칙"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>단기 이동평균 <output id="en-s-out"></output></span><input type="range" id="en-s" min="3" max="60" step="1" value="20"></label>
-          <label class="ctrl"><span>장기 이동평균 <output id="en-l-out"></output></span><input type="range" id="en-l" min="20" max="250" step="5" value="60"></label>
+          <label class="ctrl" for="en-s"><span>단기 이동평균 <output id="en-s-out"></output></span><input type="range" id="en-s" min="3" max="60" step="1" value="20"></label>
+          <label class="ctrl" for="en-l"><span>장기 이동평균 <output id="en-l-out"></output></span><input type="range" id="en-l" min="20" max="250" step="5" value="60"></label>
           <label class="check"><input type="checkbox" id="en-ma" checked> 이동평균선 보기</label>
         </div>
       </div>
@@ -129,7 +127,7 @@
         <div class="stat"><span class="k">최대 낙폭</span><span class="v" id="en-o-mdd">—</span></div>
         <div class="stat"><span class="k">매매 횟수</span><span class="v" id="en-o-tr">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(20일·60일)에서 전략이 지수 보유보다 낫다. 이것만 보면 규칙을 믿고 싶어진다. ② 단기를 5일로 줄이면 매매가 몇 배로 늘고 수익이 줄어든다. ③ 50일·200일로 바꾸면 이번에는 보유보다 못하다. 같은 "골든크로스"인데 숫자 두 개로 결론이 뒤집힌다. (지수를 전부 사거나 전부 파는 규칙, 편도 비용은 수수료+거래세 절반 약 0.115%, 현금 이자 0)</div>
+      <div class="sim-note">해볼 것: ① 기본값(20일·60일)에서 전략이 지수 보유보다 낫다. 이것만 보면 규칙을 믿고 싶어진다. ② 단기를 5일로 줄이면 매매가 35번에서 61번으로 두 배 가까이 늘고 수익이 줄어든다. ③ 50일·200일로 바꾸면 이번에는 보유보다 못하다. 같은 "골든크로스"인데 숫자 두 개로 결론이 뒤집힌다. (지수를 전부 사거나 전부 파는 규칙, 편도 비용은 수수료+거래세 절반 약 0.115%, 현금 이자 0)</div>
     </div>
 
     <p>기본값에서 전략의 연평균 수익은 약 7.1%로, 그냥 들고 있었을 때의 약 5.8%보다 높고 최대 낙폭도 −42%에서 −31%로 얕다. 그런데 단기 5일·장기 20일로 바꾸면 약 2.2%, 50일·200일이면 약 2.2%로 떨어진다. 이 장의 거의 모든 함정은 이 한 장면에서 출발한다. <b>어떤 숫자 조합이 과거에 잘 맞았다는 사실은, 그 조합이 앞으로도 잘 맞는다는 증거가 되기 어렵다.</b></p>
@@ -140,7 +138,7 @@
     <div class="sim" id="sim-step">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하루씩 넘기는 백테스트: 신호는 오늘, 체결은 내일</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="하루씩 넘기는 백테스트: 신호는 오늘, 체결은 내일"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="sp-next">다음 날</button><button class="btn" id="sp-five">5일 넘기기</button></div>
           <div class="btn-row"><button class="btn" id="sp-play">자동 진행</button><button class="btn" id="sp-re">처음으로</button></div>
@@ -217,7 +215,7 @@
     <div class="sim" id="sim-look">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>미래 참조 스위치: 하루를 엿보면 생기는 일</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lk-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lk-cv" role="img" aria-label="미래 참조 스위치: 하루를 엿보면 생기는 일"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>규칙</span>
             <div class="seg" id="lk-rule"><button data-value="ma" class="on">이평 20·60</button><button data-value="brk">20일 신고가</button><button data-value="up">오른 날 사기</button></div>
@@ -247,7 +245,7 @@
     <div class="sim" id="sim-surv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>생존 편향: 살아남은 종목만으로 돌린 백테스트</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas><span class="hint">차트를 끌어 달을 고른다</span></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="생존 편향: 살아남은 종목만으로 돌린 백테스트"></canvas><span class="hint">차트를 끌어 달을 고른다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목 범위</span>
             <div class="seg" id="sv-pool"><button data-value="all" class="on">전체 300종목</button><button data-value="small">소형주만</button></div>
@@ -279,13 +277,13 @@
     <div class="sim" id="sim-cost">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>비용과 슬리피지: 자주 사고팔수록 녹는 곡선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="co-cv"></canvas></div>
+        <div class="sim-view"><canvas id="co-cv" role="img" aria-label="비용과 슬리피지: 자주 사고팔수록 녹는 곡선"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>규칙의 빠르기</span>
             <div class="seg" id="co-rule"><button data-value="5,20" class="on">빠름 5·20</button><button data-value="20,60">보통 20·60</button><button data-value="50,200">느림 50·200</button></div>
           </div>
-          <label class="ctrl"><span>수수료+세금(편도) <output id="co-fee-out"></output></span><input type="range" id="co-fee" min="0" max="0.3" step="0.005" value="0.115"></label>
-          <label class="ctrl"><span>슬리피지(편도) <output id="co-slip-out"></output></span><input type="range" id="co-slip" min="0" max="0.5" step="0.01" value="0.1"></label>
+          <label class="ctrl" for="co-fee"><span>수수료+세금(편도) <output id="co-fee-out"></output></span><input type="range" id="co-fee" min="0" max="0.3" step="0.005" value="0.115"></label>
+          <label class="ctrl" for="co-slip"><span>슬리피지(편도) <output id="co-slip-out"></output></span><input type="range" id="co-slip" min="0" max="0.5" step="0.01" value="0.1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -305,7 +303,7 @@
     <div class="sim" id="sim-liq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>주문이 가격을 민다: 주문 금액과 평균 체결가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lq-cv"></canvas><span class="hint">좌우로 끌어 주문 금액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="lq-cv" role="img" aria-label="주문이 가격을 민다: 주문 금액과 평균 체결가"></canvas><span class="hint">좌우로 끌어 주문 금액을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="lq-stock"><button data-value="big" class="on">대형주(한빛반도체)</button><button data-value="small">소형주(가상)</button></div>
@@ -332,7 +330,7 @@
     <div class="sim" id="sim-regime">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>국면별 성과: 전략 vs 그냥 보유</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rg-cv" role="img" aria-label="국면별 성과: 전략 vs 그냥 보유"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>규칙</span>
             <div class="seg" id="rg-rule"><button data-value="20,60" class="on">이평 20·60</button><button data-value="50,200">이평 50·200</button><button data-value="5,20">이평 5·20</button></div>
@@ -353,7 +351,7 @@
     <div class="sim" id="sim-window">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기간 고르기: 손잡이 두 개로 결론 뒤집기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wn-cv"></canvas><span class="hint">시작·끝 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="wn-cv" role="img" aria-label="기간 고르기: 손잡이 두 개로 결론 뒤집기"></canvas><span class="hint">시작·끝 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="wn-good">전략이 제일 좋아 보이는 기간</button><button class="btn" id="wn-bad">제일 나빠 보이는 기간</button><button class="btn" id="wn-all">10년 전체</button></div>
           <div class="legend"><span><i style="background:var(--accent)"></i>이평 20·60 전략</span><span><i style="background:var(--text-faint)"></i>보유</span></div>
@@ -379,7 +377,7 @@
     <div class="sim" id="sim-grid">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>파라미터 격자: 훈련의 봉우리는 검증에서 어떻게 되나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gd-cv"></canvas><span class="hint">칸을 눌러 조합을 고른다</span></div>
+        <div class="sim-view"><canvas id="gd-cv" role="img" aria-label="파라미터 격자: 훈련의 봉우리는 검증에서 어떻게 되나"></canvas><span class="hint">칸을 눌러 조합을 고른다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>칸 색의 기준</span>
             <div class="seg" id="gd-mode"><button data-value="train" class="on">훈련 샤프</button><button data-value="test">검증 샤프</button><button data-value="smooth">훈련(이웃 평균)</button></div>
@@ -405,7 +403,7 @@
     <div class="sim" id="sim-filter">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>조건 덧붙이기: 훈련 샤프는 오르고, 검증 샤프는</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ft-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ft-cv" role="img" aria-label="조건 덧붙이기: 훈련 샤프는 오르고, 검증 샤프는"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="ft-add">조건 하나 더</button><button class="btn" id="ft-re">처음으로</button></div>
           <div class="legend"><span><i style="background:var(--accent)"></i>훈련 샤프</span><span><i style="background:var(--accent-2)"></i>검증 샤프</span></div>
@@ -431,7 +429,7 @@
     <div class="sim" id="sim-snoop">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>무작위 전략 1,000개: 운의 최대값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sn-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sn-cv" role="img" aria-label="무작위 전략 1,000개: 운의 최대값"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="sn-play">1,000개 시험하기</button><button class="btn" id="sn-re">다시 뽑기</button></div>
           <div class="legend"><span><i style="background:var(--accent)"></i>훈련 기간 샤프</span><span><i style="background:var(--accent-2)"></i>같은 전략의 검증 기간 샤프</span></div>
@@ -456,7 +454,7 @@
     <div class="sim" id="sim-guess">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>진짜 실력 찾기: 여덟 곡선 중 하나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gs-cv"></canvas><span class="hint">진짜라고 생각하는 곡선을 누른다</span></div>
+        <div class="sim-view"><canvas id="gs-cv" role="img" aria-label="진짜 실력 찾기: 여덟 곡선 중 하나"></canvas><span class="hint">진짜라고 생각하는 곡선을 누른다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>데이터 기간</span>
             <div class="seg" id="gs-yrs"><button data-value="3">3년</button><button data-value="10" class="on">10년</button><button data-value="40">40년</button></div>
@@ -485,10 +483,10 @@
     <div class="sim" id="sim-sr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>샤프 비율의 불확실성: 진짜 값과 관측값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sr-cv" role="img" aria-label="샤프 비율의 불확실성: 진짜 값과 관측값"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>진짜 샤프 비율 <output id="sr-t-out"></output></span><input type="range" id="sr-t" min="0" max="1.5" step="0.05" value="0.5"></label>
-          <label class="ctrl"><span>데이터 길이 <output id="sr-y-out"></output></span><input type="range" id="sr-y" min="1" max="40" step="1" value="10"></label>
+          <label class="ctrl" for="sr-t"><span>진짜 샤프 비율 <output id="sr-t-out"></output></span><input type="range" id="sr-t" min="0" max="1.5" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="sr-y"><span>데이터 길이 <output id="sr-y-out"></output></span><input type="range" id="sr-y" min="1" max="40" step="1" value="10"></label>
           <div class="btn-row"><button class="btn" id="sr-re">다시 뽑기</button></div>
         </div>
       </div>
@@ -501,7 +499,7 @@
       <div class="sim-note">해볼 것: ① 진짜 0.5, 10년에서 점(같은 전략을 200번 다른 운으로 잰 관측값)이 얼마나 넓게 퍼지는지 본다. 일부는 0 아래다. ② 기간을 40년으로 늘리면 분포가 좁아진다. ③ 진짜 샤프를 1.0으로 올리면 몇 년이면 0과 구분되는지 본다. (월간 수익률을 정규분포에서 뽑아 잰 관측 샤프, 곡선은 위 근사식)</div>
     </div>
 
-    <p>진짜 샤프 0.5짜리 전략이 "운이 아니다"라고 말하려면(관측값이 표준오차의 두 배를 넘으려면) 대략 \(4(1+SR^2/2)/SR^2 = 4 	imes 1.125 / 0.25 = 18\)년이 필요하다. 지수 자체의 샤프 비율이 0.3~0.5 언저리라는 것을 생각하면, 지수를 이긴다는 전략의 <b>초과</b> 성과는 이보다 훨씬 작아서 수십 년 데이터로도 증명하기 어렵다. 10년 백테스트 하나로 "이 전략은 검증되었다"고 말하는 것은 대개 지나친 말이다.</p>
+    <p>진짜 샤프 0.5짜리 전략이 "운이 아니다"라고 말하려면(관측값이 표준오차의 두 배를 넘으려면) 대략 \(4(1+SR^2/2)/SR^2 = 4 \times 1.125 / 0.25 = 18\)년이 필요하다. 지수 자체의 샤프 비율이 0.3~0.5 언저리라는 것을 생각하면, 지수를 이긴다는 전략의 <b>초과</b> 성과는 이보다 훨씬 작아서 수십 년 데이터로도 증명하기 어렵다. 10년 백테스트 하나로 "이 전략은 검증되었다"고 말하는 것은 대개 지나친 말이다.</p>
     <div class="callout deep">
       <strong>시험한 횟수까지 따지는 샤프: 디플레이티드 샤프</strong>
       데이터 스누핑과 표준오차를 합치면 이런 질문이 된다. "N개를 시험해서 고른 최고 전략의 관측 샤프가 운만으로 나올 수 있는 최고값보다 의미 있게 높은가?" 이 생각을 식으로 만든 것이 <span class="term">디플레이티드 샤프 비율</span><span class="en">(Deflated Sharpe Ratio)</span>이다. 기준선을 0이 아니라 "N개 중 최고가 운으로 나올 기대값(앞 절의 식)"으로 올리고, 데이터 길이와 수익률 분포의 꼬리까지 반영해 그 기준을 넘을 확률을 계산한다. 같은 관측 샤프 1.0이라도 한 번 시험해서 나온 것과 1,000번 시험해서 고른 것은 전혀 다른 증거다.
@@ -540,7 +538,7 @@
     <div class="sim" id="sim-split">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>훈련·검증 경계 끌기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="spl-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="spl-cv" role="img" aria-label="훈련·검증 경계 끌기"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">훈련 1등 조합</span><span class="v" id="spl-o-p">—</span></div>
@@ -559,9 +557,9 @@
     <div class="sim" id="sim-wf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>워크포워드: 창을 밀며 다시 고르기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wf-cv"></canvas></div>
+        <div class="sim-view"><canvas id="wf-cv" role="img" aria-label="워크포워드: 창을 밀며 다시 고르기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>훈련 창 길이 <output id="wf-len-out"></output></span><input type="range" id="wf-len" min="252" max="1008" step="126" value="756"></label>
+          <label class="ctrl" for="wf-len"><span>훈련 창 길이 <output id="wf-len-out"></output></span><input type="range" id="wf-len" min="252" max="1008" step="126" value="756"></label>
           <div class="btn-row"><button class="btn primary" id="wf-play">재생</button><button class="btn" id="wf-end">끝까지</button><button class="btn" id="wf-re">처음으로</button></div>
           <div class="legend"><span><i style="background:var(--accent-2)"></i>워크포워드</span><span><i style="background:var(--accent)"></i>사후 1등(전체 기간)</span><span><i style="background:var(--text-faint)"></i>보유</span></div>
         </div>
@@ -599,7 +597,7 @@
     <div class="sim" id="sim-ad">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>광고 해부: 함정을 하나씩 걷어 내는 폭포</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ad-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ad-cv" role="img" aria-label="광고 해부: 함정을 하나씩 걷어 내는 폭포"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="ad-next">함정 하나 걷어 내기</button><button class="btn" id="ad-re">광고로 돌아가기</button></div>
           <div class="legend"><span><i style="background:var(--up)"></i>남은 연 수익</span><span><i style="background:var(--down)"></i>걷어 낸 몫</span><span><i style="background:var(--text-faint)"></i>시장 동일가중</span></div>

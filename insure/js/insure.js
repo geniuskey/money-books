@@ -142,7 +142,7 @@
   INS.prob = function (kind, age, years, sex = "m", table = "pop") {
     let alive = 1, cum = 0;
     for (let k = 0; k < years && age + k < MAXAGE; k++) {
-      const h = INS.incidence(kind, age + k, sex);
+      const h = kind === "death" ? INS.qx(age + k, sex, table) : INS.incidence(kind, age + k, sex);
       if (kind === "death") { cum += alive * h; alive *= 1 - h; continue; }
       cum += alive * h;
       alive *= (1 - h) * (1 - INS.qx(age + k, sex, table));
@@ -420,14 +420,17 @@
   /* ------------------------------------------------------------ 보험나이 */
   /** 보험나이: 만 나이에서 마지막 생일 뒤 6개월이 지났으면 1살을 더한다. 날짜는 "YYYY-MM-DD" 또는 Date */
   INS.insAge = function (birth, ref) {
-    const b = new Date(birth), r = ref ? new Date(ref) : new Date();
+    // "YYYY-MM-DD"는 현지 날짜로 읽는다(new Date("YYYY-MM-DD")는 UTC 자정이라 시간대에 따라 하루 밀린다).
+    const day = (d) => { if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd); }
+      const x = d ? new Date(d) : new Date(); return new Date(x.getFullYear(), x.getMonth(), x.getDate()); };
+    // n개월 뒤 같은 날. 그 달에 없는 날(8월 31일 + 6개월)은 그 달 마지막 날로 둔다.
+    const addMonths = (d, n) => { const t = new Date(d.getFullYear(), d.getMonth() + n, 1); t.setDate(Math.min(d.getDate(), new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate())); return t; };
+    const b = day(birth), r = day(ref);
     let age = r.getFullYear() - b.getFullYear();
-    const last = new Date(b); last.setFullYear(b.getFullYear() + age);
-    if (last > r) { age--; last.setFullYear(last.getFullYear() - 1); }
-    const half = new Date(last); half.setMonth(half.getMonth() + 6);
-    const next = new Date(last); if (r >= half) next.setFullYear(last.getFullYear() + 1); else next.setTime(half.getTime());
-    if (r >= half) next.setMonth(next.getMonth() + 6);
-    return { full: age, insurance: r >= half ? age + 1 : age, nextChange: next };
+    if (addMonths(b, 12 * age) > r) age--;
+    const last = addMonths(b, 12 * age), half = addMonths(b, 12 * age + 6);
+    const older = r >= half;
+    return { full: age, insurance: older ? age + 1 : age, nextChange: older ? addMonths(b, 12 * age + 18) : half, lastBirthday: last };
   };
 
   /* ------------------------------------------------------------ 케이스: 지우네 상담 노트 */

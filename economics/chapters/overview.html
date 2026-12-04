@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .numboard { display: grid; gap: 1px; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin: 18px 0; }
   @media (max-width: 620px) { .numboard { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numboard .v { font-size: 17px; } .numboard > a { padding: 10px 11px 9px; } }
@@ -167,11 +165,11 @@
     <div class="sim" id="sim-base">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>수준, 전월비, 전년동월비: 같은 자료의 세 얼굴</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="base-cv"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
+        <div class="sim-view"><canvas id="base-cv" role="img" aria-label="수준, 전월비, 전년동월비: 같은 자료의 세 얼굴"></canvas><span class="hint">세로선을 끌어 달을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="base-view"><button data-value="level">수준</button><button data-value="mom">전월비</button><button data-value="yoy" class="on">전년동월비</button></div>
-          <label class="ctrl"><span>추세 상승률(연) <output id="base-g-out"></output></span><input type="range" id="base-g" min="0" max="6" step="0.5" value="2"></label>
-          <label class="ctrl"><span>작년 6월 일시 충격 <output id="base-s-out"></output></span><input type="range" id="base-s" min="-10" max="10" step="1" value="-6"></label>
+          <label class="ctrl" for="base-g"><span>추세 상승률(연) <output id="base-g-out"></output></span><input type="range" id="base-g" min="0" max="6" step="0.5" value="2"></label>
+          <label class="ctrl" for="base-s"><span>작년 6월 일시 충격 <output id="base-s-out"></output></span><input type="range" id="base-s" min="-10" max="10" step="1" value="-6"></label>
           <label class="check"><input type="checkbox" id="base-sea" checked> 계절 변동(여름에 오르고 겨울에 내림)</label>
         </div>
       </div>
@@ -221,11 +219,11 @@
     <div class="sim" id="sim-units">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>큰 숫자 자: 조원·억 달러를 1인당과 내 연봉으로</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="units-cv"></canvas></div>
+        <div class="sim-view"><canvas id="units-cv" role="img" aria-label="큰 숫자 자: 조원·억 달러를 1인당과 내 연봉으로"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="units-item"><button data-value="debt" class="on">국가채무</button><button data-value="gdp">명목 GDP</button><button data-value="budget">2026 예산</button><button data-value="hh">가계신용</button><button data-value="ca">경상수지</button></div>
           <div class="seg" id="units-div"><button data-value="all">나라 전체</button><button data-value="pc" class="on">1인당</button><button data-value="jw">지우 연봉으로</button></div>
-          <label class="ctrl"><span>원/달러 환율(달러 항목) <output id="units-fx-out"></output></span><input type="range" id="units-fx" min="1000" max="2000" step="10" value="1340"></label>
+          <label class="ctrl" for="units-fx"><span>원/달러 환율(달러 항목) <output id="units-fx-out"></output></span><input type="range" id="units-fx" min="1000" max="2000" step="10" value="1340"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -250,7 +248,7 @@
     <div class="sim" id="sim-release">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>오늘 볼 수 있는 가장 최근 숫자는 몇 월분인가</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rel-cv"></canvas><span class="hint">'오늘' 선을 끌어 날짜를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="rel-cv" role="img" aria-label="오늘 볼 수 있는 가장 최근 숫자는 몇 월분인가"></canvas><span class="hint">'오늘' 선을 끌어 날짜를 바꾼다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">오늘</span><span class="v" id="rel-o-d">—</span></div>
@@ -284,7 +282,7 @@
     <div class="sim" id="sim-calendar">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우의 1년: 달을 끌어 헤드라인과 순환도를 본다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="cal-cv"></canvas><span class="hint">달력 위를 끈다</span></div>
+        <div class="sim-view"><canvas id="cal-cv" role="img" aria-label="지우의 1년: 달을 끌어 헤드라인과 순환도를 본다"></canvas><span class="hint">달력 위를 끈다</span></div>
       </div>
       <div class="cal-panel" id="cal-panel" aria-live="polite"></div>
       <div class="sim-note">해볼 것: ① 2025년 10월에서 2026년 9월까지 천천히 끈다. 순환도에서 불이 들어오는 곳이 기업(성장)에서 가계(물가·고용), 해외(경상수지), 정부(국가채무), 금융시장(금리)으로 옮겨 간다. ② 2026년 5월과 8월을 비교한다. 같은 기준금리 이야기지만 하나는 동결, 하나는 인상이다. ③ 칸 아래의 장 번호를 눌러 그 장으로 간다. 수치가 적히지 않은 달은 해당 장에서 숫자를 확인해 적는다. (헤드라인은 공식 발표를 바탕으로 이 책이 다시 쓴 문장이며 특정 언론사의 기사 제목이 아니다.)</div>
@@ -302,12 +300,12 @@
     <div class="sim" id="sim-flow">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경제 순환도: 소비·수출·정부지출을 바꾸면 원 전체가 움직인다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="flow-cv"></canvas><span class="hint">상자를 누르면 관련 장이 나온다</span></div>
+        <div class="sim-view"><canvas id="flow-cv" role="img" aria-label="경제 순환도: 소비·수출·정부지출을 바꾸면 원 전체가 움직인다"></canvas><span class="hint">상자를 누르면 관련 장이 나온다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가계 소비 심리 <output id="flow-c-out"></output></span><input type="range" id="flow-c" min="-300" max="150" step="10" value="0"></label>
-          <label class="ctrl"><span>수출 변화 <output id="flow-x-out"></output></span><input type="range" id="flow-x" min="-50" max="30" step="1" value="0"></label>
-          <label class="ctrl"><span>정부지출 변화 <output id="flow-g-out"></output></span><input type="range" id="flow-g" min="-150" max="250" step="10" value="0"></label>
-          <label class="ctrl"><span>한계소비성향 <output id="flow-mpc-out"></output></span><input type="range" id="flow-mpc" min="0.3" max="0.8" step="0.05" value="0.55"></label>
+          <label class="ctrl" for="flow-c"><span>가계 소비 심리 <output id="flow-c-out"></output></span><input type="range" id="flow-c" min="-300" max="150" step="10" value="0"></label>
+          <label class="ctrl" for="flow-x"><span>수출 변화 <output id="flow-x-out"></output></span><input type="range" id="flow-x" min="-50" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="flow-g"><span>정부지출 변화 <output id="flow-g-out"></output></span><input type="range" id="flow-g" min="-150" max="250" step="10" value="0"></label>
+          <label class="ctrl" for="flow-mpc"><span>한계소비성향 <output id="flow-mpc-out"></output></span><input type="range" id="flow-mpc" min="0.3" max="0.8" step="0.05" value="0.55"></label>
           <div class="seg" id="flow-pre"><button data-value="base" class="on">기준</button><button data-value="slump">소비 위축</button><button data-value="boom">수출 호황</button><button data-value="crash">수출 급감</button><button data-value="fiscal">재정 확대</button></div>
         </div>
       </div>
@@ -505,7 +503,7 @@
     ];
     function periods(r) {
       var out = [];
-      for (var y = 2025, mo = 6; y < 2027; ) {
+      for (var y = 2025, mo = 3; y < 2027; ) {
         var start = Date.UTC(y, mo, 1), len = r.per === "m" ? 1 : 3;
         var end = Date.UTC(y, mo + len, 1);
         out.push({ start: start, end: end, rel: end + (r.lag - 1) * DAY, label: r.per === "m" ? (y % 100) + "." + (mo + 1) : (y % 100) + "년 " + (Math.floor(mo / 3) + 1) + "분기" });
@@ -566,7 +564,7 @@
       var g1 = latest(5), g2 = latest(6);
       EB.stat("rel-o-g", g1 ? perName(5, g1) + (g2 && g2.start === g1.start ? " 잠정" : " 속보") : "—");
     }, { aspect: 0.5, minHeight: 300, maxHeight: 400 });
-    EB.drag(cv.canvas, { move: function (x) { if (!box) return; var t = T0 + (x - box.bx) / box.bw * (T1 - T0); today = EB.clamp(Math.round(t / DAY) * DAY, Date.UTC(2025, 10, 1), Date.UTC(2026, 10, 30)); cv.redraw(); } });
+    EB.drag(cv.canvas, { move: function (x) { if (!box) return; var t = T0 + (x - box.bx) / box.bw * (T1 - T0); today = EB.clamp(Math.round(t / DAY) * DAY, T0, T1); cv.redraw(); } });
   })();
 
   /* ---------------- 숫자판 ---------------- */
@@ -779,10 +777,10 @@
       '<div class="row"><span>월 실수령</span><span>' + EB.won(net) + "</span></div>" +
       '<div class="row"><span>월 생활비(전세대출 이자 포함)</span><span>−' + EB.won(live) + "</span></div>" +
       '<div class="row"><span>　그중 전세대출 이자(1억 4,000만원 × 연 3.9% ÷ 12)</span><span>' + man1(intr) + "</span></div>" +
-      '<div class="row"><span>　그중 ETF 적립</span><span>' + EB.won(etf) + "</span></div>" +
-      '<div class="row total"><span>월 저축 여력(ETF 적립 포함)</span><span>' + EB.won(save) + "</span></div>";
+      '<div class="row total"><span>월 저축 여력(ETF 적립 포함)</span><span>' + EB.won(save) + "</span></div>" +
+      '<div class="row"><span>　그중 ETF 적립</span><span>' + EB.won(etf) + "</span></div>";
     document.getElementById("case-calc").innerHTML = "자산 쪽에는 전세 보증금 2억원(그중 대출 1억 4,000만원), 정기예금 " + EB.won(C.savings) + ", ETF 평가액 " + EB.won(C.etf.value) + "을 적었다. 빚을 빼면 순자산은 <b>" + EB.won(C.netWorth) + "</b>이다. 삼촌은 이 표를 순환도 위에 올려 보라고 했다. 월급은 기업에서 오는 소득 화살표, 생활비는 소비 화살표, 대출 이자는 금융시장으로 가는 화살표, 저축과 ETF는 금융시장을 거쳐 기업의 투자로 가는 화살표다. 목표는 하나, <b>" + C.goal + "</b>. 월 " + EB.won(save) + "씩 3년을 모으면 약 " + EB.won(save * 36) + "이다(이자와 투자 수익 제외). 그 돈이 충분한지는 금리, 집값, 물가, 월급이 앞으로 어떻게 움직이느냐에 달려 있고, 그것을 읽는 법을 1년 동안 배우기로 했다.";
-    document.getElementById("case-life").textContent = "전세대출 금리는 10월에 연 3.9%로 정해졌다. 다음 재산정은 6개월 뒤인 2026년 4월. 월 이자 " + man1(intr) + "는 월 실수령의 약 " + Math.round(intr / net * 100) + "%다.";
+    document.getElementById("case-life").textContent = "전세대출 금리는 10월에 연 3.9%로 정해졌다. 다음 재산정은 6개월 뒤인 2026년 4월. 월 이자 " + man1(intr) + "은 월 실수령의 약 " + Math.round(intr / net * 100) + "%다.";
   })();
 })();
 </script>

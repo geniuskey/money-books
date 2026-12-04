@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -96,9 +94,9 @@
     <div class="sim" id="sim-ls">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>생애 단계에 따라 움직이는 우선순위</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ls-cv"></canvas><span class="hint">위쪽 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ls-cv" role="img" aria-label="생애 단계에 따라 움직이는 우선순위"></canvas><span class="hint">위쪽 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>나이 <output id="ls-age-out"></output></span><input type="range" id="ls-age" min="22" max="75" step="1" value="32"></label>
+          <label class="ctrl" for="ls-age"><span>나이 <output id="ls-age-out"></output></span><input type="range" id="ls-age" min="22" max="75" step="1" value="32"></label>
           <div class="btn-row"><button class="btn primary" id="ls-play">22세부터 재생</button><button class="btn" id="ls-now">지우(32세)</button></div>
         </div>
       </div>
@@ -122,11 +120,11 @@
     <div class="sim" id="sim-bd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험료 예산 띠</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas><span class="hint">띠 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="보험료 예산 띠"></canvas><span class="hint">띠 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가구 월 실수령 <output id="bd-inc-out"></output></span><input type="range" id="bd-inc" min="1500000" max="15000000" step="100000" value="5900000"></label>
-          <label class="ctrl"><span>월 생활비(대출 이자 포함) <output id="bd-liv-out"></output></span><input type="range" id="bd-liv" min="1000000" max="10000000" step="100000" value="3600000"></label>
-          <label class="ctrl"><span>월 보험료(자동차 제외) <output id="bd-prem-out"></output></span><input type="range" id="bd-prem" min="0" max="1500000" step="1000" value="218000"></label>
+          <label class="ctrl" for="bd-inc"><span>가구 월 실수령 <output id="bd-inc-out"></output></span><input type="range" id="bd-inc" min="1500000" max="15000000" step="100000" value="5900000"></label>
+          <label class="ctrl" for="bd-liv"><span>월 생활비(대출 이자 포함) <output id="bd-liv-out"></output></span><input type="range" id="bd-liv" min="1000000" max="10000000" step="100000" value="3600000"></label>
+          <label class="ctrl" for="bd-prem"><span>월 보험료(자동차 제외) <output id="bd-prem-out"></output></span><input type="range" id="bd-prem" min="0" max="1500000" step="1000" value="218000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -148,11 +146,11 @@
     <div class="sim" id="sim-oc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>더 낸 보험료를 모았다면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="oc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="oc-cv" role="img" aria-label="더 낸 보험료를 모았다면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>더 내는 월 보험료 <output id="oc-m-out"></output></span><input type="range" id="oc-m" min="10000" max="300000" step="10000" value="100000"></label>
-          <label class="ctrl"><span>기간 <output id="oc-n-out"></output></span><input type="range" id="oc-n" min="5" max="40" step="1" value="30"></label>
-          <label class="ctrl"><span>연 수익률 <output id="oc-r-out"></output></span><input type="range" id="oc-r" min="0" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="oc-m"><span>더 내는 월 보험료 <output id="oc-m-out"></output></span><input type="range" id="oc-m" min="10000" max="300000" step="10000" value="100000"></label>
+          <label class="ctrl" for="oc-n"><span>기간 <output id="oc-n-out"></output></span><input type="range" id="oc-n" min="5" max="40" step="1" value="30"></label>
+          <label class="ctrl" for="oc-r"><span>연 수익률 <output id="oc-r-out"></output></span><input type="range" id="oc-r" min="0" max="8" step="0.5" value="4"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>낸 돈(누적)</span><span><i style="background:var(--ok)"></i>모았다면(평가액)</span></div>
@@ -181,7 +179,7 @@
     <div class="sim" id="sim-tb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우네 보장 분석표</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="tb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tb-cv" role="img" aria-label="지우네 보장 분석표"></canvas></div>
         <div class="sim-controls" style="grid-template-columns:1fr">
           <div class="ctrl-row">
             <div class="seg" id="tb-who"><button data-value="j" class="on">지우 보기</button><button data-value="m">민서 보기</button></div>
@@ -270,13 +268,13 @@
     <div class="sim" id="sim-sw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>유지 vs 교체 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sw-cv" role="img" aria-label="유지 vs 교체 계산기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sw-type"><button data-value="whole" class="on">종신 사망 1억원</button><button data-value="cancer">암 진단 3,000만원(90세 만기)</button></div>
-          <label class="ctrl"><span>기존 계약 가입 나이 <output id="sw-a0-out"></output></span><input type="range" id="sw-a0" min="18" max="50" step="1" value="18"></label>
-          <label class="ctrl"><span>지금 나이 <output id="sw-now-out"></output></span><input type="range" id="sw-now" min="20" max="60" step="1" value="32"></label>
+          <label class="ctrl" for="sw-a0"><span>기존 계약 가입 나이 <output id="sw-a0-out"></output></span><input type="range" id="sw-a0" min="18" max="50" step="1" value="18"></label>
+          <label class="ctrl" for="sw-now"><span>지금 나이 <output id="sw-now-out"></output></span><input type="range" id="sw-now" min="20" max="60" step="1" value="32"></label>
           <div class="seg" id="sw-i"><button data-value="0.04" class="on">기존 예정이율 4%</button><button data-value="0.025">2.5%</button></div>
-          <label class="ctrl"><span>보장 개선 가치 <output id="sw-v-out"></output></span><input type="range" id="sw-v" min="0" max="50000000" step="1000000" value="0"></label>
+          <label class="ctrl" for="sw-v"><span>보장 개선 가치 <output id="sw-v-out"></output></span><input type="range" id="sw-v" min="0" max="50000000" step="1000000" value="0"></label>
           <label class="check"><input type="checkbox" id="sw-h"> 그사이 병력이 생김(새 계약 할증 30%)</label>
         </div>
       </div>
@@ -313,10 +311,10 @@
     <div class="sim" id="sim-fx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험료를 못 낼 때의 다섯 가지 길</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fx-cv"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="fx-cv" role="img" aria-label="보험료를 못 낼 때의 다섯 가지 길"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="fx-opt"><button data-value="keep" class="on">유지</button><button data-value="reduce">감액 50%</button><button data-value="paidup">감액완납</button><button data-value="ext">연장정기</button><button data-value="surr">해지</button></div>
-          <label class="ctrl"><span>납입 경과 연수 <output id="fx-t-out"></output></span><input type="range" id="fx-t" min="1" max="19" step="1" value="14"></label>
+          <label class="ctrl" for="fx-t"><span>납입 경과 연수 <output id="fx-t-out"></output></span><input type="range" id="fx-t" min="1" max="19" step="1" value="14"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>계속 유지(점선)</span><span><i style="background:var(--accent-2)"></i>선택한 길의 사망보장</span></div>

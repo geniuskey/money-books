@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -102,12 +100,12 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>낸 돈 vs 해지환급금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="낸 돈 vs 해지환급금"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sv-type"><button data-value="pure" class="on">순수 저축형</button><button data-value="endow">양로형(사망보장)</button></div>
           <div class="seg" id="sv-pay"><button data-value="5">5년 납입</button><button data-value="10" class="on">10년 납입</button></div>
-          <label class="ctrl"><span>신계약비(첫해 연 보험료 대비) <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="150" step="10" value="60"></label>
-          <label class="ctrl"><span>공시이율(연) <output id="sv-i-out"></output></span><input type="range" id="sv-i" min="1" max="5" step="0.25" value="2.5"></label>
+          <label class="ctrl" for="sv-a"><span>신계약비(첫해 연 보험료 대비) <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="150" step="10" value="60"></label>
+          <label class="ctrl" for="sv-i"><span>공시이율(연) <output id="sv-i-out"></output></span><input type="range" id="sv-i" min="1" max="5" step="0.25" value="2.5"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>낸 돈(누적)</span><span><i style="background:var(--accent-2)"></i>해지환급금</span><span><i style="background:var(--text-faint)"></i>사업비가 없다면(점선)</span></div>
@@ -141,10 +139,10 @@
     <div class="sim" id="sim-ir">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공시이율을 그리면 실질 수익률이 나온다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ir-cv"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ir-cv" role="img" aria-label="공시이율을 그리면 실질 수익률이 나온다"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>최저보증이율 <output id="ir-f-out"></output></span><input type="range" id="ir-f" min="0" max="2.5" step="0.25" value="1"></label>
-          <label class="ctrl"><span>비교할 적금 금리(세전) <output id="ir-b-out"></output></span><input type="range" id="ir-b" min="1" max="5" step="0.25" value="3"></label>
+          <label class="ctrl" for="ir-f"><span>최저보증이율 <output id="ir-f-out"></output></span><input type="range" id="ir-f" min="0" max="2.5" step="0.25" value="1"></label>
+          <label class="ctrl" for="ir-b"><span>비교할 적금 금리(세전) <output id="ir-b-out"></output></span><input type="range" id="ir-b" min="1" max="5" step="0.25" value="3"></label>
           <div class="btn-row"><button class="btn" id="ir-flat">금리 유지</button><button class="btn" id="ir-fall">금리 하락</button><button class="btn" id="ir-rise">금리 상승</button></div>
         </div>
       </div>
@@ -182,11 +180,11 @@
     <div class="sim" id="sim-tx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>비과세 혜택 − 사업비, 언제 플러스가 되는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tx-cv"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="tx-cv" role="img" aria-label="비과세 혜택 − 사업비, 언제 플러스가 되는가"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보험 공시이율 <output id="tx-i-out"></output></span><input type="range" id="tx-i" min="1.5" max="5" step="0.25" value="3"></label>
-          <label class="ctrl"><span>은행 금리(세전) <output id="tx-b-out"></output></span><input type="range" id="tx-b" min="1.5" max="5" step="0.25" value="3"></label>
-          <label class="ctrl"><span>월 납입액(10년 납입) <output id="tx-m-out"></output></span><input type="range" id="tx-m" min="100000" max="2000000" step="50000" value="500000"></label>
+          <label class="ctrl" for="tx-i"><span>보험 공시이율 <output id="tx-i-out"></output></span><input type="range" id="tx-i" min="1.5" max="5" step="0.25" value="3"></label>
+          <label class="ctrl" for="tx-b"><span>은행 금리(세전) <output id="tx-b-out"></output></span><input type="range" id="tx-b" min="1.5" max="5" step="0.25" value="3"></label>
+          <label class="ctrl" for="tx-m"><span>월 납입액(10년 납입) <output id="tx-m-out"></output></span><input type="range" id="tx-m" min="100000" max="2000000" step="50000" value="500000"></label>
           <div class="seg" id="tx-load"><button data-value="0.3">사업비 낮음</button><button data-value="0.6" class="on">보통</button><button data-value="0.9">높음</button></div>
         </div>
       </div>
@@ -256,10 +254,10 @@
     <div class="sim" id="sim-va">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>변액연금 100가지 시장 경로</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="va-cv"></canvas></div>
+        <div class="sim-view"><canvas id="va-cv" role="img" aria-label="변액연금 100가지 시장 경로"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>펀드 기대수익률(연, 보수 전) <output id="va-mu-out"></output></span><input type="range" id="va-mu" min="0" max="10" step="0.5" value="5"></label>
-          <label class="ctrl"><span>변동성(연) <output id="va-sd-out"></output></span><input type="range" id="va-sd" min="5" max="30" step="1" value="15"></label>
+          <label class="ctrl" for="va-mu"><span>펀드 기대수익률(연, 보수 전) <output id="va-mu-out"></output></span><input type="range" id="va-mu" min="0" max="10" step="0.5" value="5"></label>
+          <label class="ctrl" for="va-sd"><span>변동성(연) <output id="va-sd-out"></output></span><input type="range" id="va-sd" min="5" max="30" step="1" value="15"></label>
           <label class="check"><input type="checkbox" id="va-g"> 최저연금적립금보증(수수료 연 0.6% 가정)</label>
           <div class="btn-row"><button class="btn primary" id="va-go">다른 시장으로 굴리기</button><button class="btn" id="va-pause">일시정지</button></div>
         </div>
@@ -331,12 +329,12 @@
     <div class="sim" id="sim-an">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>종신 연금 vs 내 돈으로 인출</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="an-cv"></canvas></div>
+        <div class="sim-view"><canvas id="an-cv" role="img" aria-label="종신 연금 vs 내 돈으로 인출"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="an-mode"><button data-value="ann" class="on">종신 연금</button><button data-value="self">내 돈으로 인출</button></div>
           <div class="seg" id="an-sex"><button data-value="m" class="on">남성</button><button data-value="f">여성</button></div>
-          <label class="ctrl"><span>65세 적립금 <output id="an-pot-out"></output></span><input type="range" id="an-pot" min="50000000" max="500000000" step="10000000" value="200000000"></label>
-          <label class="ctrl"><span>직접 인출액(연금 월액 대비) <output id="an-w-out"></output></span><input type="range" id="an-w" min="50" max="150" step="5" value="100"></label>
+          <label class="ctrl" for="an-pot"><span>65세 적립금 <output id="an-pot-out"></output></span><input type="range" id="an-pot" min="50000000" max="500000000" step="10000000" value="200000000"></label>
+          <label class="ctrl" for="an-w"><span>직접 인출액(연금 월액 대비) <output id="an-w-out"></output></span><input type="range" id="an-w" min="50" max="150" step="5" value="100"></label>
           <div class="btn-row"><button class="btn" id="an-pause">일시정지</button><button class="btn" id="an-re">처음부터</button></div>
         </div>
       </div>
@@ -367,11 +365,11 @@
     <div class="sim" id="sim-dp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험사별 1억원 한도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dp-cv" role="img" aria-label="보험사별 1억원 한도"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>A생명 저축보험 해지환급금 <output id="dp-a-out"></output></span><input type="range" id="dp-a" min="0" max="150000000" step="5000000" value="70000000"></label>
-          <label class="ctrl"><span>A생명 종신보험 해지환급금 <output id="dp-b-out"></output></span><input type="range" id="dp-b" min="0" max="100000000" step="5000000" value="40000000"></label>
-          <label class="ctrl"><span>B생명 연금보험 해지환급금 <output id="dp-c-out"></output></span><input type="range" id="dp-c" min="0" max="150000000" step="5000000" value="50000000"></label>
+          <label class="ctrl" for="dp-a"><span>A생명 저축보험 해지환급금 <output id="dp-a-out"></output></span><input type="range" id="dp-a" min="0" max="150000000" step="5000000" value="70000000"></label>
+          <label class="ctrl" for="dp-b"><span>A생명 종신보험 해지환급금 <output id="dp-b-out"></output></span><input type="range" id="dp-b" min="0" max="100000000" step="5000000" value="40000000"></label>
+          <label class="ctrl" for="dp-c"><span>B생명 연금보험 해지환급금 <output id="dp-c-out"></output></span><input type="range" id="dp-c" min="0" max="150000000" step="5000000" value="50000000"></label>
           <label class="check"><input type="checkbox" id="dp-v"> A생명 저축 계약이 변액보험이다</label>
         </div>
       </div>

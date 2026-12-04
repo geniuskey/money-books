@@ -13,5 +13,9 @@ for(const gross of [55000000,55000001,80000000,80000001])for(const income of [45
 for(const children of [0,1,2,8]){const r=TX.inheritTax({estate:1e11,children});eq(r.personal,Math.max(5e8,2e8+children*5e7),'normal inheritance deduction');}
 const sole=TX.inheritTax({estate:1e11,soleSpouse:true});eq(sole.personal,2e8,'sole spouse no lump deduction');eq(sole.lumpUsed,false,'sole spouse flag');
 const S=TX.socialYear(TX.CASE.monthly-TX.CASE.mealMonthly),C=TX.caseYearEnd();eq(C.ins.pension,S.pension,'case annual pension');
+// pct3 keeps the third decimal that pct rounds away (late-payment 0.022%/day, health 3.595%).
+eq(TX.fmt.pct3(0.00022),'0.022%','pct3 late-payment rate');eq(TX.fmt.pct3(0.03595),'3.595%','pct3 health rate');eq(TX.fmt.pct(0.15),'15%','pct unchanged');
+// Every {path|format} placeholder in the glossary resolves to a JSON value and a known formatter.
+{const g={window:{}};vm.runInNewContext(read('js/glossary-data.js'),g);for(const t of g.window.BOOK_GLOSSARY.terms)for(const m of t.def.matchAll(/\{([\w.]+)\|?(\w*)\}/g)){eq(TX.v(m[1])!=null,true,`glossary ${t.ko}: ${m[1]}`);if(m[2])eq(typeof TX.fmt[m[2]],'function',`glossary ${t.ko}: format ${m[2]}`);}}
 let scripts=0;for(const f of fs.readdirSync(path.join(root,'chapters')).filter(f=>f.endsWith('.html'))){for(const m of read('chapters/'+f).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(/\bsrc\s*=/.test(m[1]))continue;if(/application\/ld\+json/.test(m[1]))JSON.parse(m[2]);else new vm.Script(m[2],{filename:f});scripts++;}}
 console.log(`TaxBook fact-check: ${checks} numerical assertions, ${scripts} inline JS/JSON blocks passed`);

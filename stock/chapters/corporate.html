@@ -37,8 +37,6 @@
   .ev-grid b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 2px; }
   .ev-grid .val { font-size: 12.5px; font-weight: 700; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -80,12 +78,12 @@
     <div class="sim" id="sim-pie">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지분 파이: 증자할 때마다 커지는 파이와 내 조각</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pie-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pie-cv" role="img" aria-label="지분 파이: 증자할 때마다 커지는 파이와 내 조각"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>나의 선택</span>
             <div class="seg" id="pie-join"><button data-value="join" class="on">청약 참여</button><button data-value="skip">불참</button></div>
           </div>
-          <label class="ctrl"><span>신주 비율(기존 주식 대비) <output id="pie-r-out"></output></span><input type="range" id="pie-r" min="5" max="100" step="5" value="25"></label>
+          <label class="ctrl" for="pie-r"><span>신주 비율(기존 주식 대비) <output id="pie-r-out"></output></span><input type="range" id="pie-r" min="5" max="100" step="5" value="25"></label>
           <div class="btn-row"><button class="btn primary" id="pie-go">증자 실행</button><button class="btn" id="pie-re">처음으로</button></div>
         </div>
       </div>
@@ -109,10 +107,10 @@
     <div class="sim" id="sim-rt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>권리락 계산기: 청약·권리 매도·방치의 차이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rt-cv" role="img" aria-label="권리락 계산기: 청약·권리 매도·방치의 차이"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>할인율 <output id="rt-d-out"></output></span><input type="range" id="rt-d" min="0" max="50" step="1" value="20"></label>
-          <label class="ctrl"><span>신주 비율 <output id="rt-r-out"></output></span><input type="range" id="rt-r" min="5" max="100" step="5" value="25"></label>
+          <label class="ctrl" for="rt-d"><span>할인율 <output id="rt-d-out"></output></span><input type="range" id="rt-d" min="0" max="50" step="1" value="20"></label>
+          <label class="ctrl" for="rt-r"><span>신주 비율 <output id="rt-r-out"></output></span><input type="range" id="rt-r" min="5" max="100" step="5" value="25"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -134,7 +132,7 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>유상증자 일정: 단계마다 차트에 남는 흔적</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="유상증자 일정: 단계마다 차트에 남는 흔적"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="tl-next">다음 단계</button><button class="btn" id="tl-re">처음으로</button></div>
           <label class="check"><input type="checkbox" id="tl-adj"> 수정주가 함께 보기</label>
@@ -181,13 +179,13 @@
     <div class="sim" id="sim-wg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>할인은 누구의 선물인가: 방식별 가치 이전</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="wg-cv" role="img" aria-label="할인은 누구의 선물인가: 방식별 가치 이전"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>배정 방식</span>
             <div class="seg" id="wg-m"><button data-value="holder" class="on">주주배정</button><button data-value="public">일반공모</button><button data-value="third">제3자배정</button></div>
           </div>
-          <label class="ctrl"><span>할인율 <output id="wg-d-out"></output></span><input type="range" id="wg-d" min="0" max="50" step="1" value="20"></label>
-          <label class="ctrl"><span>신주 비율 <output id="wg-r-out"></output></span><input type="range" id="wg-r" min="5" max="100" step="5" value="25"></label>
+          <label class="ctrl" for="wg-d"><span>할인율 <output id="wg-d-out"></output></span><input type="range" id="wg-d" min="0" max="50" step="1" value="20"></label>
+          <label class="ctrl" for="wg-r"><span>신주 비율 <output id="wg-r-out"></output></span><input type="range" id="wg-r" min="5" max="100" step="5" value="25"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -249,7 +247,7 @@
     <div class="sim" id="sim-sp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>무상증자·액면분할·병합: 막대 셋 중 하나는 움직이지 않는다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="무상증자·액면분할·병합: 막대 셋 중 하나는 움직이지 않는다"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="sp-bonus">무상증자 1:1</button><button class="btn primary" id="sp-split">액면분할 1→5</button></div>
           <div class="btn-row"><button class="btn" id="sp-merge">액면병합 10→1</button><button class="btn" id="sp-re">처음으로</button></div>
@@ -277,9 +275,9 @@
     <div class="sim" id="sim-rd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>무상감자와 그다음: 잠식 해소, 그리고 이어지는 증자</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="무상감자와 그다음: 잠식 해소, 그리고 이어지는 증자"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>감자 비율 <output id="rd-n-out"></output></span><input type="range" id="rd-n" min="2" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="rd-n"><span>감자 비율 <output id="rd-n-out"></output></span><input type="range" id="rd-n" min="2" max="20" step="1" value="10"></label>
           <div class="btn-row"><button class="btn primary" id="rd-go">무상감자 실행</button><button class="btn" id="rd-raise">이어서 유상증자</button><button class="btn" id="rd-re">처음으로</button></div>
         </div>
       </div>
@@ -304,7 +302,7 @@
     <div class="sim" id="sim-cb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>CB·BW의 잠재 희석: 주가 경로를 끌어 보기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cb-cv"></canvas><span class="hint">손잡이를 끌어 주가 경로를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="cb-cv" role="img" aria-label="CB·BW의 잠재 희석: 주가 경로를 끌어 보기"></canvas><span class="hint">손잡이를 끌어 주가 경로를 바꾼다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>사채 종류</span>
             <div class="seg" id="cb-kind"><button data-value="cb" class="on">CB(전환)</button><button data-value="bw">BW(신주인수권)</button></div>
@@ -329,7 +327,7 @@
     <div class="sim" id="sim-rf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>리픽싱: 내려가는 전환가, 늘어나는 주식</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rf-cv"></canvas><span class="hint">오른쪽 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="rf-cv" role="img" aria-label="리픽싱: 내려가는 전환가, 늘어나는 주식"></canvas><span class="hint">오른쪽 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="rf-on" checked> 리픽싱 조항(3개월마다)</label>
           <label class="check"><input type="checkbox" id="rf-floor" checked> 최저 한도: 최초 전환가의 약 70%</label>
@@ -387,7 +385,7 @@
     <div class="sim" id="sim-ipo">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>수요예측 게임: 공모가를 정하고 상장시키기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ipo-cv"></canvas><span class="hint">세로선을 끌어 공모가를 정한다</span></div>
+        <div class="sim-view"><canvas id="ipo-cv" role="img" aria-label="수요예측 게임: 공모가를 정하고 상장시키기"></canvas><span class="hint">세로선을 끌어 공모가를 정한다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="ipo-go">이 가격으로 상장</button><button class="btn" id="ipo-new">다른 회사 수요</button></div>
         </div>
@@ -409,7 +407,7 @@
     <div class="sim" id="sim-fd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상장 첫날 종가의 분포: 제도의 범위가 분포를 자른다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fd-cv" role="img" aria-label="상장 첫날 종가의 분포: 제도의 범위가 분포를 자른다"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>첫날 가격 규칙</span>
             <div class="seg" id="fd-rule"><button data-value="now" class="on">현재 60~400%</button><button data-value="old">이전 90~200% ±30%</button></div>
@@ -432,10 +430,10 @@
     <div class="sim" id="sim-al">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공모주 배정 계산기: 균등과 비례</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="al-cv"></canvas><span class="hint">점을 좌우로 끌어 증거금을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="al-cv" role="img" aria-label="공모주 배정 계산기: 균등과 비례"></canvas><span class="hint">점을 좌우로 끌어 증거금을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>일반 청약 경쟁률 <output id="al-c-out"></output></span><input type="range" id="al-c" min="100" max="3000" step="50" value="1000"></label>
-          <label class="ctrl"><span>청약자 수 <output id="al-n-out"></output></span><input type="range" id="al-n" min="5" max="150" step="5" value="50"></label>
+          <label class="ctrl" for="al-c"><span>일반 청약 경쟁률 <output id="al-c-out"></output></span><input type="range" id="al-c" min="100" max="3000" step="50" value="1000"></label>
+          <label class="ctrl" for="al-n"><span>청약자 수 <output id="al-n-out"></output></span><input type="range" id="al-n" min="5" max="150" step="5" value="50"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -453,12 +451,12 @@
     <div class="sim" id="sim-lk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보호예수 해제 달력: 계단처럼 늘어나는 유통 물량</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lk-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lk-cv" role="img" aria-label="보호예수 해제 달력: 계단처럼 늘어나는 유통 물량"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>기관 의무보유확약</span>
             <div class="seg" id="lk-c"><button data-value="low" class="on">적음</button><button data-value="high">많음</button></div>
           </div>
-          <label class="ctrl"><span>풀린 주식 중 파는 비율 <output id="lk-s-out"></output></span><input type="range" id="lk-s" min="0" max="100" step="5" value="40"></label>
+          <label class="ctrl" for="lk-s"><span>풀린 주식 중 파는 비율 <output id="lk-s-out"></output></span><input type="range" id="lk-s" min="0" max="100" step="5" value="40"></label>
           <div class="btn-row"><button class="btn primary" id="lk-play">재생 / 멈춤</button><button class="btn" id="lk-re">처음으로</button></div>
         </div>
       </div>
@@ -484,7 +482,7 @@
     <div class="sim" id="sim-mg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>합병비율 계산기: 시가가 눌린 쪽이 손해 본다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="mg-cv"></canvas><span class="hint">막대 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="mg-cv" role="img" aria-label="합병비율 계산기: 시가가 눌린 쪽이 손해 본다"></canvas><span class="hint">막대 위 손잡이를 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">합병비율</span><span class="v" id="mg-o-r">—</span></div>
@@ -503,10 +501,10 @@
     <div class="sim" id="sim-tn">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공개매수: 응모할까, 시장에서 팔까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tn-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tn-cv" role="img" aria-label="공개매수: 응모할까, 시장에서 팔까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>프리미엄 <output id="tn-p-out"></output></span><input type="range" id="tn-p" min="0" max="60" step="1" value="30"></label>
-          <label class="ctrl"><span>응모한 주식(발행 주식 대비) <output id="tn-a-out"></output></span><input type="range" id="tn-a" min="10" max="100" step="5" value="60"></label>
+          <label class="ctrl" for="tn-p"><span>프리미엄 <output id="tn-p-out"></output></span><input type="range" id="tn-p" min="0" max="60" step="1" value="30"></label>
+          <label class="ctrl" for="tn-a"><span>응모한 주식(발행 주식 대비) <output id="tn-a-out"></output></span><input type="range" id="tn-a" min="10" max="100" step="5" value="60"></label>
           <div class="ctrl"><span>결과</span>
             <div class="seg" id="tn-out"><button data-value="ok" class="on">성공</button><button data-value="fail">무산</button></div>
           </div>
@@ -529,12 +527,12 @@
     <div class="sim" id="sim-so">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>물적분할과 자회사 상장: 모회사 주주의 몫</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="so-cv"></canvas></div>
+        <div class="sim-view"><canvas id="so-cv" role="img" aria-label="물적분할과 자회사 상장: 모회사 주주의 몫"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>단계</span>
             <div class="seg" id="so-stage"><button data-value="before" class="on">분할 전</button><button data-value="split">물적분할</button><button data-value="ipo">자회사 상장</button><button data-value="human">인적분할</button></div>
           </div>
-          <label class="ctrl"><span>자회사 지분 할인율 <output id="so-d-out"></output></span><input type="range" id="so-d" min="0" max="70" step="5" value="40"></label>
+          <label class="ctrl" for="so-d"><span>자회사 지분 할인율 <output id="so-d-out"></output></span><input type="range" id="so-d" min="0" max="70" step="5" value="40"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -555,7 +553,7 @@
     <div class="sim" id="sim-dl">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>정리매매 7일: 언제 팔까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dl-cv" role="img" aria-label="정리매매 7일: 언제 팔까"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="dl-next">다음 날</button><button class="btn" id="dl-sell">지금 팔기</button></div>
           <div class="btn-row"><button class="btn" id="dl-re">다른 경로</button></div>
@@ -579,7 +577,7 @@
     <div class="sim" id="sim-lg">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>기업 이벤트 장부: 무엇이 내 몫을 바꾸는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lg-cv" role="img" aria-label="기업 이벤트 장부: 무엇이 내 몫을 바꾸는가"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="lg-rights">유상증자(20%·25%)</button><button class="btn" id="lg-bonus">무상증자 1:1</button></div>
           <div class="btn-row"><button class="btn" id="lg-split">액면분할 1→5</button><button class="btn" id="lg-red">무상감자 10:1</button></div>

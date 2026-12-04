@@ -38,8 +38,6 @@
   .sim-view:has(.hint) { padding-bottom: 28px; }
   .stat .v small, .stat .v.kr { font-family: var(--font); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -67,7 +65,7 @@
     <div class="sim" id="sim-lc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 60일을 네 가지로 그리기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lc-cv" role="img" aria-label="같은 60일을 네 가지로 그리기"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>그리는 방식</span>
             <div class="seg" id="lc-mode"><button data-value="line">선</button><button data-value="bar">OHLC 막대</button><button data-value="candle" class="on">캔들</button><button data-value="hollow">속 빈 캔들</button></div>
@@ -126,7 +124,7 @@
     <div class="sim" id="sim-fold">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하루가 캔들 하나로 접히는 과정</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fd-cv" role="img" aria-label="하루가 캔들 하나로 접히는 과정"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="fd-play">재생</button><button class="btn" id="fd-new">다른 하루</button></div>
           <div class="ctrl"><span>속도</span>
@@ -160,7 +158,7 @@
     <div class="sim" id="sim-mk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>캔들 직접 만들기: 네 손잡이 끌기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mk-cv"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="mk-cv" role="img" aria-label="캔들 직접 만들기: 네 손잡이 끌기"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>모양 불러오기</span>
             <div class="btn-row">
@@ -210,7 +208,7 @@
     <div class="sim" id="sim-gm">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>이 캔들을 만든 하루는?</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="gm-cv"></canvas><span class="hint">경로 하나를 누른다</span></div>
+        <div class="sim-view"><canvas id="gm-cv" role="img" aria-label="이 캔들을 만든 하루는?"></canvas><span class="hint">경로 하나를 누른다</span></div>
       </div>
       <div class="sim-say" id="gm-say">왼쪽(좁은 화면에서는 위쪽) 캔들을 만든 하루를 네 경로 가운데서 고른다.</div>
       <div class="sim-readout">
@@ -235,9 +233,9 @@
     <div class="sim" id="sim-ex">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한빛반도체 10년 탐색기: 끌어서 옮기고 십자선으로 읽기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ex-cv"></canvas><span class="hint">가로로 끌어 기간 이동</span></div>
+        <div class="sim-view"><canvas id="ex-cv" role="img" aria-label="한빛반도체 10년 탐색기: 끌어서 옮기고 십자선으로 읽기"></canvas><span class="hint">가로로 끌어 기간 이동</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보이는 날 수 <output id="ex-n-out"></output></span><input type="range" id="ex-n" min="20" max="500" step="10" value="120"></label>
+          <label class="ctrl" for="ex-n"><span>보이는 날 수 <output id="ex-n-out"></output></span><input type="range" id="ex-n" min="20" max="500" step="10" value="120"></label>
           <div class="btn-row"><button class="btn" id="ex-crash">2019년 급락</button><button class="btn" id="ex-2018">2018년 바닥</button><button class="btn" id="ex-end">최근</button></div>
           <label class="check"><input type="checkbox" id="ex-ev" checked> 실적 발표일 표시</label>
         </div>
@@ -257,7 +255,7 @@
     <div class="sim" id="sim-vs">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>거래량 급증일 찾기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vs-cv"></canvas><span class="hint">캔들이나 거래량 막대를 누른다</span></div>
+        <div class="sim-view"><canvas id="vs-cv" role="img" aria-label="거래량 급증일 찾기"></canvas><span class="hint">캔들이나 거래량 막대를 누른다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="vs-show">정답 보기</button><button class="btn" id="vs-re">다시</button></div>
           <label class="check"><input type="checkbox" id="vs-avg"> 20일 평균 거래량 선 보기(힌트)</label>
@@ -282,7 +280,7 @@
     <div class="sim" id="sim-tf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>일봉·주봉·월봉 전환</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tf-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tf-cv" role="img" aria-label="일봉·주봉·월봉 전환"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>캔들 하나의 기간</span>
             <div class="seg" id="tf-k"><button data-value="1" class="on">일봉</button><button data-value="5">주봉</button><button data-value="21">월봉</button></div>
@@ -314,9 +312,9 @@
     <div class="sim" id="sim-lag">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>이동평균은 얼마나 늦게 돌아서는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lag-cv"></canvas><span class="hint">바닥 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="lag-cv" role="img" aria-label="이동평균은 얼마나 늦게 돌아서는가"></canvas><span class="hint">바닥 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>이동평균 기간 <output id="lag-n-out"></output></span><input type="range" id="lag-n" min="3" max="60" step="1" value="20"></label>
+          <label class="ctrl" for="lag-n"><span>이동평균 기간 <output id="lag-n-out"></output></span><input type="range" id="lag-n" min="3" max="60" step="1" value="20"></label>
           <div class="ctrl"><span>종류</span>
             <div class="seg" id="lag-kind"><button data-value="sma" class="on">단순(SMA)</button><button data-value="ema">지수(EMA)</button></div>
           </div>
@@ -337,7 +335,7 @@
     <div class="sim" id="sim-ma">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>5·20·60·120일선: 빠르면 시끄럽고 느리면 늦다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ma-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ma-cv" role="img" aria-label="5·20·60·120일선: 빠르면 시끄럽고 느리면 늦다"></canvas></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="ma-5"> 5일선</label>
           <label class="check"><input type="checkbox" id="ma-20" checked> 20일선</label>
@@ -392,10 +390,10 @@
     <div class="sim" id="sim-gr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>일정한 성장: 선형 축의 곡선, 로그 축의 직선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gr-cv" role="img" aria-label="일정한 성장: 선형 축의 곡선, 로그 축의 직선"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연 성장률 <output id="gr-r-out"></output></span><input type="range" id="gr-r" min="0.01" max="0.2" step="0.005" value="0.08"></label>
-          <label class="ctrl"><span>기간 <output id="gr-y-out"></output></span><input type="range" id="gr-y" min="10" max="50" step="1" value="40"></label>
+          <label class="ctrl" for="gr-r"><span>연 성장률 <output id="gr-r-out"></output></span><input type="range" id="gr-r" min="0.01" max="0.2" step="0.005" value="0.08"></label>
+          <label class="ctrl" for="gr-y"><span>기간 <output id="gr-y-out"></output></span><input type="range" id="gr-y" min="10" max="50" step="1" value="40"></label>
           <label class="check"><input type="checkbox" id="gr-shock" checked> 중간에 −40% 폭락 한 번 넣기</label>
         </div>
       </div>
@@ -412,7 +410,7 @@
     <div class="sim" id="sim-lg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>10년 차트: 선형 축과 로그 축 토글</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lg-cv"></canvas><span class="hint">가로로 끌어 구간 재기</span></div>
+        <div class="sim-view"><canvas id="lg-cv" role="img" aria-label="10년 차트: 선형 축과 로그 축 토글"></canvas><span class="hint">가로로 끌어 구간 재기</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>세로축</span>
             <div class="seg" id="lg-axis"><button data-value="lin" class="on">선형</button><button data-value="log">로그</button></div>
@@ -443,7 +441,7 @@
     <div class="sim" id="sim-adj">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>원주가와 수정주가: 가상의 2:1 액면분할</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="adj-cv"></canvas></div>
+        <div class="sim-view"><canvas id="adj-cv" role="img" aria-label="원주가와 수정주가: 가상의 2:1 액면분할"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>차트의 가격</span>
             <div class="seg" id="adj-view"><button data-value="raw" class="on">원주가(실제 거래 가격)</button><button data-value="adj">수정주가</button></div>
@@ -472,7 +470,7 @@
     <div class="sim" id="sim-gap">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>갭 찾기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gap-cv"></canvas><span class="hint">갭이 생긴 날의 캔들을 누른다</span></div>
+        <div class="sim-view"><canvas id="gap-cv" role="img" aria-label="갭 찾기"></canvas><span class="hint">갭이 생긴 날의 캔들을 누른다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="gap-show">정답 보기</button><button class="btn" id="gap-new">새 차트</button></div>
           <label class="check"><input type="checkbox" id="gap-close"> 종가만 잇는 선 겹치기</label>
@@ -496,7 +494,7 @@
     <div class="sim" id="sim-hl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>52주 최고·최저 띠와 신고가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hl-cv"></canvas><span class="hint">세로선을 끌어 날짜 이동</span></div>
+        <div class="sim-view"><canvas id="hl-cv" role="img" aria-label="52주 최고·최저 띠와 신고가"></canvas><span class="hint">세로선을 끌어 날짜 이동</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>표시</span>
             <div class="seg" id="hl-mark"><button data-value="high" class="on">신고가</button><button data-value="low">신저가</button><button data-value="none">없음</button></div>
@@ -523,7 +521,7 @@
     <div class="sim" id="sim-ax">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>같은 데이터를 '폭락'처럼, '평탄'처럼</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ax-cv"></canvas><span class="hint">축의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ax-cv" role="img" aria-label="같은 데이터를 &#x27;폭락&#x27;처럼, &#x27;평탄&#x27;처럼"></canvas><span class="hint">축의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="ax-crash">폭락처럼</button><button class="btn" id="ax-flat">평탄하게</button><button class="btn primary" id="ax-honest">0부터</button></div>
           <label class="check"><input type="checkbox" id="ax-hide"> 축 숫자 숨기기</label>
@@ -547,7 +545,7 @@
     <div class="sim" id="sim-rs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기준일을 100으로: 두 종목 정규화 비교</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rs-cv"></canvas><span class="hint">눌러서 기준일 이동</span></div>
+        <div class="sim-view"><canvas id="rs-cv" role="img" aria-label="기준일을 100으로: 두 종목 정규화 비교"></canvas><span class="hint">눌러서 기준일 이동</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>A</span>
             <div class="seg" id="rs-a"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button><button data-value="index">지수</button></div>
@@ -577,7 +575,7 @@
     <div class="sim" id="sim-hg">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>종합: 한결의 차트 설정 실험실</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hg-cv" role="img" aria-label="종합: 한결의 차트 설정 실험실"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>세로축</span>
             <div class="seg" id="hg-axis"><button data-value="lin" class="on">선형</button><button data-value="log">로그</button></div>

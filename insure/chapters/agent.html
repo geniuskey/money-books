@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -65,10 +63,10 @@
     <div class="sim" id="sim-gp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>스스로 사는 사람 vs 실제로 위험한 사람</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gp-cv" role="img" aria-label="스스로 사는 사람 vs 실제로 위험한 사람"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>확률 체감 배율 w <output id="gp-w-out"></output></span><input type="range" id="gp-w" min="0.1" max="1.5" step="0.05" value="0.4"></label>
-          <label class="ctrl"><span>현재 편향 β <output id="gp-b-out"></output></span><input type="range" id="gp-b" min="0.3" max="1" step="0.05" value="0.7"></label>
+          <label class="ctrl" for="gp-w"><span>확률 체감 배율 w <output id="gp-w-out"></output></span><input type="range" id="gp-w" min="0.1" max="1.5" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="gp-b"><span>현재 편향 β <output id="gp-b-out"></output></span><input type="range" id="gp-b" min="0.3" max="1" step="0.05" value="0.7"></label>
           <label class="check"><input type="checkbox" id="gp-pro" checked> 미루기(의향이 있어도 해마다 20%만 실제로 가입)</label>
           <label class="check"><input type="checkbox" id="gp-adv"> 설계사가 니즈를 환기한다</label>
           <div class="btn-row"><button class="btn" id="gp-re">20년 다시 돌리기</button></div>
@@ -97,10 +95,10 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>몇 개를 비교할 것인가: 혼자 고르기 vs 맡기기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="몇 개를 비교할 것인가: 혼자 고르기 vs 맡기기"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>내 시간의 가치(시간당) <output id="sc-wage-out"></output></span><input type="range" id="sc-wage" min="5000" max="100000" step="5000" value="30000"></label>
-          <label class="ctrl"><span>상품 이해도 <output id="sc-lit-out"></output></span><input type="range" id="sc-lit" min="0" max="100" step="5" value="40"></label>
+          <label class="ctrl" for="sc-wage"><span>내 시간의 가치(시간당) <output id="sc-wage-out"></output></span><input type="range" id="sc-wage" min="5000" max="100000" step="5000" value="30000"></label>
+          <label class="ctrl" for="sc-lit"><span>상품 이해도 <output id="sc-lit-out"></output></span><input type="range" id="sc-lit" min="0" max="100" step="5" value="40"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>고른 상품의 가치</span><span><i style="background:var(--bad)"></i>비교에 쓴 시간 비용</span><span><i style="background:var(--accent)"></i>혼자: 순가치</span><span><i style="background:var(--accent-2)"></i>설계사에게 맡김: 순가치</span></div>
@@ -180,10 +178,10 @@
     <div class="sim" id="sim-ch">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 보장, 채널별 보험료와 상담 깊이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ch-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ch-cv" role="img" aria-label="같은 보장, 채널별 보험료와 상담 깊이"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ch-prod"><button data-value="term" class="on">정기 3억</button><button data-value="cancer">암 진단 3천</button><button data-value="whole">종신 1억</button></div>
-          <label class="ctrl"><span>가입 나이(남) <output id="ch-age-out"></output></span><input type="range" id="ch-age" min="25" max="50" step="1" value="32"></label>
+          <label class="ctrl" for="ch-age"><span>가입 나이(남) <output id="ch-age-out"></output></span><input type="range" id="ch-age" min="25" max="50" step="1" value="32"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -245,10 +243,10 @@
     <div class="sim" id="sim-cl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>20년 동안 놓치는 보험금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cl-cv" role="img" aria-label="20년 동안 놓치는 보험금"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="cl-mode"><button data-value="self" class="on">혼자</button><button data-value="adv">설계사 도움</button></div>
-          <label class="ctrl"><span>혼자일 때 소액 청구를 놓치는 비율 <output id="cl-m-out"></output></span><input type="range" id="cl-m" min="0" max="60" step="5" value="30"></label>
+          <label class="ctrl" for="cl-m"><span>혼자일 때 소액 청구를 놓치는 비율 <output id="cl-m-out"></output></span><input type="range" id="cl-m" min="0" max="60" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="cl-auto"> 실손24 전산 청구를 쓴다</label>
           <div class="btn-row"><button class="btn" id="cl-re">다른 20년</button></div>
         </div>
@@ -304,11 +302,11 @@
     <div class="sim" id="sim-cr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>신뢰재 시장: 정직한 설계사는 살아남는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cr-cv" role="img" aria-label="신뢰재 시장: 정직한 설계사는 살아남는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>평판 가시성 <output id="cr-r-out"></output></span><input type="range" id="cr-r" min="0" max="1" step="0.05" value="0.2"></label>
-          <label class="ctrl"><span>감독 강도(적발 확률) <output id="cr-a-out"></output></span><input type="range" id="cr-a" min="0" max="0.3" step="0.01" value="0.05"></label>
-          <label class="ctrl"><span>수수료 격차 <output id="cr-g-out"></output></span><input type="range" id="cr-g" min="0" max="1" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="cr-r"><span>평판 가시성 <output id="cr-r-out"></output></span><input type="range" id="cr-r" min="0" max="1" step="0.05" value="0.2"></label>
+          <label class="ctrl" for="cr-a"><span>감독 강도(적발 확률) <output id="cr-a-out"></output></span><input type="range" id="cr-a" min="0" max="0.3" step="0.01" value="0.05"></label>
+          <label class="ctrl" for="cr-g"><span>수수료 격차 <output id="cr-g-out"></output></span><input type="range" id="cr-g" min="0" max="1" step="0.05" value="0.5"></label>
           <div class="btn-row"><button class="btn primary" id="cr-play">일시정지</button><button class="btn" id="cr-re">처음부터</button></div>
         </div>
       </div>
@@ -361,10 +359,10 @@
     <div class="sim" id="sim-co">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>신입 설계사 100명의 3년과 고아계약</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="co-cv"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="co-cv" role="img" aria-label="신입 설계사 100명의 3년과 고아계약"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>첫해 월 이탈률 <output id="co-h1-out"></output></span><input type="range" id="co-h1" min="1" max="12" step="0.5" value="6"></label>
-          <label class="ctrl"><span>2년차부터 월 이탈률 <output id="co-h2-out"></output></span><input type="range" id="co-h2" min="0.5" max="6" step="0.5" value="2"></label>
+          <label class="ctrl" for="co-h1"><span>첫해 월 이탈률 <output id="co-h1-out"></output></span><input type="range" id="co-h1" min="1" max="12" step="0.5" value="6"></label>
+          <label class="ctrl" for="co-h2"><span>2년차부터 월 이탈률 <output id="co-h2-out"></output></span><input type="range" id="co-h2" min="0.5" max="6" step="0.5" value="2"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>남아 있는 설계사</span><span><i style="background:var(--warn)"></i>그동안 판 계약 중 고아계약 비율</span></div>
@@ -374,7 +372,7 @@
         <div class="stat"><span class="k">남은 설계사</span><span class="v" id="co-o-s">—</span></div>
         <div class="stat"><span class="k">고아계약 비율</span><span class="v" id="co-o-o">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(첫해 월 6%, 이후 월 2%)에서 13개월 시점을 본다. 100명 중 47명, 절반이 안 되게 남는다. ② 36개월로 세로선을 옮긴다. 남은 설계사는 열 명 중 세 명꼴이고, 그동안 판 계약의 약 40%가 담당자 없는 계약이 된다. 가입자가 3년 뒤 청구 상담을 하려고 전화했을 때 받을 사람이 없을 확률이다. ③ 첫해 이탈률을 2%로 낮춘다. 정착 교육과 지원이 첫해 이탈을 줄이면 고아계약 비율이 크게 내려간다. 이탈률을 끝까지 올리면 3년 뒤에는 거의 아무도 남지 않는다. (이탈률은 이 책의 교육용 가정이며 실제 정착률 통계가 아니다. 설계사는 남아 있는 동안 매달 같은 수의 계약을 판다고 단순화했고, 계약의 해지는 무시했다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(첫해 월 6%, 이후 월 2%)에서 13개월 시점을 본다. 100명 중 47명, 절반이 안 되게 남는다. ② 36개월로 세로선을 옮긴다. 남은 설계사는 열 명 중 세 명꼴이고, 그동안 판 계약의 약 40%가 담당자 없는 계약이 된다. 가입자가 3년 뒤 청구 상담을 하려고 전화했을 때 받을 사람이 없을 확률이다. ③ 첫해 이탈률을 2%로 낮춘다. 정착 교육과 지원이 첫해 이탈을 줄이면 고아계약 비율이 크게 내려간다. 두 이탈률을 모두 끝까지 올리면 3년 뒤에는 거의 아무도 남지 않는다(100명 중 5명). (이탈률은 이 책의 교육용 가정이며 실제 정착률 통계가 아니다. 설계사는 남아 있는 동안 매달 같은 수의 계약을 판다고 단순화했고, 계약의 해지는 무시했다.)</div>
     </div>
 
     <p>고아계약이 되었다고 보장이 사라지지는 않는다. 보험회사나 GA가 다른 담당자를 배정하고, 청구는 언제든 보험회사에 직접 할 수 있다. 하지만 새 담당자는 그 계약을 판 사람이 아니라 받을 수수료가 거의 없다. 관리가 소홀해지거나, 반대로 새 담당자가 "이 오래된 보험 정리하시고…"라며 승환을 권하는 계기가 되기도 한다. 가입자 입장에서는 오래 일할 설계사를 고르는 것, 그리고 담당자가 바뀌어도 내 보험을 내가 알고 있는 것이 둘 다 중요하다.</p>

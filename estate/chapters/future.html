@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -97,9 +95,9 @@
     <div class="sim" id="sim-pyr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>인구 피라미드를 미래로 밀어 보기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pyr-cv"></canvas><span class="hint">아래 연도 축의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="pyr-cv" role="img" aria-label="인구 피라미드를 미래로 밀어 보기"></canvas><span class="hint">아래 연도 축의 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>2026년 이후 합계출산율 <output id="pyr-f-out"></output></span><input type="range" id="pyr-f" min="0.6" max="1.8" step="0.05" value="0.8"></label>
+          <label class="ctrl" for="pyr-f"><span>2026년 이후 합계출산율 <output id="pyr-f-out"></output></span><input type="range" id="pyr-f" min="0.6" max="1.8" step="0.05" value="0.8"></label>
           <div class="btn-row"><button class="btn primary" id="pyr-go">2025→2072 재생</button></div>
         </div>
       </div>
@@ -134,9 +132,9 @@
     <div class="sim" id="sim-hh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>인구와 가구 사이의 틈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hh-cv"></canvas><span class="hint">오른쪽 아래 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="hh-cv" role="img" aria-label="인구와 가구 사이의 틈"></canvas><span class="hint">오른쪽 아래 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>2055년까지 인구 변화 <output id="hh-p-out"></output></span><input type="range" id="hh-p" min="-35" max="5" step="1" value="-12"></label>
+          <label class="ctrl" for="hh-p"><span>2055년까지 인구 변화 <output id="hh-p-out"></output></span><input type="range" id="hh-p" min="-35" max="5" step="1" value="-12"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -198,12 +196,12 @@
     <div class="sim" id="sim-vc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가구는 줄고 집은 지어질 때</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="vc-cv" role="img" aria-label="가구는 줄고 집은 지어질 때"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="vc-r"><button data-value="3.9">서울에서 출발(3.9%)</button><button data-value="8.5" class="on">전국(8.5%)</button><button data-value="15.2">전남(15.2%)</button></div>
-          <label class="ctrl"><span>가구 수 변화(연) <output id="vc-d-out"></output></span><input type="range" id="vc-d" min="-2" max="1.5" step="0.1" value="-0.5"></label>
-          <label class="ctrl"><span>새로 짓는 집(연, 재고 대비) <output id="vc-s-out"></output></span><input type="range" id="vc-s" min="0" max="2.5" step="0.1" value="1"></label>
-          <label class="ctrl"><span>철거되는 집(연) <output id="vc-x-out"></output></span><input type="range" id="vc-x" min="0" max="1.5" step="0.1" value="0.3"></label>
+          <label class="ctrl" for="vc-d"><span>가구 수 변화(연) <output id="vc-d-out"></output></span><input type="range" id="vc-d" min="-2" max="1.5" step="0.1" value="-0.5"></label>
+          <label class="ctrl" for="vc-s"><span>새로 짓는 집(연, 재고 대비) <output id="vc-s-out"></output></span><input type="range" id="vc-s" min="0" max="2.5" step="0.1" value="1"></label>
+          <label class="ctrl" for="vc-x"><span>철거되는 집(연) <output id="vc-x-out"></output></span><input type="range" id="vc-x" min="0" max="1.5" step="0.1" value="0.3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -225,10 +223,10 @@
     <div class="sim" id="sim-rg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>젊은 사람이 일자리를 따라가면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rg-cv" role="img" aria-label="젊은 사람이 일자리를 따라가면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>일자리 증가율 차이(X − D) <output id="rg-g-out"></output></span><input type="range" id="rg-g" min="0" max="3" step="0.1" value="1.5"></label>
-          <label class="ctrl"><span>이동의 어려움 <output id="rg-c-out"></output></span><input type="range" id="rg-c" min="0" max="3" step="0.1" value="1"></label>
+          <label class="ctrl" for="rg-g"><span>일자리 증가율 차이(X − D) <output id="rg-g-out"></output></span><input type="range" id="rg-g" min="0" max="3" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="rg-c"><span>이동의 어려움 <output id="rg-c-out"></output></span><input type="range" id="rg-c" min="0" max="3" step="0.1" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -299,11 +297,11 @@
     <div class="sim" id="sim-hp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>주택연금의 빚과 집값이 만나는 나이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hp-cv"></canvas><span class="hint">세로선을 끌어 정산 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="hp-cv" role="img" aria-label="주택연금의 빚과 집값이 만나는 나이"></canvas><span class="hint">세로선을 끌어 정산 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가입 나이 <output id="hp-a-out"></output></span><input type="range" id="hp-a" min="55" max="80" step="1" value="66"></label>
-          <label class="ctrl"><span>집값 변화(연) <output id="hp-g-out"></output></span><input type="range" id="hp-g" min="-3" max="3" step="0.5" value="0"></label>
-          <label class="ctrl"><span>대출 금리(연) <output id="hp-r-out"></output></span><input type="range" id="hp-r" min="3" max="7" step="0.25" value="4.5"></label>
+          <label class="ctrl" for="hp-a"><span>가입 나이 <output id="hp-a-out"></output></span><input type="range" id="hp-a" min="55" max="80" step="1" value="66"></label>
+          <label class="ctrl" for="hp-g"><span>집값 변화(연) <output id="hp-g-out"></output></span><input type="range" id="hp-g" min="-3" max="3" step="0.5" value="0"></label>
+          <label class="ctrl" for="hp-r"><span>대출 금리(연) <output id="hp-r-out"></output></span><input type="range" id="hp-r" min="3" max="7" step="0.25" value="4.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -332,7 +330,7 @@
     <div class="sim" id="sim-rr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 인구, 다른 금리</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rr-cv"></canvas><span class="hint">오른쪽 끝 두 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="rr-cv" role="img" aria-label="같은 인구, 다른 금리"></canvas><span class="hint">오른쪽 끝 두 손잡이를 위아래로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">저금리 가설의 30년 뒤 가격 지수</span><span class="v" id="rr-o-l">—</span></div>
@@ -370,12 +368,12 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>30년 지역 수요 시나리오</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="30년 지역 수요 시나리오"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sc-r"><button data-value="B">경기 B시형(가구 증가)</button><button data-value="D" class="on">지방 D시형(인구 감소)</button></div>
-          <label class="ctrl"><span>30년 인구 변화(대부분 계산) <output id="sc-p-out"></output></span><input type="range" id="sc-p" min="-45" max="20" step="1" value="-30"></label>
-          <label class="ctrl"><span>30년 뒤 가구원 수(추세) <output id="sc-s-out"></output></span><input type="range" id="sc-s" min="1.4" max="2.4" step="0.05" value="1.75"></label>
-          <label class="ctrl"><span>새로 짓는 집(연, 정책) <output id="sc-k-out"></output></span><input type="range" id="sc-k" min="0" max="2" step="0.1" value="0.4"></label>
+          <label class="ctrl" for="sc-p"><span>30년 인구 변화(대부분 계산) <output id="sc-p-out"></output></span><input type="range" id="sc-p" min="-45" max="20" step="1" value="-30"></label>
+          <label class="ctrl" for="sc-s"><span>30년 뒤 가구원 수(추세) <output id="sc-s-out"></output></span><input type="range" id="sc-s" min="1.4" max="2.4" step="0.05" value="1.75"></label>
+          <label class="ctrl" for="sc-k"><span>새로 짓는 집(연, 정책) <output id="sc-k-out"></output></span><input type="range" id="sc-k" min="0" max="2" step="0.1" value="0.4"></label>
         </div>
       </div>
       <div class="sim-readout">

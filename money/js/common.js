@@ -92,7 +92,7 @@
       else if (eok > 0) s = eok.toLocaleString("ko-KR") + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만" : "") + unit;
       else s = rest.toLocaleString("ko-KR") + "만" + unit;
     }
-    return (neg ? "−" : "") + s.trim();
+    return (neg && /[1-9]/.test(s) ? "−" : "") + s.trim();   // 반올림해 0이 되면 부호를 붙이지 않는다
   };
   /** 축 눈금용 짧은 원화: 1.2억, 3,500만, 800만, 5만, 9천 */
   MB.wonAxis = function (x) {

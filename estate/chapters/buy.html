@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -108,10 +106,10 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>잔금일을 전세 만기에 맞추기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tl-cv"></canvas><span class="hint">계약일·잔금일 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="잔금일을 전세 만기에 맞추기"></canvas><span class="hint">계약일·잔금일 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>계약금 비율 <output id="tl-d-out"></output></span><input type="range" id="tl-d" min="5" max="20" step="1" value="10"></label>
-          <label class="ctrl"><span>중도금 비율 <output id="tl-m-out"></output></span><input type="range" id="tl-m" min="0" max="40" step="5" value="0"></label>
+          <label class="ctrl" for="tl-d"><span>계약금 비율 <output id="tl-d-out"></output></span><input type="range" id="tl-d" min="5" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="tl-m"><span>중도금 비율 <output id="tl-m-out"></output></span><input type="range" id="tl-m" min="0" max="40" step="5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -166,9 +164,9 @@
     <div class="sim" id="sim-cx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시세가 움직이면 누가 계약을 깨고 싶어지나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cx-cv"></canvas><span class="hint">아래 손잡이를 끌어 계약 뒤 시세 변화를 고른다</span></div>
+        <div class="sim-view"><canvas id="cx-cv" role="img" aria-label="시세가 움직이면 누가 계약을 깨고 싶어지나"></canvas><span class="hint">아래 손잡이를 끌어 계약 뒤 시세 변화를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>계약금 비율 <output id="cx-d-out"></output></span><input type="range" id="cx-d" min="1" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="cx-d"><span>계약금 비율 <output id="cx-d-out"></output></span><input type="range" id="cx-d" min="1" max="20" step="1" value="10"></label>
           <label class="check"><input type="checkbox" id="cx-mid"> 중도금 지급(이행 착수)</label>
         </div>
       </div>
@@ -229,7 +227,7 @@
     <div class="sim" id="sim-br">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>중개보수 상한: 거래 금액에 따른 계단</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="br-cv"></canvas><span class="hint">손잡이를 끌어 거래 금액을 고른다</span></div>
+        <div class="sim-view"><canvas id="br-cv" role="img" aria-label="중개보수 상한: 거래 금액에 따른 계단"></canvas><span class="hint">손잡이를 끌어 거래 금액을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="br-kind"><button data-value="sale" class="on">매매</button><button data-value="lease">전세(임대차)</button></div>
           <div class="seg" id="br-sc"><button data-value="18" class="on">18억원까지</button><button data-value="50">50억원까지</button></div>
@@ -246,7 +244,7 @@
     </div>
 
     <p>9억원 바로 위의 집을 사면 그 아래 집보다 보수 상한이 약 90만원 높다. 계단의 높이는 구간 경계에서 요율 차이(0.1%p)에 경계 금액을 곱한 값이다. 9억원에서 90만원, 12억원에서 120만원, 15억원에서 150만원이 뛴다. 상한이라는 점을 기억하면 이 계단은 협상의 근거가 된다. 계약 전에 보수 요율과 금액을 중개사와 서면으로 정해 두면 잔금일에 다툴 일이 줄어든다.</p>
-    <p>서울에서는 이 계단의 위쪽이 낯설지 않다. 2026년 8월 KB부동산 기준 서울 아파트 평균 매매가격은 16억원대(16억 739만원)이고, 한강 이남 11개구의 중위가격도 16억원대다. 15억원 이상은 0.7% 한 구간뿐이라, 2026년에 40억원대 거래가 나온 서울 강남권 84㎡를 40억원에 사면 매수인 쪽 상한만 2,800만원(부가가치세 포함 3,080만원)이다. 하늘네 후보 6억 2,000만원의 보수 상한 248만원보다 11배 넘게 많다. 집값이 16배 넘게 차이 나는데 보수 차이가 그보다 작은 것은, 요율이 구간마다 오르기는 해도 0.4%에서 0.7%까지만 오르기 때문이다.</p>
+    <p>서울에서는 이 계단의 위쪽이 낯설지 않다. 2026년 8월 KB부동산 기준 서울 아파트 평균 매매가격은 16억원대(16억 739만원)이고, 한강 이남 11개구의 중위가격도 16억원대다. 15억원 이상은 0.7% 한 구간뿐이라, 2026년에 40억원대 거래가 나온 서울 강남권 84㎡를 40억원에 사면 매수인 쪽 상한만 2,800만원(부가가치세 포함 3,080만원)이다. 하늘네 후보 6억 2,000만원의 보수 상한 248만원보다 11배 넘게 많다. 집값은 6.5배 차이인데 보수 차이가 그보다 큰 것은, 요율이 0.4%에서 0.7%로 1.75배 오르기 때문이다.</p>
 
     <div class="callout pro">
       <strong>보수는 계약 전에, 숫자로 정한다</strong>
@@ -268,7 +266,7 @@
     <div class="sim" id="sim-acq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>취득세율, 낼 세금, 1억원을 더 낼 때 느는 세금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="acq-cv"></canvas><span class="hint">손잡이를 끌어 집값을 고른다</span></div>
+        <div class="sim-view"><canvas id="acq-cv" role="img" aria-label="취득세율, 낼 세금, 1억원을 더 낼 때 느는 세금"></canvas><span class="hint">손잡이를 끌어 집값을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="acq-sc"><button data-value="15" class="on">15억원까지</button><button data-value="50">50억원까지</button></div>
           <div class="seg" id="acq-h"><button data-value="1" class="on">무주택→1주택</button><button data-value="t">일시적 2주택</button><button data-value="r2">조정지역 2주택</button><button data-value="u3">비조정 3주택</button></div>
@@ -282,13 +280,13 @@
         <div class="stat"><span class="k">낼 세금(합계)</span><span class="v" id="acq-o-t">—</span></div>
         <div class="stat"><span class="k">1억원 더 낼 때</span><span class="v" id="acq-o-m">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 6억 2,000만원(기본값)에서 생애최초 감면을 켜고 끈다. 세율은 1.13%, 감면 200만원이 빠지면 낼 세금이 약 773만원에서 573만원으로 준다. ② 손잡이를 8억 9,000만원 근처로 끈다. 아래쪽 점선(1억원을 더 낼 때 느는 세금)이 10% 가까이 올라갔다가 9억원을 넘는 순간 3%로 떨어진다. 세율의 절벽은 사라졌지만 한계 부담의 절벽은 남았다. ③ '조정지역 2주택'을 고른다. 세율이 8%로 뛰어 6억 2,000만원 집의 세금이 5,208만원이 된다. 집을 한 채 더 사는 일을 비싸게 만드는 중과다. ④ '50억원까지'를 고르고 '무주택→1주택'으로 40억원에 놓는다. 세율 3%로 취득세 1억 2,000만원, 지방교육세 1,200만원을 더해 1억 3,200만원이다. 생애최초 감면은 12억원 이하에만 있어 사라지고, 9억원 위로는 실효 세율이 3.3%로 평평하다. (2026년 기준 지방세법의 세율과 지방교육세·농어촌특별세를 교육용으로 단순화한 엔진 RE.acqTax로 계산했다. 생애최초 감면은 12억원 이하, 최대 200만원. 실제 세액은 위택스 모의계산이나 세무 전문가에게 확인한다.)</div>
+      <div class="sim-note">해볼 것: ① 6억 2,000만원(기본값)에서 생애최초 감면을 켜고 끈다. 세율은 1.13%, 감면 200만원이 빠지면 낼 세금이 약 773만원에서 573만원으로 준다. ② 손잡이를 8억 9,000만원 근처로 끈다. 아래쪽 점선(1억원을 더 낼 때 느는 세금)이 10% 가까이 올라갔다가 9억원을 넘는 순간 3.3%로 떨어진다. 세율의 절벽은 사라졌지만 한계 부담의 절벽은 남았다. ③ '조정지역 2주택'을 고른다. 세율이 8%로 뛰어 6억 2,000만원 집의 세금이 5,208만원이 된다. 집을 한 채 더 사는 일을 비싸게 만드는 중과다. ④ '50억원까지'를 고르고 '무주택→1주택'으로 40억원에 놓는다. 세율 3%로 취득세 1억 2,000만원, 지방교육세 1,200만원을 더해 1억 3,200만원이다. 생애최초 감면은 12억원 이하에만 있어 사라지고, 9억원 위로는 실효 세율이 3.3%로 평평하다. (2026년 기준 지방세법의 세율과 지방교육세·농어촌특별세를 교육용으로 단순화한 엔진 RE.acqTax로 계산했다. 생애최초 감면은 12억원 이하, 최대 200만원. 실제 세액은 위택스 모의계산이나 세무 전문가에게 확인한다.)</div>
     </div>
 
     <p>위쪽 굵은 선(실효 세율)은 6억원에서 9억원까지 이어지는 비탈이고, 아래쪽 점선이 '한 걸음 더'의 비용이다. 이 차이는 협상에서 의미가 있다. 8억 9,000만원짜리 집을 9,000만원 깎아 8억원에 사면 취득세만 약 820만원 준다. 깎은 돈의 9%가 넘는다. 반대로 9억 2,000만원과 9억 8,000만원 사이의 협상에서는 깎은 돈의 3.3%만 세금에서 준다. 같은 1,000만원의 가격 협상이 구간에 따라 다른 무게를 갖는다.</p>
 
     <p><b>생애최초 감면</b>은 본인과 배우자가 한 번도 주택을 가진 적이 없는 가구가 12억원 이하 주택을 살 때 취득세를 최대 200만원 줄여 주는 제도다(지방세특례제한법 제36조의3). 2026년 기준 소득 요건은 없고, 산출세액이 200만원 이하이면 전액 면제된다. 대신 조건이 붙는다. 취득일부터 3개월 안에 그 집에 전입해 살아야 하고, 3년 안에 팔거나 증여하거나 임대로 돌리면 감면받은 세금을 다시 낸다. 일몰은 2028년 말로 알려져 있으나 확인이 필요하고, 40세 미만에게 감면을 300만원으로 늘리는 안은 2026 지방세제 개편안에 담겨 추진 중이다(확정 전).</p>
-    <p><b>다주택 중과</b>는 반대 방향의 장치다. 취득 후 주택 수가 조정대상지역에서 2주택이면 8%, 3주택 이상이면 12%, 그 밖의 지역에서는 3주택 8%, 4주택 이상 12%의 세율이 적용된다(지방세법 제13조의2). 이사 때문에 새집을 먼저 사고 헌집을 나중에 파는 <span class="term">일시적 2주택</span>은 정해진 기한 안에 종전 주택을 처분하는 조건으로 일반세율을 적용받는다. 이 처분 기한은 취득세와 양도소득세에서 따로 정해져 있고, 양도소득세 쪽은 두 집이 모두 조정대상지역이면 2년(2026년 10월 1일 시행, 그 전 취득·계약분은 3년), 그 밖은 3년이다. 취득세 쪽 처분 기한은 대체로 3년으로 안내되나 확인이 필요하다.</p>
+    <p><b>다주택 중과</b>는 반대 방향의 장치다. 취득 후 주택 수가 조정대상지역에서 2주택이면 8%, 3주택 이상이면 12%, 그 밖의 지역에서는 3주택 8%, 4주택 이상 12%의 세율이 적용된다(지방세법 제13조의2). 이사 때문에 새집을 먼저 사고 헌집을 나중에 파는 <span class="term">일시적 2주택</span>은 정해진 기한 안에 종전 주택을 처분하는 조건으로 일반세율을 적용받는다. 이 처분 기한은 취득세와 양도소득세에서 따로 정해져 있고, 양도소득세 쪽은 두 집이 모두 조정대상지역이면 2년(2026년 10월 1일 양도분부터, 2026년 8월 3일까지 새집을 샀거나 계약금을 냈으면 3년), 그 밖은 3년이다. 취득세 쪽 처분 기한은 대체로 3년으로 안내되나 확인이 필요하다.</p>
   </section>
 
   <section id="filing">
@@ -299,11 +297,11 @@
     <div class="sim" id="sim-bd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>국민주택채권을 사서 바로 팔면 남는 비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="국민주택채권을 사서 바로 팔면 남는 비용"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>공시가격(시가표준액) <output id="bd-v-out"></output></span><input type="range" id="bd-v" min="1" max="30" step="0.1" value="4.3"></label>
-          <label class="ctrl"><span>매입 비율 <output id="bd-r-out"></output></span><input type="range" id="bd-r" min="1" max="3.1" step="0.1" value="2.5"></label>
-          <label class="ctrl"><span>즉시 매도 할인율 <output id="bd-d-out"></output></span><input type="range" id="bd-d" min="2" max="14" step="0.5" value="7"></label>
+          <label class="ctrl" for="bd-v"><span>공시가격(시가표준액) <output id="bd-v-out"></output></span><input type="range" id="bd-v" min="1" max="30" step="0.1" value="4.3"></label>
+          <label class="ctrl" for="bd-r"><span>매입 비율 <output id="bd-r-out"></output></span><input type="range" id="bd-r" min="1" max="3.1" step="0.1" value="2.5"></label>
+          <label class="ctrl" for="bd-d"><span>즉시 매도 할인율 <output id="bd-d-out"></output></span><input type="range" id="bd-d" min="2" max="14" step="0.5" value="7"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -344,9 +342,9 @@
     <div class="sim" id="sim-sl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>남궁현이 C아파트를 팔면 손에 남는 돈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sl-cv" role="img" aria-label="남궁현이 C아파트를 팔면 손에 남는 돈"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>매도 가격 <output id="sl-p-out"></output></span><input type="range" id="sl-p" min="4.5" max="8" step="0.05" value="6.2"></label>
+          <label class="ctrl" for="sl-p"><span>매도 가격 <output id="sl-p-out"></output></span><input type="range" id="sl-p" min="4.5" max="8" step="0.05" value="6.2"></label>
           <div class="seg" id="sl-way"><button data-value="carry" class="on">세입자 낀 채 매도</button><button data-value="vacant">만기에 비우고 매도</button></div>
         </div>
       </div>
@@ -355,7 +353,7 @@
         <div class="stat"><span class="k">손에 남는 돈(세전)</span><span class="v" id="sl-o-out">—</span></div>
         <div class="stat"><span class="k">넣은 돈 대비</span><span class="v" id="sl-o-d">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값 6억 2,000만원에서 세입자를 낀 채 팔면 보증금 4억원을 매수인이 떠안고, 남궁현에게 2억 2,000만원에서 중개보수 248만원을 뺀 약 2억 1,752만원이 남는다. 넣은 돈 2억 8,000만원보다 약 6,248만원 적다. ② 매도 가격을 6억 8,000만원(산 값)까지 올린다. 그래도 넣은 돈을 다 찾지 못한다. 역전세로 돌려준 5,000만원과 중개보수가 남기 때문이다. ③ '만기에 비우고 매도'를 고른다. 실거주할 매수인도 살 수 있어 사려는 사람이 늘어나는 대신, 만기까지 기다리고 하늘네에게 보증금 4억원 전액을 돌려줄 돈을 먼저 마련해야 한다. (그동안 받은 이익이나 낸 세금, 2021년의 취득세는 넣지 않았다. 양도소득세는 14장에서 계산한다. 시세는 교육용 값이다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값 6억 2,000만원에서 세입자를 낀 채 팔면 보증금 4억원을 매수인이 떠안고, 남궁현에게 2억 2,000만원에서 중개보수 248만원을 뺀 약 2억 1,752만원이 남는다. 넣은 돈 2억 8,000만원보다 약 6,248만원 적다. ② 매도 가격을 6억 8,000만원(산 값)까지 올린다. 역전세로 돌려준 5,000만원은 매수인이 떠안는 보증금이 그만큼 작아 되찾지만, 매도 중개보수 272만원만큼 넣은 돈에 못 미친다. ③ '만기에 비우고 매도'를 고른다. 실거주할 매수인도 살 수 있어 사려는 사람이 늘어나는 대신, 만기까지 기다리고 하늘네에게 보증금 4억원 전액을 돌려줄 돈을 먼저 마련해야 한다. (그동안 받은 이익이나 낸 세금, 2021년의 취득세는 넣지 않았다. 양도소득세는 14장에서 계산한다. 시세는 교육용 값이다.)</div>
     </div>
 
     <p>남궁현의 숫자는 갭투자의 비대칭을 그대로 보여 준다. 집값이 9% 내렸을 뿐인데 그가 넣은 돈은 4분의 1 가까이 줄었다. 그가 집을 살 때 쓴 지렛대(보증금)가 손실도 키웠다(<a href="leverage.html">10장</a>). 이 가격 변화는 어느 힘에서 왔는가. 2021년의 고점은 낮은 금리와 기대가 겹친 시기였고, 2022년 이후의 하락에는 금리 상승이 가장 큰 몫을 했다(<a href="value.html">3장</a>). 거기에 B시 인근의 입주 물량(<a href="supply.html">4장</a>)과 대출 규제의 변화가 더해졌다. C아파트 자체는 그대로인데 그 위를 지나간 힘들이 값을 바꿨다. 이 책은 그 몫을 정확히 나누지는 않는다. 다만 매도인의 손실이 대개 '집'이 아니라 '시점과 지렛대'에서 온다는 것은 분명하다.</p>
@@ -374,13 +372,13 @@
     <div class="sim" id="sim-rc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>매수 영수증: 집값 말고 드는 돈 전부</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rc-cv"></canvas><span class="hint">막대를 누르면 그 항목을 설명한다</span></div>
+        <div class="sim-view"><canvas id="rc-cv" role="img" aria-label="매수 영수증: 집값 말고 드는 돈 전부"></canvas><span class="hint">막대를 누르면 그 항목을 설명한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 <output id="rc-p-out"></output></span><input type="range" id="rc-p" min="2" max="50" step="0.1" value="6.2"></label>
+          <label class="ctrl" for="rc-p"><span>집값 <output id="rc-p-out"></output></span><input type="range" id="rc-p" min="2" max="50" step="0.1" value="6.2"></label>
           <div class="seg" id="rc-h"><button data-value="1" class="on">무주택→1주택</button><button data-value="t">일시적 2주택</button><button data-value="r2">조정지역 2주택</button></div>
           <label class="check"><input type="checkbox" id="rc-first" checked> 생애최초 감면</label>
           <label class="check"><input type="checkbox" id="rc-vat" checked> 중개보수 부가세</label>
-          <label class="ctrl"><span>수리비 <output id="rc-r-out"></output></span><input type="range" id="rc-r" min="0" max="6000" step="100" value="1000"></label>
+          <label class="ctrl" for="rc-r"><span>수리비 <output id="rc-r-out"></output></span><input type="range" id="rc-r" min="0" max="6000" step="100" value="1000"></label>
         </div>
       </div>
       <div class="sim-readout">

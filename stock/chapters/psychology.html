@@ -59,8 +59,6 @@
     .ips-card dl { grid-template-columns: 6em 1fr; }
   }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -89,10 +87,10 @@
     <div class="sim" id="sim-vf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가치 함수: 평가이익과 평가손실의 무게</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vf-cv"></canvas><span class="hint">축의 손잡이로 손익, 금색 손잡이로 λ</span></div>
+        <div class="sim-view"><canvas id="vf-cv" role="img" aria-label="가치 함수: 평가이익과 평가손실의 무게"></canvas><span class="hint">축의 손잡이로 손익, 금색 손잡이로 λ</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>손실 회피 계수 λ <output id="vf-lam-out"></output></span><input type="range" id="vf-lam" min="1" max="3" step="0.05" value="2.25"></label>
-          <label class="ctrl"><span>민감도 체감 α <output id="vf-a-out"></output></span><input type="range" id="vf-a" min="0.5" max="1" step="0.01" value="0.88"></label>
+          <label class="ctrl" for="vf-lam"><span>손실 회피 계수 λ <output id="vf-lam-out"></output></span><input type="range" id="vf-lam" min="1" max="3" step="0.05" value="2.25"></label>
+          <label class="ctrl" for="vf-a"><span>민감도 체감 α <output id="vf-a-out"></output></span><input type="range" id="vf-a" min="0.5" max="1" step="0.01" value="0.88"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -114,7 +112,7 @@
       <div class="sim-body side">
         <div class="sim-view">
           <div class="pad"><div class="q-card" id="fr-q">—</div></div>
-          <div><canvas id="fr-cv"></canvas></div>
+          <div><canvas id="fr-cv" role="img" aria-label="확정할까, 운에 맡길까"></canvas></div>
         </div>
         <div class="sim-controls">
           <div class="choice-row"><button class="btn primary" id="fr-a">A: 확정</button><button class="btn primary" id="fr-b">B: 운에 맡긴다</button></div>
@@ -191,7 +189,7 @@
     <div class="sim" id="sim-dp">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>매일 하나씩 팔아야 한다면</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="dp-cv"></canvas><span class="hint">팔 종목의 줄을 누른다</span></div>
+        <div class="sim-view"><canvas id="dp-cv" role="img" aria-label="매일 하나씩 팔아야 한다면"></canvas><span class="hint">팔 종목의 줄을 누른다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="dp-re">새 게임</button><button class="btn" id="dp-auto">아무렇게나 12일 팔기</button></div>
         </div>
@@ -214,10 +212,10 @@
     <div class="sim" id="sim-be">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>본전까지의 거리</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="be-cv"></canvas><span class="hint">곡선의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="be-cv" role="img" aria-label="본전까지의 거리"></canvas><span class="hint">곡선의 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="be-co"><button data-value="nuri">누리식품</button><button data-value="hanbit" class="on">한빛반도체</button><button data-value="byeol">별빛바이오</button></div>
-          <label class="ctrl"><span>그 종목의 기대수익률(연) <output id="be-mu-out"></output></span><input type="range" id="be-mu" min="0" max="0.12" step="0.005" value="0.07"></label>
+          <label class="ctrl" for="be-mu"><span>그 종목의 기대수익률(연) <output id="be-mu-out"></output></span><input type="range" id="be-mu" min="0" max="0.12" step="0.005" value="0.07"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -244,7 +242,7 @@
     <div class="sim" id="sim-an">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>매수가가 보이면 판단이 끌려가는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="an-cv"></canvas><span class="hint">오른쪽 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="an-cv" role="img" aria-label="매수가가 보이면 판단이 끌려가는가"></canvas><span class="hint">오른쪽 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="an-show"><button data-value="on" class="on">매수가 표시</button><button data-value="off">숨김</button></div>
           <div class="btn-row"><button class="btn primary" id="an-ok">확정</button><button class="btn" id="an-re">처음부터</button></div>
@@ -275,10 +273,10 @@
     <div class="sim" id="sim-tn">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>회전율과 1,000명의 10년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tn-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tn-cv" role="img" aria-label="회전율과 1,000명의 10년"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연 회전율 <output id="tn-t-out"></output></span><input type="range" id="tn-t" min="0" max="20" step="0.25" value="2"></label>
-          <label class="ctrl"><span>한 번 갈아엎는 비용(왕복) <output id="tn-c-out"></output></span><input type="range" id="tn-c" min="0.001" max="0.01" step="0.0005" value="0.004"></label>
+          <label class="ctrl" for="tn-t"><span>연 회전율 <output id="tn-t-out"></output></span><input type="range" id="tn-t" min="0" max="20" step="0.25" value="2"></label>
+          <label class="ctrl" for="tn-c"><span>한 번 갈아엎는 비용(왕복) <output id="tn-c-out"></output></span><input type="range" id="tn-c" min="0.001" max="0.01" step="0.0005" value="0.004"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -298,10 +296,10 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>동전으로 매매하는 1,000명</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="동전으로 매매하는 1,000명"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="sv-go">한 달 진행</button><button class="btn" id="sv-auto">자동</button><button class="btn" id="sv-re">다시 뽑기</button></div>
-          <label class="ctrl"><span>한 달 승패의 크기 <output id="sv-k-out"></output></span><input type="range" id="sv-k" min="0.03" max="0.2" step="0.01" value="0.08"></label>
+          <label class="ctrl" for="sv-k"><span>한 달 승패의 크기 <output id="sv-k-out"></output></span><input type="range" id="sv-k" min="0.03" max="0.2" step="0.01" value="0.08"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -326,7 +324,7 @@
       <div class="sim-body side">
         <div class="sim-view">
           <div class="pad"><div class="news-grid" id="nw-grid"></div></div>
-          <div><canvas id="nw-cv"></canvas></div>
+          <div><canvas id="nw-cv" role="img" aria-label="다섯 개만 읽을 수 있다면"></canvas></div>
         </div>
         <div class="sim-controls">
           <div class="seg" id="nw-pos"><button data-value="own" class="on">100주 보유 중</button><button data-value="none">보유하지 않음</button></div>
@@ -350,9 +348,9 @@
     <div class="sim" id="sim-rc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지난 수익률은 다음 수익률을 알려 주는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rc-cv" role="img" aria-label="지난 수익률은 다음 수익률을 알려 주는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기대를 만드는 기간 <output id="rc-l-out"></output></span><input type="range" id="rc-l" min="3" max="36" step="1" value="12"></label>
+          <label class="ctrl" for="rc-l"><span>기대를 만드는 기간 <output id="rc-l-out"></output></span><input type="range" id="rc-l" min="3" max="36" step="1" value="12"></label>
           <label class="check"><input type="checkbox" id="rc-path"> 시간 순서대로 선 잇기</label>
         </div>
       </div>
@@ -402,9 +400,9 @@
     <div class="sim" id="sim-bb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>추세 추종자가 많아지면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bb-cv" role="img" aria-label="추세 추종자가 많아지면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>추세 추종자 비율 <output id="bb-f-out"></output></span><input type="range" id="bb-f" min="0" max="0.9" step="0.05" value="0.6"></label>
+          <label class="ctrl" for="bb-f"><span>추세 추종자 비율 <output id="bb-f-out"></output></span><input type="range" id="bb-f" min="0" max="0.9" step="0.05" value="0.6"></label>
           <div class="btn-row"><button class="btn primary" id="bb-play">다시 재생</button><button class="btn" id="bb-seed">다시 뽑기</button></div>
           <label class="check"><input type="checkbox" id="bb-log" checked> 로그 축</label>
         </div>
@@ -432,7 +430,7 @@
     <div class="sim" id="sim-ck">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>계좌를 얼마나 자주 여는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ck-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ck-cv" role="img" aria-label="계좌를 얼마나 자주 여는가"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ck-f"><button data-value="1" class="on">매일</button><button data-value="5">매주</button><button data-value="21">매월</button><button data-value="63">분기</button><button data-value="252">매년</button></div>
           <div class="btn-row"><button class="btn" id="ck-play">다시 재생</button></div>
@@ -457,9 +455,9 @@
     <div class="sim" id="sim-gp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사고파는 타이밍이 깎는 수익</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gp-cv" role="img" aria-label="사고파는 타이밍이 깎는 수익"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>추격 강도 <output id="gp-k-out"></output></span><input type="range" id="gp-k" min="0" max="3" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="gp-k"><span>추격 강도 <output id="gp-k-out"></output></span><input type="range" id="gp-k" min="0" max="3" step="0.1" value="1.5"></label>
           <label class="check"><input type="checkbox" id="gp-panic"> 공포 매도와 늦은 재진입</label>
         </div>
       </div>
@@ -483,7 +481,7 @@
       <div class="sim-body side">
         <div class="sim-view">
           <div class="pad"><div class="q-card" id="br-msg">—</div></div>
-          <div><canvas id="br-cv"></canvas></div>
+          <div><canvas id="br-cv" role="img" aria-label="약세장을 한 주씩 지나간다"></canvas></div>
         </div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="br-next">다음 주</button><button class="btn" id="br-fast">한 달씩 자동</button></div>
@@ -553,11 +551,11 @@
       <div class="sim-body side">
         <div class="sim-view">
           <div class="pad ips-wrap"><div class="ips-card" id="ip-card"></div></div>
-          <div><canvas id="ip-cv"></canvas></div>
+          <div><canvas id="ip-cv" role="img" aria-label="한 장짜리 투자 정책서 만들기"></canvas></div>
         </div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주식 비중 <output id="ip-s-out"></output></span><input type="range" id="ip-s" min="0.2" max="1" step="0.05" value="0.7"></label>
-          <label class="ctrl"><span>주식 중 위성(개별 종목) <output id="ip-w-out"></output></span><input type="range" id="ip-w" min="0" max="0.5" step="0.05" value="0.2"></label>
+          <label class="ctrl" for="ip-s"><span>주식 비중 <output id="ip-s-out"></output></span><input type="range" id="ip-s" min="0.2" max="1" step="0.05" value="0.7"></label>
+          <label class="ctrl" for="ip-w"><span>주식 중 위성(개별 종목) <output id="ip-w-out"></output></span><input type="range" id="ip-w" min="0" max="0.5" step="0.05" value="0.2"></label>
           <div class="seg" id="ip-dd"><button data-value="-0.2">감내 −20%</button><button data-value="-0.3" class="on">−30%</button><button data-value="-0.4">−40%</button></div>
           <div class="seg" id="ip-rb"><button data-value="0">리밸런싱 안 함</button><button data-value="252" class="on">연 1회</button><button data-value="126">반기</button></div>
           <div class="seg" id="ip-ck"><button data-value="1">매일 확인</button><button data-value="21" class="on">매월</button><button data-value="63">분기</button></div>

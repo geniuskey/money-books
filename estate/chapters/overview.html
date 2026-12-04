@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -98,10 +96,10 @@
     <div class="sim" id="sim-bs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>집값이 움직이면 우리 집 재산은</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bs-cv" role="img" aria-label="집값이 움직이면 우리 집 재산은"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="bs-who"><button data-value="avg" class="on">평균 가구</button><button data-value="rent">하늘네(전세)</button><button data-value="buy">하늘네(매수 가정)</button></div>
-          <label class="ctrl"><span>집값 변화 <output id="bs-g-out"></output></span><input type="range" id="bs-g" min="-30" max="30" step="1" value="10"></label>
+          <label class="ctrl" for="bs-g"><span>집값 변화 <output id="bs-g-out"></output></span><input type="range" id="bs-g" min="-30" max="30" step="1" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -128,9 +126,9 @@
     <div class="sim" id="sim-map">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지도 위에서 집을 옮기면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="map-cv"></canvas><span class="hint">집을 끌어 옮긴다</span></div>
+        <div class="sim-view"><canvas id="map-cv" role="img" aria-label="지도 위에서 집을 옮기면"></canvas><span class="hint">집을 끌어 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>건물 나이 <output id="map-age-out"></output></span><input type="range" id="map-age" min="0" max="40" step="1" value="15"></label>
+          <label class="ctrl" for="map-age"><span>건물 나이 <output id="map-age-out"></output></span><input type="range" id="map-age" min="0" max="40" step="1" value="15"></label>
           <label class="check"><input type="checkbox" id="map-new"> 새 노선 개통(점선)</label>
         </div>
       </div>
@@ -153,9 +151,9 @@
     <div class="sim" id="sim-cost">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사고팔 때 드는 돈, 몇 년에 나눠 낼까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cost-cv"></canvas><span class="hint">막대를 누르면 그 연수를 고른다</span></div>
+        <div class="sim-view"><canvas id="cost-cv" role="img" aria-label="사고팔 때 드는 돈, 몇 년에 나눠 낼까"></canvas><span class="hint">막대를 누르면 그 연수를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 <output id="cost-p-out"></output></span><input type="range" id="cost-p" min="2" max="50" step="0.2" value="6.2"></label>
+          <label class="ctrl" for="cost-p"><span>집값 <output id="cost-p-out"></output></span><input type="range" id="cost-p" min="2" max="50" step="0.2" value="6.2"></label>
           <div class="seg" id="cost-h"><button data-value="1" class="on">1주택</button><button data-value="2">조정대상지역 2주택</button></div>
           <label class="check"><input type="checkbox" id="cost-first"> 생애최초 감면</label>
         </div>
@@ -190,10 +188,10 @@
     <div class="sim" id="sim-lev">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>레버리지 확대경</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lev-cv"></canvas><span class="hint">아래 손잡이를 끌어 집값 변화를 고른다</span></div>
+        <div class="sim-view"><canvas id="lev-cv" role="img" aria-label="레버리지 확대경"></canvas><span class="hint">아래 손잡이를 끌어 집값 변화를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>LTV(집값 중 대출) <output id="lev-l-out"></output></span><input type="range" id="lev-l" min="0" max="90" step="5" value="60"></label>
-          <label class="ctrl"><span>대출 금리 <output id="lev-r-out"></output></span><input type="range" id="lev-r" min="1" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="lev-l"><span>LTV(집값 중 대출) <output id="lev-l-out"></output></span><input type="range" id="lev-l" min="0" max="90" step="5" value="60"></label>
+          <label class="ctrl" for="lev-r"><span>대출 금리 <output id="lev-r-out"></output></span><input type="range" id="lev-r" min="1" max="8" step="0.25" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -215,10 +213,10 @@
     <div class="sim" id="sim-dual">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>집 한 채의 한 해 손익</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dual-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dual-cv" role="img" aria-label="집 한 채의 한 해 손익"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 상승률(연) <output id="dual-g-out"></output></span><input type="range" id="dual-g" min="-6" max="8" step="0.5" value="0"></label>
-          <label class="ctrl"><span>대출 금리 <output id="dual-r-out"></output></span><input type="range" id="dual-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="dual-g"><span>집값 상승률(연) <output id="dual-g-out"></output></span><input type="range" id="dual-g" min="-6" max="8" step="0.5" value="0"></label>
+          <label class="ctrl" for="dual-r"><span>대출 금리 <output id="dual-r-out"></output></span><input type="range" id="dual-r" min="2" max="8" step="0.25" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -323,14 +321,14 @@
     <div class="sim" id="sim-force">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다섯 힘으로 만든 12년의 가격 지수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="force-cv"></canvas></div>
+        <div class="sim-view"><canvas id="force-cv" role="img" aria-label="다섯 힘으로 만든 12년의 가격 지수"></canvas></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="force-0" checked> ① 입지와 소득(추세)</label>
           <label class="check"><input type="checkbox" id="force-1" checked> ② 금리(내렸다 오른다)</label>
           <label class="check"><input type="checkbox" id="force-2" checked> ③ 공급의 시차</label>
           <label class="check"><input type="checkbox" id="force-3" checked> ④ 대출 규제(9년 차)</label>
           <label class="check"><input type="checkbox" id="force-4" checked> ⑤ 기대와 심리(추격)</label>
-          <label class="ctrl"><span>기대의 세기 <output id="force-m-out"></output></span><input type="range" id="force-m" min="0" max="0.9" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="force-m"><span>기대의 세기 <output id="force-m-out"></output></span><input type="range" id="force-m" min="0" max="0.9" step="0.05" value="0.4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -345,7 +343,7 @@
 
     <div class="callout warn">
       <strong>제도와 수치는 해마다 바뀐다</strong>
-      이 책의 제도 수치(세율, 대출 규제, 청약 요건, 임대차 규칙)는 2026년 한국 제도를 기준으로 한 대표값이다. 부동산 제도는 다른 어떤 분야보다 자주 바뀐다. 2025년에만 대출 한도와 규제지역이 두 번 크게 바뀌었고, 2026년에는 다주택자 양도세 중과 유예가 끝났으며, 보유세와 장기보유특별공제를 고치는 세제 개편안이 국회에서 논의되고 있다(확정 전). 이 책의 계산은 교육용 모델의 결과이고, 특정 지역·단지·상품을 권하지 않으며 투자·세무·법률 자문이 아니다. 실제 계약과 세금 신고 전에는 국토교통부·국세청·금융위원회 등 공식 자료와 전문가에게 확인한다.
+      이 책의 제도 수치(세율, 대출 규제, 청약 요건, 임대차 규칙)는 2026년 한국 제도를 기준으로 한 대표값이다. 부동산 제도는 다른 어떤 분야보다 자주 바뀐다. 2025년에만 대출 한도와 규제지역이 두 번 크게 바뀌었고, 2026년에는 다주택자 양도세 중과 유예가 끝났으며, 보유세와 장기보유특별공제를 고치는 세법 개정이 2026년 12월 2일 국회를 통과했다(공포 전, 2027~2028년부터 적용). 이 책의 계산은 교육용 모델의 결과이고, 특정 지역·단지·상품을 권하지 않으며 투자·세무·법률 자문이 아니다. 실제 계약과 세금 신고 전에는 국토교통부·국세청·금융위원회 등 공식 자료와 전문가에게 확인한다.
     </div>
   </section>
 
@@ -357,7 +355,7 @@
     <div class="sim" id="sim-rd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>나에게 맞는 읽기 경로</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rd-cv"></canvas><span class="hint">공개된 장은 상자를 누르면 그 장으로 간다</span></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="나에게 맞는 읽기 경로"></canvas><span class="hint">공개된 장은 상자를 누르면 그 장으로 간다</span></div>
         <div class="sim-controls">
           <div class="seg" id="rd-who"><button data-value="first" class="on">첫 전월세</button><button data-value="couple">신혼부부 내 집 마련</button><button data-value="parent">부모 집 상속·증여</button><button data-value="invest">투자 관점</button></div>
         </div>
@@ -391,10 +389,10 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네의 출발점</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">시간 축의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="하늘네의 출발점"></canvas><span class="hint">시간 축의 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>월 저축 <output id="case-s-out"></output></span><input type="range" id="case-s" min="100" max="350" step="10" value="250"></label>
-          <label class="ctrl"><span>예금·투자 수익률(연) <output id="case-r-out"></output></span><input type="range" id="case-r" min="0" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="case-s"><span>월 저축 <output id="case-s-out"></output></span><input type="range" id="case-s" min="100" max="350" step="10" value="250"></label>
+          <label class="ctrl" for="case-r"><span>예금·투자 수익률(연) <output id="case-r-out"></output></span><input type="range" id="case-r" min="0" max="6" step="0.5" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">

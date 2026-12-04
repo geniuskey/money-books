@@ -33,8 +33,6 @@
 <style>
   figure.diagram svg { max-width: 540px; margin: 0 auto; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -93,10 +91,10 @@
     <div class="sim" id="sim-shock">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사건 하나가 빚이 되기까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sh-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sh-cv" role="img" aria-label="사건 하나가 빚이 되기까지"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>비상금 <output id="sh-buf-out"></output></span><input type="range" id="sh-buf" min="0" max="800" step="10" value="0"></label>
-          <label class="ctrl"><span>예상 못한 지출 <output id="sh-ev-out"></output></span><input type="range" id="sh-ev" min="50" max="1000" step="10" value="200"></label>
+          <label class="ctrl" for="sh-buf"><span>비상금 <output id="sh-buf-out"></output></span><input type="range" id="sh-buf" min="0" max="800" step="10" value="0"></label>
+          <label class="ctrl" for="sh-ev"><span>예상 못한 지출 <output id="sh-ev-out"></output></span><input type="range" id="sh-ev" min="50" max="1000" step="10" value="200"></label>
           <div class="btn-row"><button class="btn primary" id="sh-go">다시 재생</button></div>
         </div>
       </div>
@@ -134,9 +132,9 @@
     <div class="sim" id="sim-stress">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>비상금 스트레스 테스트</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">오른쪽 곡선을 끌어 크기를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="비상금 스트레스 테스트"></canvas><span class="hint">오른쪽 곡선을 끌어 크기를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>비상금 (필수지출 몇 개월치) <output id="st-k-out"></output></span><input type="range" id="st-k" min="0" max="12" step="1" value="3"></label>
+          <label class="ctrl" for="st-k"><span>비상금 (필수지출 몇 개월치) <output id="st-k-out"></output></span><input type="range" id="st-k" min="0" max="12" step="1" value="3"></label>
           <div class="ctrl"><span>직업 안정성</span>
             <div class="seg" id="st-job"><button data-value="stable" class="on">안정</button><button data-value="mid">보통</button><button data-value="shaky">불안정</button></div>
           </div>
@@ -160,9 +158,9 @@
     <div class="sim" id="sim-rate">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>저축률과 비상금 완성까지의 시간</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rt-cv"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="rt-cv" role="img" aria-label="저축률과 비상금 완성까지의 시간"></canvas><span class="hint">곡선 위의 점을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>비상금 목표 (지출 몇 개월치) <output id="rt-k-out"></output></span><input type="range" id="rt-k" min="3" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="rt-k"><span>비상금 목표 (지출 몇 개월치) <output id="rt-k-out"></output></span><input type="range" id="rt-k" min="3" max="12" step="1" value="6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -248,12 +246,12 @@
     <div class="sim" id="sim-stairs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>적금 계단: 이자가 붙는 칸 세기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ss-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ss-cv" role="img" aria-label="적금 계단: 이자가 붙는 칸 세기"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>기간</span>
             <div class="seg" id="ss-n"><button data-value="6">6개월</button><button data-value="12" class="on">12개월</button><button data-value="24">24개월</button><button data-value="36">36개월</button></div>
           </div>
-          <label class="ctrl"><span>광고 금리(연) <output id="ss-r-out"></output></span><input type="range" id="ss-r" min="1" max="8" step="0.1" value="5"></label>
+          <label class="ctrl" for="ss-r"><span>광고 금리(연) <output id="ss-r-out"></output></span><input type="range" id="ss-r" min="1" max="8" step="0.1" value="5"></label>
           <div class="btn-row"><button class="btn primary" id="ss-play">재생</button><button class="btn" id="ss-end">끝으로</button></div>
         </div>
       </div>
@@ -282,11 +280,11 @@
     <div class="sim" id="sim-compare">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예금 vs 파킹통장 vs 적금 + 파킹</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cp-cv" role="img" aria-label="예금 vs 파킹통장 vs 적금 + 파킹"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>정기예금 금리 <output id="cp-d-out"></output></span><input type="range" id="cp-d" min="1" max="6" step="0.1" value="3.5"></label>
-          <label class="ctrl"><span>정기적금 금리 <output id="cp-i-out"></output></span><input type="range" id="cp-i" min="1" max="10" step="0.1" value="5"></label>
-          <label class="ctrl"><span>파킹통장 금리 <output id="cp-p-out"></output></span><input type="range" id="cp-p" min="0" max="4" step="0.1" value="2"></label>
+          <label class="ctrl" for="cp-d"><span>정기예금 금리 <output id="cp-d-out"></output></span><input type="range" id="cp-d" min="1" max="6" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="cp-i"><span>정기적금 금리 <output id="cp-i-out"></output></span><input type="range" id="cp-i" min="1" max="10" step="0.1" value="5"></label>
+          <label class="ctrl" for="cp-p"><span>파킹통장 금리 <output id="cp-p-out"></output></span><input type="range" id="cp-p" min="0" max="4" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent-2)"></i>① 예금 1,200만원</span><span><i style="background:var(--text-dim)"></i>② 파킹통장 1,200만원</span><span><i style="background:var(--accent)"></i>③ 적금 월 100만원 + 남은 돈 파킹</span></div>
@@ -317,10 +315,10 @@
     <div class="sim" id="sim-tax">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>광고 금리에서 실질 이익까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tx-cv"></canvas><span class="hint">첫 막대 끝을 끌어 금리를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="tx-cv" role="img" aria-label="광고 금리에서 실질 이익까지"></canvas><span class="hint">첫 막대 끝을 끌어 금리를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>예금 금리(연, 세전) <output id="tx-r-out"></output></span><input type="range" id="tx-r" min="0.5" max="8" step="0.1" value="3.5"></label>
-          <label class="ctrl"><span>물가 상승률(연) <output id="tx-f-out"></output></span><input type="range" id="tx-f" min="0" max="6" step="0.1" value="2.5"></label>
+          <label class="ctrl" for="tx-r"><span>예금 금리(연, 세전) <output id="tx-r-out"></output></span><input type="range" id="tx-r" min="0.5" max="8" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="tx-f"><span>물가 상승률(연) <output id="tx-f-out"></output></span><input type="range" id="tx-f" min="0" max="6" step="0.1" value="2.5"></label>
           <div class="ctrl"><span>기간</span>
             <div class="seg" id="tx-y"><button data-value="1" class="on">1년</button><button data-value="3">3년</button></div>
           </div>
@@ -341,9 +339,9 @@
     <div class="sim" id="sim-comp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>1,000만원, 단리와 월복리의 간격</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cm-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="cm-cv" role="img" aria-label="1,000만원, 단리와 월복리의 간격"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연이율 <output id="cm-r-out"></output></span><input type="range" id="cm-r" min="1" max="8" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="cm-r"><span>연이율 <output id="cm-r-out"></output></span><input type="range" id="cm-r" min="1" max="8" step="0.1" value="3.5"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>단리 이자</span><span><i style="background:var(--accent)"></i>월복리 이자</span></div>
@@ -426,10 +424,10 @@
     <div class="sim" id="sim-protect">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예금자 보호 한도 안에 나눠 담기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pr-cv"></canvas><span class="hint">막대를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="pr-cv" role="img" aria-label="예금자 보호 한도 안에 나눠 담기"></canvas><span class="hint">막대를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가진 돈 총액 <output id="pr-t-out"></output></span><input type="range" id="pr-t" min="1000" max="100000" step="500" value="15000"></label>
-          <label class="ctrl"><span>1년 금리 <output id="pr-r-out"></output></span><input type="range" id="pr-r" min="0" max="6" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="pr-t"><span>가진 돈 총액 <output id="pr-t-out"></output></span><input type="range" id="pr-t" min="1000" max="100000" step="500" value="15000"></label>
+          <label class="ctrl" for="pr-r"><span>1년 금리 <output id="pr-r-out"></output></span><input type="range" id="pr-r" min="0" max="6" step="0.1" value="3.5"></label>
           <div class="btn-row"><button class="btn primary" id="pr-auto">한도에 맞춰 나누기</button><button class="btn" id="pr-one">한 곳에 몰기</button></div>
         </div>
       </div>
@@ -453,11 +451,11 @@
     <div class="sim" id="sim-goal">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>목표 역산 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gl-cv"></canvas><span class="hint">끝의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="gl-cv" role="img" aria-label="목표 역산 계산기"></canvas><span class="hint">끝의 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>목표 금액 <output id="gl-g-out"></output></span><input type="range" id="gl-g" min="100" max="50000" step="50" value="1000"></label>
-          <label class="ctrl"><span>기간 <output id="gl-n-out"></output></span><input type="range" id="gl-n" min="6" max="60" step="1" value="24"></label>
-          <label class="ctrl"><span>적금 금리(연) <output id="gl-r-out"></output></span><input type="range" id="gl-r" min="0" max="8" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="gl-g"><span>목표 금액 <output id="gl-g-out"></output></span><input type="range" id="gl-g" min="100" max="50000" step="50" value="1000"></label>
+          <label class="ctrl" for="gl-n"><span>기간 <output id="gl-n-out"></output></span><input type="range" id="gl-n" min="6" max="60" step="1" value="24"></label>
+          <label class="ctrl" for="gl-r"><span>적금 금리(연) <output id="gl-r-out"></output></span><input type="range" id="gl-r" min="0" max="8" step="0.1" value="3.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -479,9 +477,9 @@
     <div class="sim" id="sim-auto">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>남으면 저축 vs 먼저 저축</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="au-cv"></canvas></div>
+        <div class="sim-view"><canvas id="au-cv" role="img" aria-label="남으면 저축 vs 먼저 저축"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>남은 돈을 흘려 쓰는 경향 <output id="au-l-out"></output></span><input type="range" id="au-l" min="0" max="80" step="5" value="40"></label>
+          <label class="ctrl" for="au-l"><span>남은 돈을 흘려 쓰는 경향 <output id="au-l-out"></output></span><input type="range" id="au-l" min="0" max="80" step="5" value="40"></label>
           <div class="btn-row"><button class="btn primary" id="au-re">다른 1년</button><button class="btn" id="au-pause">멈춤</button></div>
         </div>
       </div>
@@ -521,10 +519,10 @@
     <div class="sim" id="sim-plan">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결의 월 100만원 나누기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pl-cv" role="img" aria-label="한결의 월 100만원 나누기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>비상금(파킹통장)으로 <output id="pl-x-out"></output></span><input type="range" id="pl-x" min="0" max="100" step="5" value="50"></label>
-          <label class="ctrl"><span>파킹통장 금리 <output id="pl-p-out"></output></span><input type="range" id="pl-p" min="0" max="4" step="0.1" value="2"></label>
+          <label class="ctrl" for="pl-x"><span>비상금(파킹통장)으로 <output id="pl-x-out"></output></span><input type="range" id="pl-x" min="0" max="100" step="5" value="50"></label>
+          <label class="ctrl" for="pl-p"><span>파킹통장 금리 <output id="pl-p-out"></output></span><input type="range" id="pl-p" min="0" max="4" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--blue)"></i>비상금 (파킹통장)</span><span><i style="background:var(--accent-2)"></i>목표 저축 (파킹통장)</span><span><i style="background:var(--accent)"></i>정기적금 납입 누적</span></div>
@@ -785,7 +783,7 @@
 
   /* ---------------------------------------------------------- 3. 저축률과 시간 */
   (function () {
-    const INC = 2655840, HS = 1e6 / INC;
+    const INC = 2655830, HS = 1e6 / INC;
     let s = 0.2, G = null;
     const kk = MB.range("rt-k", (v) => v + "개월", () => cv.redraw());
     const cv = MB.canvas("#rt-cv", (ctx, w, h) => {
@@ -1044,7 +1042,7 @@
 
   /* ---------------------------------------------------------- 9. 목표 역산 */
   (function () {
-    const INC = 2655840;
+    const INC = 2655830;
     let G = null, lock = null;
     const gg = MB.range("gl-g", (v) => W(v * 1e4), () => cv.redraw());
     const nn = MB.range("gl-n", (v) => v + "개월", () => cv.redraw());

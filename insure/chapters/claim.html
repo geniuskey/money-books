@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -124,7 +122,7 @@
     <div class="sim" id="sim-docs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>청구 서류 체크리스트</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="dc-cv"></canvas><span class="hint">카드를 눌러 체크한다</span></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="청구 서류 체크리스트"></canvas><span class="hint">카드를 눌러 체크한다</span></div>
         <div class="sim-controls">
           <div class="seg" id="dc-kind"><button data-value="clinic" class="on">통원</button><button data-value="inpatient">입원</button><button data-value="surgery">수술비</button><button data-value="diag">진단비</button><button data-value="death">사망</button></div>
           <div class="btn-row"><button class="btn" id="dc-all">필수만 체크</button><button class="btn" id="dc-clear">모두 지우기</button></div>
@@ -161,7 +159,7 @@
     <div class="sim" id="sim-dl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>소멸시효 3년과 지급 기한 달력</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dl-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="dl-cv" role="img" aria-label="소멸시효 3년과 지급 기한 달력"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="dl-inv"> 조사·의료 확인이 필요한 청구</label>
           <div class="btn-row"><button class="btn" id="dl-p1">2년 전 수술</button><button class="btn" id="dl-p2">3년 2개월 전 통원</button><button class="btn" id="dl-p3">어제 퇴원</button></div>
@@ -187,10 +185,10 @@
     <div class="sim" id="sim-s24">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>귀찮아서 버려지는 보험금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="s24-cv"></canvas></div>
+        <div class="sim-view"><canvas id="s24-cv" role="img" aria-label="귀찮아서 버려지는 보험금"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="s24-m"><button data-value="paper" class="on">종이 서류</button><button data-value="app">앱 사진</button><button data-value="e">실손24 전산</button></div>
-          <label class="ctrl"><span>내 시간의 값(시간당) <output id="s24-v-out"></output></span><input type="range" id="s24-v" min="5000" max="60000" step="1000" value="15000"></label>
+          <label class="ctrl" for="s24-v"><span>내 시간의 값(시간당) <output id="s24-v-out"></output></span><input type="range" id="s24-v" min="5000" max="60000" step="1000" value="15000"></label>
           <div class="btn-row"><button class="btn" id="s24-pause">일시정지</button><button class="btn" id="s24-re">처음부터</button></div>
         </div>
       </div>
@@ -201,7 +199,7 @@
         <div class="stat"><span class="k">포기한 보험금 비율</span><span class="v" id="s24-o-w">—</span></div>
         <div class="stat"><span class="k">흘러간 진료</span><span class="v" id="s24-o-c">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① "종이 서류"에서 지켜본다. 청구 수고를 1시간(1만 5천원어치)으로 잡으면 진료의 약 70%가 빨간 쪽(포기)으로 떨어지고, 받을 수 있던 보험금의 약 16%가 버려진다. ② "실손24 전산"으로 바꾼다. 포기하는 진료가 약 38%로 줄고 버려지는 보험금은 거의 0이 된다. 남는 빨간 점은 받을 돈이 없는(공제금액 이하) 진료다. ③ 시간의 값을 6만원까지 올리고 "종이 서류"로 돌아간다. 진료의 약 95%, 보험금의 약 70%를 포기한다. 바쁜 사람일수록 전산화가 큰 차이를 만든다. (청구 수고: 종이 60분·앱 사진 15분·전산 3분 가정. 진료비는 중앙값 약 5만원의 로그정규 분포, 비급여 비율 0~50%, 실손 2·3·4세대가 섞인 교육용 모델로 INS.medical의 통원 계산을 썼다.)</div>
+      <div class="sim-note">해볼 것: ① "종이 서류"에서 지켜본다. 청구 수고를 1시간(1만 5천원어치)으로 잡으면 진료의 약 70%가 빨간 쪽(포기)으로 떨어지고, 받을 수 있던 보험금의 약 18%가 버려진다. ② "실손24 전산"으로 바꾼다. 포기하는 진료가 약 33%로 줄고 버려지는 보험금은 거의 0이 된다. 남는 빨간 점은 받을 돈이 없는(공제금액 이하) 진료다. ③ 시간의 값을 6만원까지 올리고 "종이 서류"로 돌아간다. 진료의 약 95%, 보험금의 약 72%를 포기한다. 바쁜 사람일수록 전산화가 큰 차이를 만든다. (청구 수고: 종이 60분·앱 사진 15분·전산 3분 가정. 진료비는 중앙값 약 5만원의 로그정규 분포, 비급여 비율 0~50%, 실손 2·3·4세대가 섞인 교육용 모델로 INS.medical의 통원 계산을 썼다.)</div>
     </div>
 
     <p>점들이 보여 주는 것은 단순하다. 받을 권리가 있는 돈도 <b>꺼내는 비용</b>이 크면 버려진다. 전산화는 그 비용을 거의 0으로 만든다. 다만 전산 청구가 된다고 심사가 사라지는 것은 아니다. 보험사는 같은 기준으로 지급 여부를 판단하고, 필요하면 추가 서류를 요청한다.</p>
@@ -215,10 +213,10 @@
     <div class="sim" id="sim-split">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>민서의 수술비, 누가 얼마를 내나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="민서의 수술비, 누가 얼마를 내나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>총 진료비 <output id="sp-c-out"></output></span><input type="range" id="sp-c" min="1000000" max="15000000" step="100000" value="3500000"></label>
-          <label class="ctrl"><span>비급여 비율 <output id="sp-n-out"></output></span><input type="range" id="sp-n" min="0" max="70" step="1" value="25"></label>
+          <label class="ctrl" for="sp-c"><span>총 진료비 <output id="sp-c-out"></output></span><input type="range" id="sp-c" min="1000000" max="15000000" step="100000" value="3500000"></label>
+          <label class="ctrl" for="sp-n"><span>비급여 비율 <output id="sp-n-out"></output></span><input type="range" id="sp-n" min="0" max="70" step="1" value="25"></label>
           <label class="check"><input type="checkbox" id="sp-g" checked> 회사 단체실손(자기부담 10% 가정)</label>
           <label class="check"><input type="checkbox" id="sp-f" checked> 단체보험 질병수술비 30만원(가상)</label>
         </div>
@@ -329,9 +327,9 @@
     <div class="sim" id="sim-disc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고지의무 위반, 해지할 수 있나 보험금은 나오나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ds-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ds-cv" role="img" aria-label="고지의무 위반, 해지할 수 있나 보험금은 나오나"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>안 날부터 해지 통보까지 <output id="ds-n-out"></output></span><input type="range" id="ds-n" min="0" max="90" step="1" value="14"></label>
+          <label class="ctrl" for="ds-n"><span>안 날부터 해지 통보까지 <output id="ds-n-out"></output></span><input type="range" id="ds-n" min="0" max="90" step="1" value="14"></label>
           <label class="check"><input type="checkbox" id="ds-c"> 숨긴 사실과 이번 사고 사이에 인과관계가 있다</label>
           <label class="check"><input type="checkbox" id="ds-a"> 설계사가 고지를 막거나 다르게 쓰라고 했다</label>
         </div>
@@ -380,11 +378,11 @@
     <div class="sim" id="sim-path">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>재심사 · 분쟁조정 · 소송, 경로별 시간과 비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pt-cv" role="img" aria-label="재심사 · 분쟁조정 · 소송, 경로별 시간과 비용"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="pt-r"><button data-value="0">재심사까지</button><button data-value="1" class="on">분쟁조정까지</button><button data-value="2">소송까지</button></div>
-          <label class="ctrl"><span>다투는 보험금 <output id="pt-a-out"></output></span><input type="range" id="pt-a" min="500000" max="100000000" step="500000" value="12000000"></label>
-          <label class="ctrl"><span>내 주장이 인정될 가능성 <output id="pt-p-out"></output></span><input type="range" id="pt-p" min="5" max="95" step="5" value="50"></label>
+          <label class="ctrl" for="pt-a"><span>다투는 보험금 <output id="pt-a-out"></output></span><input type="range" id="pt-a" min="500000" max="100000000" step="500000" value="12000000"></label>
+          <label class="ctrl" for="pt-p"><span>내 주장이 인정될 가능성 <output id="pt-p-out"></output></span><input type="range" id="pt-p" min="5" max="95" step="5" value="50"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -416,8 +414,8 @@
     <div class="casefile">
       <div class="tag"><b>CASE 지우네</b><span>상담 노트 · 17장</span></div>
       <h4>충수염 수술 한 번에 청구 세 건</h4>
-      <p>민서의 연락을 받은 도윤은 먼저 민서가 가진 계약을 훑었다. 4세대 개인 실손, 회사 단체보험의 단체실손, 그리고 단체보험 증권에 있던 질병수술비 특약(이 사례에서는 30만원으로 가정). 청구할 것이 세 건이었다. 민서는 진료비 영수증과 세부내역서, 질병 코드가 적힌 입퇴원확인서, 수술 코드가 적힌 수술확인서를 원무과에서 한 번에 받았다. 다닌 병원이 실손24에 참여하고 있어 개인 실손은 앱에서 병원과 진료 건을 골라 종이 없이 보냈다.</p>
-      <p>이 책의 교육용 모델로 계산하면 총 진료비 350만원(비급여 25%) 가운데 건강보험이 210만원을 내고, 민서가 창구에서 낸 돈은 140만원이다. 개인 실손만 있었다면 약 103만원을 받고 약 37만원이 남는다. 단체실손이 함께 있어 두 회사가 비례보상으로 나눠 합계 126만원(개인 약 57만원, 단체 약 69만원)을 냈고, 민서의 부담은 14만원으로 줄었다. 여기에 정액 수술비 30만원을 따로 받았다. "실손이 두 개라고 두 배는 아니구나." 민서의 말에 도윤은 8장에서 본 개인실손 중지 이야기를 다시 꺼냈다. 회사를 다니는 동안 두 실손의 보험료를 함께 낼지는 따로 정할 문제다.</p>
+      <p>민서의 연락을 받은 도윤은 먼저 민서가 가진 계약을 훑었다. 4세대 개인 실손(8장에서 중지하기로 했지만 신청서를 내기 전이었다), 회사 단체보험의 단체실손, 그리고 단체보험 증권에 있던 질병수술비 특약(이 사례에서는 30만원으로 가정). 청구할 것이 세 건이었다. 민서는 진료비 영수증과 세부내역서, 질병 코드가 적힌 입퇴원확인서, 수술 코드가 적힌 수술확인서를 원무과에서 한 번에 받았다. 다닌 병원이 실손24에 참여하고 있어 개인 실손은 앱에서 병원과 진료 건을 골라 종이 없이 보냈다.</p>
+      <p>이 책의 교육용 모델로 계산하면 총 진료비 350만원(비급여 25%) 가운데 건강보험이 210만원을 내고, 민서가 창구에서 낸 돈은 140만원이다. 개인 실손만 있었다면 약 103만원을 받고 약 37만원이 남는다. 단체실손이 함께 있어 두 회사가 비례보상으로 나눠 합계 126만원(개인 약 57만원, 단체 약 69만원)을 냈고, 민서의 부담은 14만원으로 줄었다. 여기에 정액 수술비 30만원을 따로 받았다. "실손이 두 개라고 두 배는 아니구나." 민서의 말에 도윤은 미뤄 둔 개인실손 중지 신청을 이번 주에 내자고 했다. 두 실손이 있어도 두 배를 받지 못하니, 회사를 다니는 동안 보험료를 두 번 낼 이유가 없다.</p>
       <p>청구가 끝나자 지우가 오래된 이야기를 꺼냈다. 10년쯤 전, 아버지가 가입 1년 반 만에 큰 병으로 진단비를 청구했다가 고지의무 위반으로 계약 해지와 부지급 통보를 받은 일이다. 가입 몇 년 전 위 용종을 떼어 낸 사실을 청약서에 쓰지 않았던 것이다. 아버지는 보험사에 재심사를 요청하며 "용종과 이번 병은 관계가 없다"는 주치의 소견서를 냈지만 받아들여지지 않았고, 결국 금융감독원에 분쟁조정을 신청했다. 쟁점은 인과관계였다. 해지 요건(안 날 1개월, 계약 3년, 보장개시 2년 안의 사고)은 갖췄지만 숨긴 사실이 사고에 영향을 주지 않았다면 보험금은 지급해야 한다. 조정 과정에서 보험사가 보험금을 지급하는 쪽으로 정리되었고, 계약은 해지된 채로 끝났다. 도윤은 "아버님 경우는 인과관계로 보험금은 지켰지만 보장은 잃으셨어. 그래서 고지는 처음부터 정확히 하는 게 제일 싸게 먹혀."라고 말했다.</p>
       <div class="clue"><div><b>이 장에서 정한 것</b>민서의 수술 청구 완료(실손 2건 비례보상 126만원 + 정액 수술비 30만원, 교육용 모델). 실손24로 전산 청구. 분쟁이 생기면 재심사 → 분쟁조정 → 소송 순서로 금액에 맞춰 판단.</div><div><b>아직 남은 문제</b>지우네 보장의 공백과 중복을 한 장에 정리하고, 무엇을 더하고 뺄지 결정해야 한다. 두 실손을 함께 유지할지도 그중 하나다.</div><div><b>다음 단계</b><a href="planning.html">18장</a>에서 지금까지의 분석을 모아 최종 보장 분석표를 만든다.</div></div>
     </div>

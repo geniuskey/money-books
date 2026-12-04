@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .cr-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 16px 0; counter-reset: crs; }
   @media (max-width: 640px) { .cr-steps { grid-template-columns: 1fr; } }
@@ -102,10 +100,10 @@
     <div class="sim" id="sim-leverage">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>은행의 대차대조표: 몇 %의 손실에 자본이 사라지나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lev-cv"></canvas><span class="hint">자산 막대의 윗부분을 끌어 손실을 낸다</span></div>
+        <div class="sim-view"><canvas id="lev-cv" role="img" aria-label="은행의 대차대조표: 몇 %의 손실에 자본이 사라지나"></canvas><span class="hint">자산 막대의 윗부분을 끌어 손실을 낸다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>레버리지(자산 ÷ 자본) <output id="lev-l-out"></output></span><input type="range" id="lev-l" min="2" max="50" step="0.5" value="12.5"></label>
-          <label class="ctrl"><span>자산 손실 <output id="lev-x-out"></output></span><input type="range" id="lev-x" min="0" max="20" step="0.25" value="3"></label>
+          <label class="ctrl" for="lev-l"><span>레버리지(자산 ÷ 자본) <output id="lev-l-out"></output></span><input type="range" id="lev-l" min="2" max="50" step="0.5" value="12.5"></label>
+          <label class="ctrl" for="lev-x"><span>자산 손실 <output id="lev-x-out"></output></span><input type="range" id="lev-x" min="0" max="20" step="0.25" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -148,10 +146,10 @@
     <div class="sim" id="sim-run">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>뱅크런: 소문이 스스로를 실현할 때</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="run-cv"></canvas><span class="hint">예금자 점을 눌러 돈을 찾게 한다</span></div>
+        <div class="sim-view"><canvas id="run-cv" role="img" aria-label="뱅크런: 소문이 스스로를 실현할 때"></canvas><span class="hint">예금자 점을 눌러 돈을 찾게 한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>현금성 자산 비중 <output id="run-c-out"></output></span><input type="range" id="run-c" min="5" max="40" step="1" value="12"></label>
-          <label class="ctrl"><span>불안의 전염 세기 <output id="run-s-out"></output></span><input type="range" id="run-s" min="0" max="1" step="0.05" value="0.6"></label>
+          <label class="ctrl" for="run-c"><span>현금성 자산 비중 <output id="run-c-out"></output></span><input type="range" id="run-c" min="5" max="40" step="1" value="12"></label>
+          <label class="ctrl" for="run-s"><span>불안의 전염 세기 <output id="run-s-out"></output></span><input type="range" id="run-s" min="0" max="1" step="0.05" value="0.6"></label>
           <div class="seg" id="run-i"><button data-value="0" class="on">예금보호 없음</button><button data-value="1">예금보호 있음</button></div>
           <label class="check"><input type="checkbox" id="run-l"> 최종대부자(중앙은행 대출)</label>
           <div class="btn-row"><button class="btn primary" id="run-go">소문 시작</button><button class="btn" id="run-re">다시</button></div>
@@ -179,10 +177,10 @@
     <div class="sim" id="sim-firesale">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>투매의 악순환: 팔수록 내리고, 내릴수록 판다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fs-cv" role="img" aria-label="투매의 악순환: 팔수록 내리고, 내릴수록 판다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>처음 자산 가격 충격 <output id="fs-s-out"></output></span><input type="range" id="fs-s" min="0" max="15" step="0.5" value="3"></label>
-          <label class="ctrl"><span>지키려는 레버리지 <output id="fs-l-out"></output></span><input type="range" id="fs-l" min="3" max="30" step="1" value="10"></label>
+          <label class="ctrl" for="fs-s"><span>처음 자산 가격 충격 <output id="fs-s-out"></output></span><input type="range" id="fs-s" min="0" max="15" step="0.5" value="3"></label>
+          <label class="ctrl" for="fs-l"><span>지키려는 레버리지 <output id="fs-l-out"></output></span><input type="range" id="fs-l" min="3" max="30" step="1" value="10"></label>
           <div class="seg" id="fs-d"><button data-value="0.05">시장 깊음</button><button data-value="0.12" class="on">보통</button><button data-value="0.25">시장 얕음</button></div>
         </div>
       </div>
@@ -208,11 +206,11 @@
     <div class="sim" id="sim-fx97">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>단기 외채와 통화 불일치: 외환보유액이 바닥나는 길</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fx-cv"></canvas><span class="hint">오른쪽 달러 부채 막대를 끌어 환율을 올린다</span></div>
+        <div class="sim-view"><canvas id="fx-cv" role="img" aria-label="단기 외채와 통화 불일치: 외환보유액이 바닥나는 길"></canvas><span class="hint">오른쪽 달러 부채 막대를 끌어 환율을 올린다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>단기 외채 ÷ 외환보유액 <output id="fx-d-out"></output></span><input type="range" id="fx-d" min="0.3" max="4" step="0.1" value="2"></label>
-          <label class="ctrl"><span>만기 연장률 <output id="fx-r-out"></output></span><input type="range" id="fx-r" min="0" max="100" step="5" value="80"></label>
-          <label class="ctrl"><span>원/달러 환율 상승 <output id="fx-e-out"></output></span><input type="range" id="fx-e" min="0" max="120" step="5" value="0"></label>
+          <label class="ctrl" for="fx-d"><span>단기 외채 ÷ 외환보유액 <output id="fx-d-out"></output></span><input type="range" id="fx-d" min="0.3" max="4" step="0.1" value="2"></label>
+          <label class="ctrl" for="fx-r"><span>만기 연장률 <output id="fx-r-out"></output></span><input type="range" id="fx-r" min="0" max="100" step="5" value="80"></label>
+          <label class="ctrl" for="fx-e"><span>원/달러 환율 상승 <output id="fx-e-out"></output></span><input type="range" id="fx-e" min="0" max="120" step="5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -293,10 +291,10 @@
     <div class="sim" id="sim-ltv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>LTV 상한: 집값이 떨어지면 몇 명이 깡통이 되나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ltv-cv"></canvas><span class="hint">좌우로 끌어 집값 하락 폭을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="ltv-cv" role="img" aria-label="LTV 상한: 집값이 떨어지면 몇 명이 깡통이 되나"></canvas><span class="hint">좌우로 끌어 집값 하락 폭을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ltv-c"><button data-value="0.4">LTV 40%</button><button data-value="0.5">50%</button><button data-value="0.7" class="on">70%</button><button data-value="0.9">90%</button></div>
-          <label class="ctrl"><span>집값 하락 <output id="ltv-f-out"></output></span><input type="range" id="ltv-f" min="0" max="50" step="1" value="20"></label>
+          <label class="ctrl" for="ltv-f"><span>집값 하락 <output id="ltv-f-out"></output></span><input type="range" id="ltv-f" min="0" max="50" step="1" value="20"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -304,7 +302,7 @@
         <div class="stat"><span class="k">평균 LTV(하락 뒤)</span><span class="v" id="ltv-r-a">—</span></div>
         <div class="stat"><span class="k">은행 손실(전부 처분 시)</span><span class="v" id="ltv-r-l">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① LTV 70%, 하락 20%. 대출이 집값보다 큰 차주가 아직 없다. ② 하락을 40%로 끈다. 처음 LTV가 높던 차주부터 깡통(대출 &gt; 집값)이 되기 시작한다. ③ LTV 90%로 바꾼다. 10%만 내려도 깡통이 나오고, 은행 손실이 생긴다. 40%로 바꾸면 집값이 절반이 되어도 대부분 버틴다. LTV 규제가 집값 하락 자체를 막지는 못하지만 그 손실이 금융으로 번지는 것을 막는다. (교육용 가상 데이터: 차주 400명의 처음 LTV는 상한의 40~100% 사이에 고르게 퍼져 있다. 은행 손실은 대출이 집값의 90%(처분 비용 10%)보다 큰 부분. DSR과 상환에 따른 원금 감소는 생략했다.)</div>
+      <div class="sim-note">해볼 것: ① LTV 70%, 하락 20%. 대출이 집값보다 큰 차주가 아직 없다. ② 하락을 40%로 끈다. 처음 LTV가 높던 차주부터 깡통(대출 &gt; 집값)이 되기 시작한다. ③ LTV 90%로 바꾸고 하락을 15%로 줄인다. 이만한 하락에도 깡통이 나오고, 은행 손실이 생긴다. 40%로 바꾸면 집값이 절반이 되어도 대부분 버틴다. LTV 규제가 집값 하락 자체를 막지는 못하지만 그 손실이 금융으로 번지는 것을 막는다. (교육용 가상 데이터: 차주 400명의 처음 LTV는 상한의 40~100% 사이에 고르게 퍼져 있다. 은행 손실은 대출이 집값의 90%(처분 비용 10%)보다 큰 부분. DSR과 상환에 따른 원금 감소는 생략했다.)</div>
     </div>
 
     <p>LTV를 낮추면 위기 때 손실은 작아지지만, 평소에는 집을 사려는 사람이 빌릴 수 있는 돈이 줄어든다. 특히 모아 둔 돈이 적은 젊은 실수요자에게 문턱이 된다. 거시건전성 정책에도 비용이 있고, 그래서 집값과 가계부채의 흐름에 따라 규제를 조이고 푸는 일이 되풀이된다. 마찬가지로 예금보험은 예금자의 공포를 없애는 대신 은행이 위험을 더 많이 지려는 유혹(<span class="term">도덕적 해이</span><span class="en">(Moral hazard)</span>)을 키울 수 있고, 최종대부자가 너무 너그러우면 "망하게 두지 않을 것"이라는 믿음이 다음 거품을 키운다. 안전망과 규제가 짝을 이루는 이유다.</p>
@@ -322,11 +320,11 @@
     <div class="sim" id="sim-contagion">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위기 전염 판: 레버리지·단기 자금·충격과 안전망</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ct-cv"></canvas><span class="hint">은행을 눌러 개별 손실을 줄 곳을 고른다</span></div>
+        <div class="sim-view"><canvas id="ct-cv" role="img" aria-label="위기 전염 판: 레버리지·단기 자금·충격과 안전망"></canvas><span class="hint">은행을 눌러 개별 손실을 줄 곳을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>평균 레버리지 <output id="ct-l-out"></output></span><input type="range" id="ct-l" min="5" max="30" step="1" value="12"></label>
-          <label class="ctrl"><span>단기 자금 비중 <output id="ct-s-out"></output></span><input type="range" id="ct-s" min="0" max="60" step="5" value="30"></label>
-          <label class="ctrl"><span>자산 가격 충격 <output id="ct-p-out"></output></span><input type="range" id="ct-p" min="0" max="20" step="0.5" value="3"></label>
+          <label class="ctrl" for="ct-l"><span>평균 레버리지 <output id="ct-l-out"></output></span><input type="range" id="ct-l" min="5" max="30" step="1" value="12"></label>
+          <label class="ctrl" for="ct-s"><span>단기 자금 비중 <output id="ct-s-out"></output></span><input type="range" id="ct-s" min="0" max="60" step="5" value="30"></label>
+          <label class="ctrl" for="ct-p"><span>자산 가격 충격 <output id="ct-p-out"></output></span><input type="range" id="ct-p" min="0" max="20" step="0.5" value="3"></label>
           <label class="check"><input type="checkbox" id="ct-lolr"> 최종대부자</label>
           <label class="check"><input type="checkbox" id="ct-di"> 예금보험</label>
           <label class="check"><input type="checkbox" id="ct-cap"> 자본 규제(레버리지 12.5배 이하)</label>

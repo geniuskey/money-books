@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -114,11 +112,11 @@
     <div class="sim" id="sim-turn">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>매매 횟수가 거래세를 키운다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="turn-cv"></canvas><span class="hint">가로로 끌어 연간 회전 수를 고른다</span></div>
+        <div class="sim-view"><canvas id="turn-cv" role="img" aria-label="매매 횟수가 거래세를 키운다"></canvas><span class="hint">가로로 끌어 연간 회전 수를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>투자 원금 <output id="turn-p-out"></output></span><input type="range" id="turn-p" min="500" max="20000" step="100" value="3000"></label>
+          <label class="ctrl" for="turn-p"><span>투자 원금 <output id="turn-p-out"></output></span><input type="range" id="turn-p" min="500" max="20000" step="100" value="3000"></label>
           <div class="seg" id="turn-m"><button data-value="kospi" class="on">코스피</button><button data-value="kosdaq">코스닥</button><button data-value="konex">코넥스</button></div>
-          <label class="ctrl"><span>기대 연 수익률(가정) <output id="turn-r-out"></output></span><input type="range" id="turn-r" min="0" max="15" step="0.5" value="6"></label>
+          <label class="ctrl" for="turn-r"><span>기대 연 수익률(가정) <output id="turn-r-out"></output></span><input type="range" id="turn-r" min="0" max="15" step="0.5" value="6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -142,9 +140,9 @@
     <div class="sim" id="sim-major">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보유액이 문턱을 넘는 순간</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="major-cv"></canvas><span class="hint">손잡이를 끌어 직전 연말 보유액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="major-cv" role="img" aria-label="보유액이 문턱을 넘는 순간"></canvas><span class="hint">손잡이를 끌어 직전 연말 보유액을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>올해 이 종목의 실현 차익 <output id="major-g-out"></output></span><input type="range" id="major-g" min="0.1" max="20" step="0.1" value="5"></label>
+          <label class="ctrl" for="major-g"><span>올해 이 종목의 실현 차익 <output id="major-g-out"></output></span><input type="range" id="major-g" min="0.1" max="20" step="0.1" value="5"></label>
           <div class="seg" id="major-m"><button data-value="kospi" class="on">코스피</button><button data-value="kosdaq">코스닥</button></div>
         </div>
       </div>
@@ -174,10 +172,10 @@
     <div class="sim" id="sim-os">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>해외 주식 양도세 계단</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="os-cv"></canvas><span class="hint">맨 위 막대 끝을 끌어 이익을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="os-cv" role="img" aria-label="해외 주식 양도세 계단"></canvas><span class="hint">맨 위 막대 끝을 끌어 이익을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>실현 이익 합계 <output id="os-g-out"></output></span><input type="range" id="os-g" min="0" max="3000" step="10" value="460"></label>
-          <label class="ctrl"><span>실현 손실 합계 <output id="os-l-out"></output></span><input type="range" id="os-l" min="0" max="1500" step="10" value="90"></label>
+          <label class="ctrl" for="os-g"><span>실현 이익 합계 <output id="os-g-out"></output></span><input type="range" id="os-g" min="0" max="3000" step="10" value="460"></label>
+          <label class="ctrl" for="os-l"><span>실현 손실 합계 <output id="os-l-out"></output></span><input type="range" id="os-l" min="0" max="1500" step="10" value="90"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -222,11 +220,11 @@
     <div class="sim" id="sim-harvest">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>손실 종목을 12월에 팔면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hv-cv"></canvas><span class="hint">막대를 누르면 그 선택을 고른다</span></div>
+        <div class="sim-view"><canvas id="hv-cv" role="img" aria-label="손실 종목을 12월에 팔면"></canvas><span class="hint">막대를 누르면 그 선택을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>올해 이미 실현한 이익 <output id="hv-g-out"></output></span><input type="range" id="hv-g" min="0" max="2000" step="10" value="460"></label>
-          <label class="ctrl"><span>손실 종목의 평가손실 <output id="hv-l-out"></output></span><input type="range" id="hv-l" min="0" max="1000" step="10" value="90"></label>
-          <label class="ctrl"><span>내년에 실현할 이익(가정) <output id="hv-n-out"></output></span><input type="range" id="hv-n" min="0" max="2000" step="10" value="0"></label>
+          <label class="ctrl" for="hv-g"><span>올해 이미 실현한 이익 <output id="hv-g-out"></output></span><input type="range" id="hv-g" min="0" max="2000" step="10" value="460"></label>
+          <label class="ctrl" for="hv-l"><span>손실 종목의 평가손실 <output id="hv-l-out"></output></span><input type="range" id="hv-l" min="0" max="1000" step="10" value="90"></label>
+          <label class="ctrl" for="hv-n"><span>내년에 실현할 이익(가정) <output id="hv-n-out"></output></span><input type="range" id="hv-n" min="0" max="2000" step="10" value="0"></label>
           <div class="seg" id="hv-w"><button data-value="dec" class="on">12월에 판다</button><button data-value="jan">내년 1월에 판다</button><button data-value="hold">팔지 않는다</button></div>
         </div>
       </div>
@@ -255,10 +253,10 @@
     <div class="sim" id="sim-fx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>달러로는 본전, 원화로는 이익</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fx-cv"></canvas><span class="hint">손잡이를 끌어 팔 때 환율을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="fx-cv" role="img" aria-label="달러로는 본전, 원화로는 이익"></canvas><span class="hint">손잡이를 끌어 팔 때 환율을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>살 때 환율(원/달러) <output id="fx-b-out"></output></span><input type="range" id="fx-b" min="1000" max="1700" step="10" value="1300"></label>
-          <label class="ctrl"><span>달러 기준 주가 변화 <output id="fx-r-out"></output></span><input type="range" id="fx-r" min="-40" max="80" step="1" value="0"></label>
+          <label class="ctrl" for="fx-b"><span>살 때 환율(원/달러) <output id="fx-b-out"></output></span><input type="range" id="fx-b" min="1000" max="1700" step="10" value="1300"></label>
+          <label class="ctrl" for="fx-r"><span>달러 기준 주가 변화 <output id="fx-r-out"></output></span><input type="range" id="fx-r" min="-40" max="80" step="1" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -324,9 +322,9 @@
     <div class="sim" id="sim-etf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 차익, 세 가지 ETF</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="etf-cv"></canvas><span class="hint">가로로 끌어 매매차익을 고른다</span></div>
+        <div class="sim-view"><canvas id="etf-cv" role="img" aria-label="같은 차익, 세 가지 ETF"></canvas><span class="hint">가로로 끌어 매매차익을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>같은 해 다른 해외 주식 이익 <output id="etf-o-out"></output></span><input type="range" id="etf-o" min="0" max="500" step="10" value="0"></label>
+          <label class="ctrl" for="etf-o"><span>같은 해 다른 해외 주식 이익 <output id="etf-o-out"></output></span><input type="range" id="etf-o" min="0" max="500" step="10" value="0"></label>
           <label class="check"><input type="checkbox" id="etf-fin"> 이자·배당이 이미 기준금액에 가깝다</label>
         </div>
       </div>

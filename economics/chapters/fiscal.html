@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .fs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
   @media (max-width: 640px) { .fs-two { grid-template-columns: 1fr; } }
@@ -107,9 +105,9 @@
     <div class="sim" id="sim-balance">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>두 개의 적자: 사회보장성기금을 빼면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bal-cv"></canvas><span class="hint">가운데 막대의 끝을 끌어 기금 수지를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="bal-cv" role="img" aria-label="두 개의 적자: 사회보장성기금을 빼면"></canvas><span class="hint">가운데 막대의 끝을 끌어 기금 수지를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>그 밖의 수입·지출 변화 <output id="bal-o-out"></output></span><input type="range" id="bal-o" min="-60" max="60" step="5" value="0"></label>
+          <label class="ctrl" for="bal-o"><span>그 밖의 수입·지출 변화 <output id="bal-o-out"></output></span><input type="range" id="bal-o" min="-60" max="60" step="5" value="0"></label>
           <div class="seg" id="bal-p"><button data-value="2025" class="on">2025 결산</button><button data-value="zero">기금 흑자 0</button><button data-value="minus">기금 적자</button></div>
         </div>
       </div>
@@ -174,11 +172,11 @@
     <div class="sim" id="sim-multiplier">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>10조원이 몇 바퀴를 도는가: 재정 승수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mul-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mul-cv" role="img" aria-label="10조원이 몇 바퀴를 도는가: 재정 승수"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한계소비성향 c <output id="mul-c-out"></output></span><input type="range" id="mul-c" min="0.3" max="0.95" step="0.05" value="0.6"></label>
-          <label class="ctrl"><span>세율 t <output id="mul-t-out"></output></span><input type="range" id="mul-t" min="0" max="0.4" step="0.05" value="0.2"></label>
-          <label class="ctrl"><span>수입 비중 m <output id="mul-m-out"></output></span><input type="range" id="mul-m" min="0" max="0.5" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="mul-c"><span>한계소비성향 c <output id="mul-c-out"></output></span><input type="range" id="mul-c" min="0.3" max="0.95" step="0.05" value="0.6"></label>
+          <label class="ctrl" for="mul-t"><span>세율 t <output id="mul-t-out"></output></span><input type="range" id="mul-t" min="0" max="0.4" step="0.05" value="0.2"></label>
+          <label class="ctrl" for="mul-m"><span>수입 비중 m <output id="mul-m-out"></output></span><input type="range" id="mul-m" min="0" max="0.5" step="0.05" value="0.3"></label>
           <div class="seg" id="mul-k"><button data-value="g" class="on">정부지출 10조</button><button data-value="tax">감세 10조</button></div>
         </div>
       </div>
@@ -198,10 +196,10 @@
     <div class="sim" id="sim-stabilizer">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>자동안정장치: 적자가 늘어나는 만큼 침체가 얕아진다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="stb-cv"></canvas><span class="hint">세로선을 끌어 분기를 고른다</span></div>
+        <div class="sim-view"><canvas id="stb-cv" role="img" aria-label="자동안정장치: 적자가 늘어나는 만큼 침체가 얕아진다"></canvas><span class="hint">세로선을 끌어 분기를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>민간 수요 충격 <output id="stb-d-out"></output></span><input type="range" id="stb-d" min="1" max="8" step="0.5" value="4"></label>
-          <label class="ctrl"><span>자동안정장치 세기 <output id="stb-s-out"></output></span><input type="range" id="stb-s" min="0" max="1" step="0.1" value="0.6"></label>
+          <label class="ctrl" for="stb-d"><span>민간 수요 충격 <output id="stb-d-out"></output></span><input type="range" id="stb-d" min="1" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="stb-s"><span>자동안정장치 세기 <output id="stb-s-out"></output></span><input type="range" id="stb-s" min="0" max="1" step="0.1" value="0.6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -226,11 +224,11 @@
     <div class="sim" id="sim-debt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>부채 비율의 30년: 눈덩이 효과</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dbt-cv"></canvas><span class="hint">세로선을 끌어 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="dbt-cv" role="img" aria-label="부채 비율의 30년: 눈덩이 효과"></canvas><span class="hint">세로선을 끌어 해를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>평균 이자율 r <output id="dbt-r-out"></output></span><input type="range" id="dbt-r" min="0" max="10" step="0.25" value="3"></label>
-          <label class="ctrl"><span>명목 성장률 g <output id="dbt-g-out"></output></span><input type="range" id="dbt-g" min="-1" max="9" step="0.25" value="4"></label>
-          <label class="ctrl"><span>기초재정수지(GDP 대비) <output id="dbt-p-out"></output></span><input type="range" id="dbt-p" min="-6" max="3" step="0.25" value="-1"></label>
+          <label class="ctrl" for="dbt-r"><span>평균 이자율 r <output id="dbt-r-out"></output></span><input type="range" id="dbt-r" min="0" max="10" step="0.25" value="3"></label>
+          <label class="ctrl" for="dbt-g"><span>명목 성장률 g <output id="dbt-g-out"></output></span><input type="range" id="dbt-g" min="-1" max="9" step="0.25" value="4"></label>
+          <label class="ctrl" for="dbt-p"><span>기초재정수지(GDP 대비) <output id="dbt-p-out"></output></span><input type="range" id="dbt-p" min="-6" max="3" step="0.25" value="-1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -249,10 +247,10 @@
     <div class="sim" id="sim-rg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>r − g 지도: 대각선의 어느 쪽에 서 있나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rg-cv"></canvas><span class="hint">점을 끌어 이자율과 성장률을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="rg-cv" role="img" aria-label="r − g 지도: 대각선의 어느 쪽에 서 있나"></canvas><span class="hint">점을 끌어 이자율과 성장률을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기초재정수지(GDP 대비) <output id="rg-p-out"></output></span><input type="range" id="rg-p" min="-5" max="3" step="0.25" value="-1"></label>
-          <label class="ctrl"><span>시작 부채 비율 <output id="rg-b-out"></output></span><input type="range" id="rg-b" min="20" max="200" step="5" value="49"></label>
+          <label class="ctrl" for="rg-p"><span>기초재정수지(GDP 대비) <output id="rg-p-out"></output></span><input type="range" id="rg-p" min="-5" max="3" step="0.25" value="-1"></label>
+          <label class="ctrl" for="rg-b"><span>시작 부채 비율 <output id="rg-b-out"></output></span><input type="range" id="rg-b" min="20" max="200" step="5" value="49"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -310,11 +308,11 @@
     <div class="sim" id="sim-road">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>국가채무 30년 길: 금리·성장·적자·침체</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rd-cv"></canvas><span class="hint">아래 손잡이를 끌어 침체가 오는 해를 옮긴다</span></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="국가채무 30년 길: 금리·성장·적자·침체"></canvas><span class="hint">아래 손잡이를 끌어 침체가 오는 해를 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>평균 이자율 r <output id="rd-r-out"></output></span><input type="range" id="rd-r" min="1" max="8" step="0.25" value="3"></label>
-          <label class="ctrl"><span>명목 성장률 g <output id="rd-g-out"></output></span><input type="range" id="rd-g" min="0" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>기초재정수지(GDP 대비) <output id="rd-p-out"></output></span><input type="range" id="rd-p" min="-5" max="2" step="0.25" value="-2"></label>
+          <label class="ctrl" for="rd-r"><span>평균 이자율 r <output id="rd-r-out"></output></span><input type="range" id="rd-r" min="1" max="8" step="0.25" value="3"></label>
+          <label class="ctrl" for="rd-g"><span>명목 성장률 g <output id="rd-g-out"></output></span><input type="range" id="rd-g" min="0" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="rd-p"><span>기초재정수지(GDP 대비) <output id="rd-p-out"></output></span><input type="range" id="rd-p" min="-5" max="2" step="0.25" value="-2"></label>
           <div class="seg" id="rd-s"><button data-value="0">침체 없음</button><button data-value="4" class="on">보통 침체</button><button data-value="8">큰 침체</button></div>
           <label class="check"><input type="checkbox" id="rd-age"> 고령화 지출 압력</label>
           <label class="check"><input type="checkbox" id="rd-mkt"> 시장 신뢰(빚이 많으면 금리 상승)</label>

@@ -36,8 +36,6 @@
   .ev-msg b { color: var(--text); }
   #sg-ans .btn { flex: 1 1 auto; min-width: 0; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -107,9 +105,9 @@
     <div class="sim" id="sim-pv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 값의 두 회사, 다른 현금흐름: 할인율을 올리면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pv-cv" role="img" aria-label="같은 값의 두 회사, 다른 현금흐름: 할인율을 올리면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>할인율 <output id="pv-r-out"></output></span><input type="range" id="pv-r" min="3" max="14" step="0.5" value="10"></label>
+          <label class="ctrl" for="pv-r"><span>할인율 <output id="pv-r-out"></output></span><input type="range" id="pv-r" min="3" max="14" step="0.5" value="10"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--ok)"></i>누리식품</span><span><i style="background:var(--accent-2)"></i>모아플랫폼</span><span><i style="background:var(--text-faint)"></i>8%일 때</span></div>
         </div>
       </div>
@@ -133,11 +131,11 @@
     <div class="sim" id="sim-dur">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>주식의 듀레이션: 성장이 길수록 받침점이 멀어진다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dur-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dur-cv" role="img" aria-label="주식의 듀레이션: 성장이 길수록 받침점이 멀어진다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>고성장 기간 성장률 <output id="dur-g-out"></output></span><input type="range" id="dur-g" min="0" max="40" step="1" value="20"></label>
-          <label class="ctrl"><span>고성장 기간 <output id="dur-n-out"></output></span><input type="range" id="dur-n" min="0" max="20" step="1" value="10"></label>
-          <label class="ctrl"><span>할인율 <output id="dur-r-out"></output></span><input type="range" id="dur-r" min="4" max="15" step="0.05" value="8"></label>
+          <label class="ctrl" for="dur-g"><span>고성장 기간 성장률 <output id="dur-g-out"></output></span><input type="range" id="dur-g" min="0" max="40" step="1" value="20"></label>
+          <label class="ctrl" for="dur-n"><span>고성장 기간 <output id="dur-n-out"></output></span><input type="range" id="dur-n" min="0" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="dur-r"><span>할인율 <output id="dur-r-out"></output></span><input type="range" id="dur-r" min="4" max="15" step="0.05" value="8"></label>
           <div class="btn-row"><button class="btn" id="dur-nuri">누리식품처럼</button><button class="btn" id="dur-moa">모아플랫폼처럼</button></div>
         </div>
       </div>
@@ -165,7 +163,7 @@
     <div class="sim" id="sim-ev">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>속보: 기준금리 결정, 다섯 회사의 반응</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ev-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ev-cv" role="img" aria-label="속보: 기준금리 결정, 다섯 회사의 반응"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ev-mode"><button data-value="exp">예상된 인상</button><button data-value="hawk" class="on">예상 밖 인상</button><button data-value="dove">예상 밖 인하</button></div>
           <div class="btn-row"><button class="btn primary" id="ev-go">속보 받기</button></div>
@@ -187,7 +185,7 @@
     <div class="sim" id="sim-fm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 발표일의 변동성: 1년을 하루씩 흘려 보기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="fm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fm-cv" role="img" aria-label="금리 발표일의 변동성: 1년을 하루씩 흘려 보기"></canvas></div>
       </div>
       <div class="sim-controls">
         <div class="btn-row"><button class="btn primary" id="fm-go">1년 재생</button><button class="btn" id="fm-re">다른 1년 뽑기</button></div>
@@ -208,10 +206,10 @@
     <div class="sim" id="sim-de">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빚이 많은 회사의 금리 인상: 순이익은 얼마나 줄까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="de-cv"></canvas></div>
+        <div class="sim-view"><canvas id="de-cv" role="img" aria-label="빚이 많은 회사의 금리 인상: 순이익은 얼마나 줄까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>차입금 ÷ 영업이익 <output id="de-d-out"></output></span><input type="range" id="de-d" min="0" max="12" step="0.5" value="3"></label>
-          <label class="ctrl"><span>금리 상승 <output id="de-r-out"></output></span><input type="range" id="de-r" min="0" max="6" step="0.25" value="2"></label>
+          <label class="ctrl" for="de-d"><span>차입금 ÷ 영업이익 <output id="de-d-out"></output></span><input type="range" id="de-d" min="0" max="12" step="0.5" value="3"></label>
+          <label class="ctrl" for="de-r"><span>금리 상승 <output id="de-r-out"></output></span><input type="range" id="de-r" min="0" max="6" step="0.25" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -226,10 +224,10 @@
     <div class="sim" id="sim-nm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다온은행의 금리 곡선: 순이자마진과 대손비용의 줄다리기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nm-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="nm-cv" role="img" aria-label="다온은행의 금리 곡선: 순이자마진과 대손비용의 줄다리기"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>변동금리 대출 비중 <output id="nm-v-out"></output></span><input type="range" id="nm-v" min="30" max="90" step="5" value="60"></label>
-          <label class="ctrl"><span>예금 금리 반영률 <output id="nm-b-out"></output></span><input type="range" id="nm-b" min="20" max="80" step="5" value="45"></label>
+          <label class="ctrl" for="nm-v"><span>변동금리 대출 비중 <output id="nm-v-out"></output></span><input type="range" id="nm-v" min="30" max="90" step="5" value="60"></label>
+          <label class="ctrl" for="nm-b"><span>예금 금리 반영률 <output id="nm-b-out"></output></span><input type="range" id="nm-b" min="20" max="80" step="5" value="45"></label>
           <div class="btn-row"><button class="btn" id="nm-re">기준금리 2.5%로</button></div>
         </div>
       </div>
@@ -252,11 +250,11 @@
     <div class="sim" id="sim-er">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>이익수익률과 실질금리의 저울</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="er-cv"></canvas></div>
+        <div class="sim-view"><canvas id="er-cv" role="img" aria-label="이익수익률과 실질금리의 저울"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시장 PER <output id="er-pe-out"></output></span><input type="range" id="er-pe" min="6" max="30" step="0.5" value="12"></label>
-          <label class="ctrl"><span>국채 10년 금리 <output id="er-y-out"></output></span><input type="range" id="er-y" min="0" max="8" step="0.1" value="3.5"></label>
-          <label class="ctrl"><span>기대 인플레이션 <output id="er-i-out"></output></span><input type="range" id="er-i" min="0" max="6" step="0.1" value="2"></label>
+          <label class="ctrl" for="er-pe"><span>시장 PER <output id="er-pe-out"></output></span><input type="range" id="er-pe" min="6" max="30" step="0.5" value="12"></label>
+          <label class="ctrl" for="er-y"><span>국채 10년 금리 <output id="er-y-out"></output></span><input type="range" id="er-y" min="0" max="8" step="0.1" value="3.5"></label>
+          <label class="ctrl" for="er-i"><span>기대 인플레이션 <output id="er-i-out"></output></span><input type="range" id="er-i" min="0" max="6" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -276,10 +274,10 @@
     <div class="sim" id="sim-in">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>물가 상승률 슬라이더: 이익 성장과 할인율의 줄다리기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="in-cv"></canvas></div>
+        <div class="sim-view"><canvas id="in-cv" role="img" aria-label="물가 상승률 슬라이더: 이익 성장과 할인율의 줄다리기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>물가 상승률 <output id="in-p-out"></output></span><input type="range" id="in-p" min="0" max="10" step="0.5" value="6"></label>
-          <label class="ctrl"><span>가격 전가력 <output id="in-s-out"></output></span><input type="range" id="in-s" min="0" max="100" step="5" value="50"></label>
+          <label class="ctrl" for="in-p"><span>물가 상승률 <output id="in-p-out"></output></span><input type="range" id="in-p" min="0" max="10" step="0.5" value="6"></label>
+          <label class="ctrl" for="in-s"><span>가격 전가력 <output id="in-s-out"></output></span><input type="range" id="in-s" min="0" max="100" step="5" value="50"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -293,10 +291,10 @@
     <div class="sim" id="sim-rl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>물가 충격 뒤 10년: 현금, 예금, 주식의 실질 가치</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rl-cv" role="img" aria-label="물가 충격 뒤 10년: 현금, 예금, 주식의 실질 가치"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>새 물가 상승률 <output id="rl-p-out"></output></span><input type="range" id="rl-p" min="2" max="10" step="0.5" value="6"></label>
-          <label class="ctrl"><span>가격 전가력 <output id="rl-s-out"></output></span><input type="range" id="rl-s" min="0" max="100" step="5" value="50"></label>
+          <label class="ctrl" for="rl-p"><span>새 물가 상승률 <output id="rl-p-out"></output></span><input type="range" id="rl-p" min="2" max="10" step="0.5" value="6"></label>
+          <label class="ctrl" for="rl-s"><span>가격 전가력 <output id="rl-s-out"></output></span><input type="range" id="rl-s" min="0" max="100" step="5" value="50"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--accent)"></i>주식</span><span><i style="background:var(--ok)"></i>예금</span><span><i style="background:var(--text-dim)"></i>현금</span></div>
         </div>
       </div>
@@ -318,7 +316,7 @@
     <div class="sim" id="sim-ck">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경기 시계: 바늘을 돌리면 강한 업종이 바뀐다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="ck-cv"></canvas><span class="hint">바늘 끝을 돌린다</span></div>
+        <div class="sim-view"><canvas id="ck-cv" role="img" aria-label="경기 시계: 바늘을 돌리면 강한 업종이 바뀐다"></canvas><span class="hint">바늘 끝을 돌린다</span></div>
       </div>
       <div class="sim-controls">
         <div class="btn-row"><button class="btn primary" id="ck-play">자동으로 돌리기</button></div>
@@ -355,9 +353,9 @@
     <div class="sim" id="sim-ld">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>주가는 경기보다 먼저 꺾인다: 위상차 애니메이션</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ld-cv"></canvas><span class="hint">커서를 끈다</span></div>
+        <div class="sim-view"><canvas id="ld-cv" role="img" aria-label="주가는 경기보다 먼저 꺾인다: 위상차 애니메이션"></canvas><span class="hint">커서를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>주가가 앞서는 기간 <output id="ld-l-out"></output></span><input type="range" id="ld-l" min="0" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="ld-l"><span>주가가 앞서는 기간 <output id="ld-l-out"></output></span><input type="range" id="ld-l" min="0" max="12" step="1" value="6"></label>
           <div class="btn-row"><button class="btn primary" id="ld-play">재생</button></div>
         </div>
       </div>
@@ -373,7 +371,7 @@
     <div class="sim" id="sim-rg">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>가상 시장 10년: 국면마다 누가 강했나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rg-cv"></canvas><span class="hint">구간을 누른다</span></div>
+        <div class="sim-view"><canvas id="rg-cv" role="img" aria-label="가상 시장 10년: 국면마다 누가 강했나"></canvas><span class="hint">구간을 누른다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="rg-prev">이전 국면</button><button class="btn" id="rg-next">다음 국면</button></div>
           <label class="check"><input type="checkbox" id="rg-avg"> 하락 국면 셋의 평균</label>
@@ -418,7 +416,7 @@
     <div class="sim" id="sim-sg">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>실적 발표 맞히기: 오를까, 내릴까</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="sg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sg-cv" role="img" aria-label="실적 발표 맞히기: 오를까, 내릴까"></canvas></div>
       </div>
       <div class="sim-controls">
         <div class="btn-row" id="sg-ans"><button class="btn primary" id="sg-up">오른다</button><button class="btn primary" id="sg-dn">내린다</button><button class="btn" id="sg-next">다음 발표</button></div>
@@ -435,9 +433,9 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>서프라이즈와 주가 반응: 80번의 발표</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="서프라이즈와 주가 반응: 80번의 발표"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>발표와 무관한 하루 소음 <output id="sc-n-out"></output></span><input type="range" id="sc-n" min="0" max="8" step="0.5" value="3"></label>
+          <label class="ctrl" for="sc-n"><span>발표와 무관한 하루 소음 <output id="sc-n-out"></output></span><input type="range" id="sc-n" min="0" max="8" step="0.5" value="3"></label>
           <div class="btn-row"><button class="btn" id="sc-re">다른 80건 뽑기</button></div>
           <div class="legend" style="padding:0"><span><i style="background:var(--up)"></i>가이던스 상향</span><span><i style="background:var(--text-faint)"></i>유지</span><span><i style="background:var(--down)"></i>하향</span></div>
         </div>
@@ -457,7 +455,7 @@
     <div class="sim" id="sim-fx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>환율 1원의 무게: 회사별 영업이익 변화</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="fx-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="fx-cv" role="img" aria-label="환율 1원의 무게: 회사별 영업이익 변화"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">원/달러 환율</span><span class="v" id="fx-o-x">—</span></div>
@@ -477,10 +475,10 @@
     <div class="sim" id="sim-tp">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>매크로 맞히기의 함정: 정확도 몇 %면 이기나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tp-cv" role="img" aria-label="매크로 맞히기의 함정: 정확도 몇 %면 이기나"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="tp-mode"><button data-value="now" class="on">올해 경기를 맞힌다</button><button data-value="next">내년 경기를 맞힌다</button></div>
-          <label class="ctrl"><span>예측 정확도 <output id="tp-a-out"></output></span><input type="range" id="tp-a" min="50" max="100" step="5" value="80"></label>
+          <label class="ctrl" for="tp-a"><span>예측 정확도 <output id="tp-a-out"></output></span><input type="range" id="tp-a" min="50" max="100" step="5" value="80"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -504,10 +502,10 @@
     <div class="sim" id="sim-bd">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>매크로 대시보드: 금리·환율·국면을 한 번에</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="매크로 대시보드: 금리·환율·국면을 한 번에"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>장기 금리 변화 <output id="bd-r-out"></output></span><input type="range" id="bd-r" min="-1.5" max="1.5" step="0.25" value="0.5"></label>
-          <label class="ctrl"><span>원/달러 환율 변화 <output id="bd-x-out"></output></span><input type="range" id="bd-x" min="-15" max="15" step="1" value="0"></label>
+          <label class="ctrl" for="bd-r"><span>장기 금리 변화 <output id="bd-r-out"></output></span><input type="range" id="bd-r" min="-1.5" max="1.5" step="0.25" value="0.5"></label>
+          <label class="ctrl" for="bd-x"><span>원/달러 환율 변화 <output id="bd-x-out"></output></span><input type="range" id="bd-x" min="-15" max="15" step="1" value="0"></label>
           <div class="seg" id="bd-ph"><button data-value="0">회복</button><button data-value="1">확장</button><button data-value="2" class="on">둔화</button><button data-value="3">침체</button></div>
           <div class="legend" style="padding:0"><span><i style="background:var(--accent)"></i>금리</span><span><i style="background:var(--accent-2)"></i>환율</span><span><i style="background:var(--ok)"></i>국면</span></div>
         </div>

@@ -11,21 +11,36 @@ assert (ROOT / 'CNAME').read_text().strip() == meta['domain']
 origin = 'https://' + meta['domain']
 class Page(HTMLParser):
     def __init__(self, text):
-        super().__init__(); self.ids=set(); self.links=[]; self.canonical=[]; self.feed(text)
+        super().__init__(); self.ids=set(); self.links=[]; self.canonical=[]; self.unnamed=[]; self.labels=[]; self.feed(text)
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if 'id' in a: self.ids.add(a['id'])
+        # A <label> names its first labelable descendant. In <label><span>이름 <output></output></span><input></label>
+        # that is the <output>, so the control needs for="…" to get the label's name.
+        if tag=='label': self.labels.append({'for': a.get('for'), 'output': False})
+        elif self.labels and tag=='output': self.labels[-1]['output']=True
+        elif self.labels and tag in ('input','select','textarea') and a.get('type')!='hidden':
+            label=self.labels[-1]
+            if label['output'] and label['for']!=a.get('id') and not a.get('aria-label'):
+                self.unnamed.append(f'<{tag} id="{a.get("id")}"> (label needs for="{a.get("id")}")')
+        if tag=='canvas' and not (a.get('aria-label') or a.get('aria-labelledby') or a.get('aria-hidden')=='true'):
+            self.unnamed.append(f'<canvas id="{a.get("id")}"> (needs role="img" aria-label="…")')
         if tag in ('a','link','script','img'):
             url=a.get('href') if tag in ('a','link') else a.get('src')
             if url: self.links.append(url)
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
+    def handle_endtag(self, tag):
+        if tag=='label' and self.labels: self.labels.pop()
 paths = [ROOT/'index.html']
 # Books with `meta` in book.json get canonical, Open Graph and KaTeX from tools/build.mjs instead of the source.
 generated = {Path(e).parent.as_posix() for e in meta['books'] if 'meta' in json.loads((ROOT/e).read_text())}
 for entry in meta['books']:
     book=json.loads((ROOT/entry).read_text()); slug=Path(entry).parent.as_posix()
     assert book['url']==f'{origin}/{slug}/'
-    paths.extend((ROOT/slug).rglob('*.html'))
+    paths.extend(p for p in (ROOT/slug).rglob('*.html') if not {'tools', 'scripts'} & set(p.relative_to(ROOT/slug).parts))
+    # The shelf serves one /robots.txt and one /sitemap.xml (written by tools/build.mjs).
+    for leftover in ('robots.txt', 'sitemap.xml'):
+        assert not (ROOT/slug/leftover).exists(), f'{slug}/{leftover}: remove it — the build writes the only robots.txt and sitemap.xml'
 pages = {p.resolve():Page(p.read_text()) for p in paths}
 errors=[]
 for path,page in pages.items():
@@ -38,6 +53,10 @@ for path,page in pages.items():
         for script in re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', text, re.S):
             if re.search(r'\\\\[(\[]|\$\$', script): errors.append(f'{rel}: a script writes math (\\( \\[ $$) — the build only renders math in static HTML')
     elif page.canonical != [expected]: errors.append(f'{rel}: canonical {page.canonical}')
+    errors.extend(f'{rel}: unnamed control {item}' for item in page.unnamed)
+    # A lost backslash turns \times, \frac, \text… into a tab, form feed or backspace plus "imes", "rac", "ext".
+    for bad in re.finditer(r'[\t\f\b\r](?:imes|rac|ext|heta|au|ight|ilde|riangle|eq|o)\b', path.read_text()):
+        errors.append(f'{rel}: LaTeX command broken by a control character near {bad.group(0)!r}')
     for link in page.links:
         url=urlsplit(link)
         if url.scheme or url.netloc: continue
@@ -47,5 +66,10 @@ for path,page in pages.items():
         # Book engines create some chapter anchors dynamically. Check home deep links strictly.
         if path==ROOT/'index.html' and url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
             errors.append(f'{rel}: missing fragment {link}')
+# The shelf home's structured data lists every book (each book home declares <origin>/<slug>/#book).
+home = (ROOT/'index.html').read_text()
+for entry in meta['books']:
+    if f'"@id":"{origin}/{Path(entry).parent.as_posix()}/#book"' not in home:
+        errors.append(f'index.html: JSON-LD hasPart is missing {Path(entry).parent.as_posix()}/#book')
 assert not errors, '\n'.join(errors)
-print(f'Checked {len(pages)} pages, local assets, home deep links, and metadata')
+print(f'Checked {len(pages)} pages, local assets, home deep links, control and canvas names, and metadata')

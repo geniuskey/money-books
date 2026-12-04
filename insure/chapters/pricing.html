@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -70,11 +68,11 @@
     <div class="sim" id="sim-lt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>나이별 1년 사망확률 q(x)</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lt-cv"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="lt-cv" role="img" aria-label="나이별 1년 사망확률 q(x)"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="lt-sex"><button data-value="m" class="on">남자</button><button data-value="f">여자</button></div>
           <label class="check"><input type="checkbox" id="lt-log" checked> 로그 눈금</label>
-          <label class="ctrl"><span>나이 <output id="lt-a-out"></output></span><input type="range" id="lt-a" min="20" max="100" step="1" value="32"></label>
+          <label class="ctrl" for="lt-a"><span>나이 <output id="lt-a-out"></output></span><input type="range" id="lt-a" min="20" max="100" step="1" value="32"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>경험생명표(가입자, 근사)</span><span><i style="background:var(--text-dim)"></i>국민생명표(전체, 근사)</span><span><i style="background:var(--accent-2)"></i>다른 성별(경험)</span></div>
@@ -139,12 +137,12 @@
     <div class="sim" id="sim-tr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 가지 예정률로 보험료 다시 계산하기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tr-cv" role="img" aria-label="세 가지 예정률로 보험료 다시 계산하기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="tr-type"><button data-value="term" class="on">정기(60세 만기)</button><button data-value="whole">종신(20년납)</button></div>
-          <label class="ctrl"><span>예정위험률(생명표 대비) <output id="tr-k-out"></output></span><input type="range" id="tr-k" min="50" max="200" step="5" value="100"></label>
-          <label class="ctrl"><span>예정이율 <output id="tr-i-out"></output></span><input type="range" id="tr-i" min="0.5" max="6" step="0.25" value="2.5"></label>
-          <label class="ctrl"><span>예정사업비(기준 대비) <output id="tr-e-out"></output></span><input type="range" id="tr-e" min="0" max="250" step="10" value="100"></label>
+          <label class="ctrl" for="tr-k"><span>예정위험률(생명표 대비) <output id="tr-k-out"></output></span><input type="range" id="tr-k" min="50" max="200" step="5" value="100"></label>
+          <label class="ctrl" for="tr-i"><span>예정이율 <output id="tr-i-out"></output></span><input type="range" id="tr-i" min="0.5" max="6" step="0.25" value="2.5"></label>
+          <label class="ctrl" for="tr-e"><span>예정사업비(기준 대비) <output id="tr-e-out"></output></span><input type="range" id="tr-e" min="0" max="250" step="10" value="100"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>위험보험료(첫해)</span><span><i style="background:var(--accent-2)"></i>저축보험료</span><span><i style="background:var(--bad)"></i>부가보험료</span></div>
@@ -170,10 +168,10 @@
     <div class="sim" id="sim-nl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>자연보험료 vs 평준보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nl-cv"></canvas><span class="hint">가로로 끌어 나이를 짚는다</span></div>
+        <div class="sim-view"><canvas id="nl-cv" role="img" aria-label="자연보험료 vs 평준보험료"></canvas><span class="hint">가로로 끌어 나이를 짚는다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가입 나이 <output id="nl-a-out"></output></span><input type="range" id="nl-a" min="20" max="55" step="1" value="32"></label>
-          <label class="ctrl"><span>만기 나이 <output id="nl-e-out"></output></span><input type="range" id="nl-e" min="60" max="100" step="5" value="80"></label>
+          <label class="ctrl" for="nl-a"><span>가입 나이 <output id="nl-a-out"></output></span><input type="range" id="nl-a" min="20" max="55" step="1" value="32"></label>
+          <label class="ctrl" for="nl-e"><span>만기 나이 <output id="nl-e-out"></output></span><input type="range" id="nl-e" min="60" max="100" step="5" value="80"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--bad)"></i>자연보험료(그해 위험만큼)</span><span><i style="background:var(--accent)"></i>평준보험료</span><span><i style="background:var(--ok)"></i>더 낸 몫 → 준비금</span><span><i style="background:var(--warn)"></i>덜 낸 몫 ← 준비금</span></div>
@@ -192,9 +190,9 @@
     <div class="sim" id="sim-rs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>책임준비금이 쌓이고 쓰이는 78년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rs-cv"></canvas><span class="hint">그래프를 끌어 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="rs-cv" role="img" aria-label="책임준비금이 쌓이고 쓰이는 78년"></canvas><span class="hint">그래프를 끌어 해를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>재생 속도 <output id="rs-s-out"></output></span><input type="range" id="rs-s" min="1" max="10" step="1" value="4"></label>
+          <label class="ctrl" for="rs-s"><span>재생 속도 <output id="rs-s-out"></output></span><input type="range" id="rs-s" min="1" max="10" step="1" value="4"></label>
           <div class="btn-row"><button class="btn primary" id="rs-play">일시정지</button><button class="btn" id="rs-re">처음부터</button></div>
         </div>
       </div>
@@ -219,9 +217,9 @@
     <div class="sim" id="sim-ir">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예정이율과 종신보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ir-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ir-cv" role="img" aria-label="예정이율과 종신보험료"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가입 나이(실선) <output id="ir-a-out"></output></span><input type="range" id="ir-a" min="20" max="55" step="1" value="32"></label>
+          <label class="ctrl" for="ir-a"><span>가입 나이(실선) <output id="ir-a-out"></output></span><input type="range" id="ir-a" min="20" max="55" step="1" value="32"></label>
           <div class="seg" id="ir-pay"><button data-value="10">10년납</button><button data-value="20" class="on">20년납</button><button data-value="30">30년납</button></div>
         </div>
       </div>
@@ -283,11 +281,11 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>낸 돈, 준비금, 해지환급금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="낸 돈, 준비금, 해지환급금"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sv-ref"><button data-value="1" class="on">표준형</button><button data-value="0.5">저해지 50%</button><button data-value="0">무해지</button></div>
-          <label class="ctrl"><span>신계약비(연 보험료 대비) <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="200" step="10" value="90"></label>
-          <label class="ctrl"><span>상각 기간 <output id="sv-m-out"></output></span><input type="range" id="sv-m" min="1" max="15" step="1" value="7"></label>
+          <label class="ctrl" for="sv-a"><span>신계약비(연 보험료 대비) <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="200" step="10" value="90"></label>
+          <label class="ctrl" for="sv-m"><span>상각 기간 <output id="sv-m-out"></output></span><input type="range" id="sv-m" min="1" max="15" step="1" value="7"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>낸 돈(누적)</span><span><i style="background:var(--accent-2)"></i>책임준비금(표준)</span><span><i style="background:var(--ok)"></i>해지환급금</span></div>
@@ -324,10 +322,10 @@
     <div class="sim" id="sim-dc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 보험료, 해마다 다른 속</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas><span class="hint">막대를 끌어 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="같은 보험료, 해마다 다른 속"></canvas><span class="hint">막대를 끌어 해를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="dc-type"><button data-value="whole" class="on">종신(20년납)</button><button data-value="term">정기(60세 만기)</button></div>
-          <label class="ctrl"><span>가입 나이 <output id="dc-a-out"></output></span><input type="range" id="dc-a" min="25" max="50" step="1" value="32"></label>
+          <label class="ctrl" for="dc-a"><span>가입 나이 <output id="dc-a-out"></output></span><input type="range" id="dc-a" min="25" max="50" step="1" value="32"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>위험보험료 = v·q·(보험금 − 준비금)</span><span><i style="background:var(--accent-2)"></i>저축보험료(음수면 준비금 인출)</span><span><i style="background:var(--bad)"></i>부가보험료</span></div>

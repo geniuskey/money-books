@@ -76,8 +76,6 @@
   .ch-card.soon:hover { transform: none; border-color: var(--border); }
   .disclaimer { font-size: 14px; color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../shared/css/book-shell.css">
 <script defer src="../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -93,11 +91,11 @@
         <a class="ghost" href="chapters/yearend.html">연말정산 계산기 열기</a>
       </div>
       <div class="hero-badges">
-        <span>17개 챕터</span><span>장마다 4~6개 시뮬레이터</span><span>이어지는 케이스: 다온의 세금 노트</span><span>실무 노트 · 신고 전 체크</span><span data-t="label"></span>
+        <span>17개 챕터</span><span>본문 장마다 5~6개 시뮬레이터</span><span>이어지는 케이스: 다온의 세금 노트</span><span>실무 노트 · 신고 전 체크</span><span data-t="label"></span>
       </div>
     </div>
     <div class="hero-sim" id="hero">
-      <canvas id="hero-cv"></canvas>
+      <canvas id="hero-cv" role="img" aria-label="과세표준에 따른 한계세율과 실효세율 계단 그래프" aria-describedby="hero-cap"></canvas>
       <div class="ctl">
         <div class="cap" id="hero-cap">세법 수치를 불러오는 중…</div>
       </div>

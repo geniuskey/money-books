@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -96,10 +94,10 @@
     <div class="sim" id="sim-sp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>죽음의 나선: 떠나는 사람과 손해율</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="죽음의 나선: 떠나는 사람과 손해율"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sp-mode"><button data-value="one" class="on">한 가격</button><button data-value="class">위험 등급 6개</button><button data-value="all">의무 가입</button></div>
-          <label class="ctrl"><span>안심의 값(위험 회피 여유) <output id="sp-m-out"></output></span><input type="range" id="sp-m" min="0" max="150" step="5" value="40"></label>
+          <label class="ctrl" for="sp-m"><span>안심의 값(위험 회피 여유) <output id="sp-m-out"></output></span><input type="range" id="sp-m" min="0" max="150" step="5" value="40"></label>
           <div class="btn-row"><button class="btn primary" id="sp-step">한 해 진행</button><button class="btn" id="sp-auto">자동</button><button class="btn" id="sp-re">처음부터</button></div>
         </div>
       </div>
@@ -166,10 +164,10 @@
     <div class="sim" id="sim-uw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>심사의 엄격함: 보험료와 받아 주는 사람</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="uw-cv"></canvas><span class="hint">빨간 기준선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="uw-cv" role="img" aria-label="심사의 엄격함: 보험료와 받아 주는 사람"></canvas><span class="hint">빨간 기준선을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="uw-info"><button data-value="none">무심사</button><button data-value="self" class="on">고지만</button><button data-value="exam">고지 + 검진</button></div>
-          <label class="ctrl"><span>인수 기준(추정 위험) <output id="uw-t-out"></output></span><input type="range" id="uw-t" min="-1.2" max="2" step="0.05" value="0.6"></label>
+          <label class="ctrl" for="uw-t"><span>인수 기준(추정 위험) <output id="uw-t-out"></output></span><input type="range" id="uw-t" min="-1.2" max="2" step="0.05" value="0.6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -210,7 +208,7 @@
     <div class="sim" id="sim-dq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>내 기록은 어느 질문에 걸리나</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="dq-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="dq-cv" role="img" aria-label="내 기록은 어느 질문에 걸리나"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="dq-type"><button data-value="cold">감기 진료(약 3일)</button><button data-value="flag">검진 이상 소견</button><button data-value="retest" class="on">추가검사(재검)</button><button data-value="treat7">7일 이상 치료</button><button data-value="drug30">30일 이상 투약</button><button data-value="hosp">입원·수술</button><button data-value="major">주요 질병 진단</button></div>
         </div>
@@ -260,10 +258,10 @@
     <div class="sim" id="sim-ez">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>간편심사 보험료는 왜 비싼가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ez-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ez-cv" role="img" aria-label="간편심사 보험료는 왜 비싼가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>3-N-5의 N(입원·수술 질문 기간) <output id="ez-n-out"></output></span><input type="range" id="ez-n" min="1" max="10" step="1" value="2"></label>
-          <label class="ctrl"><span>건강한데 간편심사를 고르는 비율 <output id="ez-h-out"></output></span><input type="range" id="ez-h" min="0" max="60" step="5" value="5"></label>
+          <label class="ctrl" for="ez-n"><span>3-N-5의 N(입원·수술 질문 기간) <output id="ez-n-out"></output></span><input type="range" id="ez-n" min="1" max="10" step="1" value="2"></label>
+          <label class="ctrl" for="ez-h"><span>건강한데 간편심사를 고르는 비율 <output id="ez-h-out"></output></span><input type="range" id="ez-h" min="0" max="60" step="5" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -291,11 +289,11 @@
     <div class="sim" id="sim-wt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>면책·감액 기간이 막는 것과 놓치는 것</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wt-cv"></canvas><span class="hint">면책 경계선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="wt-cv" role="img" aria-label="면책·감액 기간이 막는 것과 놓치는 것"></canvas><span class="hint">면책 경계선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>면책 기간 <output id="wt-e-out"></output></span><input type="range" id="wt-e" min="0" max="180" step="30" value="90"></label>
-          <label class="ctrl"><span>50% 감액 기간(계약일부터) <output id="wt-r-out"></output></span><input type="range" id="wt-r" min="0" max="24" step="3" value="12"></label>
-          <label class="ctrl"><span>가입 전부터 증상이 있던 사람 <output id="wt-h-out"></output></span><input type="range" id="wt-h" min="0" max="5" step="0.5" value="2"></label>
+          <label class="ctrl" for="wt-e"><span>면책 기간 <output id="wt-e-out"></output></span><input type="range" id="wt-e" min="0" max="180" step="30" value="90"></label>
+          <label class="ctrl" for="wt-r"><span>50% 감액 기간(계약일부터) <output id="wt-r-out"></output></span><input type="range" id="wt-r" min="0" max="24" step="3" value="12"></label>
+          <label class="ctrl" for="wt-h"><span>가입 전부터 증상이 있던 사람 <output id="wt-h-out"></output></span><input type="range" id="wt-h" min="0" max="5" step="0.5" value="2"></label>
           <div class="btn-row"><button class="btn" id="wt-play">다시 재생</button></div>
         </div>
       </div>
@@ -323,9 +321,9 @@
     <div class="sim" id="sim-lz">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험금은 누구에게 몰리는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lz-cv"></canvas><span class="hint">곡선 위의 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lz-cv" role="img" aria-label="보험금은 누구에게 몰리는가"></canvas><span class="hint">곡선 위의 점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>이용량의 쏠림 정도 <output id="lz-s-out"></output></span><input type="range" id="lz-s" min="0.6" max="2.2" step="0.1" value="1.5"></label>
+          <label class="ctrl" for="lz-s"><span>이용량의 쏠림 정도 <output id="lz-s-out"></output></span><input type="range" id="lz-s" min="0.6" max="2.2" step="0.1" value="1.5"></label>
           <label class="check"><input type="checkbox" id="lz-ded"> 자기부담금 + 비급여 이용량 할증 적용</label>
         </div>
       </div>
@@ -368,7 +366,7 @@
     <div class="sim" id="sim-br">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고지의무 위반 시간표: 해지되나, 보험금은 나오나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="br-cv"></canvas><span class="hint">빨간 점(지급 사유 발생)을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="br-cv" role="img" aria-label="고지의무 위반 시간표: 해지되나, 보험금은 나오나"></canvas><span class="hint">빨간 점(지급 사유 발생)을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="br-cause"><button data-value="yes" class="on">인과관계 있음</button><button data-value="no">인과관계 없음</button></div>
           <label class="check"><input type="checkbox" id="br-prior"> 2년 안에 다른 지급 사유(청구)가 있었다</label>

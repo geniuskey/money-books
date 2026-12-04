@@ -37,8 +37,6 @@
   .mk-grid div { background: var(--bg-elev); padding: 12px 14px; font-size: 14.5px; color: var(--text-dim); line-height: 1.55; }
   .mk-grid b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 2px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -114,10 +112,10 @@
     <div class="sim" id="sim-pr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>돈은 어디로 가는가: IPO, 유상증자, 유통시장</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pr-cv" role="img" aria-label="돈은 어디로 가는가: IPO, 유상증자, 유통시장"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="pr-mode"><button data-value="ipo" class="on">IPO</button><button data-value="rights">유상증자</button><button data-value="trade">유통시장 매매</button></div>
-          <label class="ctrl"><span>오가는 주식 수 <output id="pr-n-out"></output></span><input type="range" id="pr-n" min="100" max="3000" step="100" value="1000"></label>
+          <label class="ctrl" for="pr-n"><span>오가는 주식 수 <output id="pr-n-out"></output></span><input type="range" id="pr-n" min="100" max="3000" step="100" value="1000"></label>
           <div class="btn-row"><button class="btn primary" id="pr-go">거래 실행</button></div>
         </div>
       </div>
@@ -178,7 +176,7 @@
     <div class="sim" id="sim-fl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>주문 한 건의 여행</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="fl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fl-cv" role="img" aria-label="주문 한 건의 여행"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="fl-prev">이전</button><button class="btn primary" id="fl-next">다음 단계</button><button class="btn" id="fl-auto">자동 재생</button><button class="btn" id="fl-re">처음부터</button></div>
         </div>
@@ -204,10 +202,10 @@
     <div class="sim" id="sim-cal">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>T+2 달력: 언제 내 것이 되는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cal-cv"></canvas><span class="hint">날짜를 누른다</span></div>
+        <div class="sim-view"><canvas id="cal-cv" role="img" aria-label="T+2 달력: 언제 내 것이 되는가"></canvas><span class="hint">날짜를 누른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="cal-side"><button data-value="buy" class="on">매수</button><button data-value="sell">매도</button></div>
-          <label class="ctrl"><span>한빛반도체 주식 수 <output id="cal-q-out"></output></span><input type="range" id="cal-q" min="10" max="100" step="10" value="10"></label>
+          <label class="ctrl" for="cal-q"><span>한빛반도체 주식 수 <output id="cal-q-out"></output></span><input type="range" id="cal-q" min="10" max="100" step="10" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -228,10 +226,10 @@
     <div class="sim" id="sim-ms">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>미수 거래와 반대매매</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ms-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ms-cv" role="img" aria-label="미수 거래와 반대매매"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>예수금 <output id="ms-cash-out"></output></span><input type="range" id="ms-cash" min="100" max="1000" step="50" value="300"></label>
-          <label class="ctrl"><span>한빛반도체 매수 수량 <output id="ms-q-out"></output></span><input type="range" id="ms-q" min="10" max="200" step="10" value="100"></label>
+          <label class="ctrl" for="ms-cash"><span>예수금 <output id="ms-cash-out"></output></span><input type="range" id="ms-cash" min="100" max="1000" step="50" value="300"></label>
+          <label class="ctrl" for="ms-q"><span>한빛반도체 매수 수량 <output id="ms-q-out"></output></span><input type="range" id="ms-q" min="10" max="200" step="10" value="100"></label>
           <div class="seg" id="ms-rate"><button data-value="40" class="on">증거금률 40%</button><button data-value="100">100%</button></div>
           <label class="check"><input type="checkbox" id="ms-pay"> 결제일까지 모자란 돈 입금</label>
           <div class="btn-row"><button class="btn primary" id="ms-next">다음 날</button><button class="btn" id="ms-re">처음부터</button></div>
@@ -268,7 +266,7 @@
     <div class="sim" id="sim-pl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>누가 사고파는가: 거래 비중과 보유 비중</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pl-cv"></canvas><span class="hint">조각에 손을 올린다</span></div>
+        <div class="sim-view"><canvas id="pl-cv" role="img" aria-label="누가 사고파는가: 거래 비중과 보유 비중"></canvas><span class="hint">조각에 손을 올린다</span></div>
         <div class="sim-controls">
           <div class="seg" id="pl-mkt"><button data-value="kospi" class="on">KOSPI</button><button data-value="kosdaq">KOSDAQ</button></div>
           <div class="seg" id="pl-basis"><button data-value="trade" class="on">거래대금</button><button data-value="hold">보유 시가총액</button></div>
@@ -288,12 +286,12 @@
   <section id="hours">
     <h2>시장이 열리는 시간</h2>
     <p>한국거래소의 <span class="term">정규장</span><span class="en">(Regular session)</span>은 평일 오전 9시부터 오후 3시 30분까지다. 그런데 주문은 그 전후에도 받는다. 오전 8시 30분부터 9시까지 들어온 주문은 바로 체결되지 않고 모였다가 9시에 하나의 가격으로 한꺼번에 체결된다. 이를 <span class="term">동시호가</span><span class="en">(Call auction)</span> 또는 단일가매매라 한다. 장 마감 직전 10분(15:20~15:30)도 동시호가로 종가를 정한다. 그 사이 9시부터 3시 20분까지는 주문이 들어오는 즉시 상대 주문과 맞춰지는 <span class="term">접속매매</span><span class="en">(Continuous trading)</span>다. 동시호가의 가격 결정 원리는 <a href="orderbook.html">3장</a>에서 직접 해 본다.</p>
-    <p>정규장 밖에도 <b>시간외 거래</b>가 있다. 장 전 시간외 종가(08:30~08:40)는 전날 종가로, 장 후 시간외 종가(15:40~16:00)는 그날 종가로만 거래한다. 16:00~18:00의 시간외 단일가매매는 10분마다 한 번씩, 그날 종가의 ±10% 안에서 체결된다. 여기에 대체거래소 NXT의 프리마켓(08:00~08:50)과 애프터마켓(15:30~20:00)이 더해졌다. 아래 시간표 위의 손잡이를 끌어 시각마다 무엇을 할 수 있는지 확인해 보자.</p>
+    <p>정규장 밖에도 <b>시간외 거래</b>가 있다. 장 전 시간외 종가(08:30~08:40)는 전날 종가로, 장 후 시간외 종가(15:40~16:00)는 그날 종가로만 거래한다. 예전에는 16:00~18:00에 10분마다 한 번씩 체결하는 시간외 단일가매매가 있었지만, 2026년 9월 14일부터 이를 없애고 16:00~20:00에 정규장처럼 바로 체결되는 KRX 애프터마켓(시간외 접속매매)을 연다. 가격제한폭은 정규장과 같은 전일 종가 ±30%이고, VI는 걸리지만 서킷브레이커와 사이드카는 적용되지 않으며, ETF·ETN은 대상이 아니다. 여기에 대체거래소 NXT의 프리마켓(08:00~08:50)과 애프터마켓(15:30~20:00, 처음 10분은 단일가로 시작가를 정하고 15:40부터 접속매매)이 더해졌다. 아래 시간표 위의 손잡이를 끌어 시각마다 무엇을 할 수 있는지 확인해 보자.</p>
 
     <div class="sim" id="sim-hr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하루 거래 시간표: 지금 무엇이 가능한가</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="hr-cv"></canvas><span class="hint">시각 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="hr-cv" role="img" aria-label="하루 거래 시간표: 지금 무엇이 가능한가"></canvas><span class="hint">시각 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="hr-jump"><button data-value="485">08:05</button><button data-value="515">08:35</button><button data-value="600" class="on">10:00</button><button data-value="925">15:25</button><button data-value="950">15:50</button><button data-value="1020">17:00</button><button data-value="1140">19:00</button></div>
         </div>
@@ -303,7 +301,7 @@
         <div class="stat"><span class="k">한국거래소(KRX)</span><span class="v" id="hr-o-krx">—</span></div>
         <div class="stat"><span class="k">대체거래소(NXT)</span><span class="v" id="hr-o-nxt">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 08:35에는 KRX 동시호가에 주문을 넣을 수 있지만 체결은 9시다. 같은 시각 NXT 프리마켓에서는 바로 체결된다. ② 15:25에는 KRX가 마감 동시호가 중이고 NXT는 쉬는 시간이다. ③ 19:00에는 NXT만 열려 있다. (2026년 기준 대략의 시간. 거래소 사정과 제도 개편으로 바뀔 수 있고, NXT는 일부 종목만 거래한다.)</div>
+      <div class="sim-note">해볼 것: ① 08:35에는 KRX 동시호가에 주문을 넣을 수 있지만 체결은 9시다. 같은 시각 NXT 프리마켓에서는 바로 체결된다. ② 15:25에는 KRX가 마감 동시호가 중이고 NXT는 쉬는 시간이다. ③ 19:00에는 KRX와 NXT의 애프터마켓이 함께 열려 있고, 20:00이 지나면 둘 다 닫힌다. (2026년 9월 이후 기준 대략의 시간. 거래소 사정과 제도 개편으로 바뀔 수 있고, NXT는 일부 종목만 거래한다.)</div>
     </div>
 
     <p>시간이 늘었다고 아무 때나 같은 조건으로 사고팔 수 있는 것은 아니다. 프리마켓과 애프터마켓, 시간외 거래에는 참여자가 적어 호가가 듬성듬성하고, 작은 주문에도 가격이 크게 튈 수 있다. 처음에는 정규장 접속매매 시간에 주문하는 것이 가장 단순하다.</p>
@@ -318,7 +316,7 @@
     <div class="sim" id="sim-mc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다섯 회사의 크기: 시가총액 vs 주가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas><span class="hint">원을 누른다</span></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="다섯 회사의 크기: 시가총액 vs 주가"></canvas><span class="hint">원을 누른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="mc-by"><button data-value="mcap" class="on">시가총액</button><button data-value="price">주가</button></div>
           <label class="check"><input type="checkbox" id="mc-mkt" checked> 시장별 색(KOSPI·KOSDAQ)</label>
@@ -338,7 +336,7 @@
     <div class="sim" id="sim-bg">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>어느 회사가 더 클까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bg-cv" role="img" aria-label="어느 회사가 더 클까"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="bg-a">왼쪽</button><button class="btn primary" id="bg-b">오른쪽</button></div>
           <div class="btn-row"><button class="btn" id="bg-next">다음 문제</button><button class="btn" id="bg-re">처음부터</button></div>
@@ -358,12 +356,12 @@
     <div class="sim" id="sim-ff">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>100칸으로 보는 유동주식</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ff-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ff-cv" role="img" aria-label="100칸으로 보는 유동주식"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="ff-co"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
-          <label class="ctrl"><span>최대주주·특수관계인 <output id="ff-maj-out"></output></span><input type="range" id="ff-maj" min="0" max="70" step="1" value="30"></label>
-          <label class="ctrl"><span>자기주식 <output id="ff-tre-out"></output></span><input type="range" id="ff-tre" min="0" max="20" step="1" value="5"></label>
-          <label class="ctrl"><span>기타 묶인 지분 <output id="ff-lock-out"></output></span><input type="range" id="ff-lock" min="0" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="ff-maj"><span>최대주주·특수관계인 <output id="ff-maj-out"></output></span><input type="range" id="ff-maj" min="0" max="70" step="1" value="30"></label>
+          <label class="ctrl" for="ff-tre"><span>자기주식 <output id="ff-tre-out"></output></span><input type="range" id="ff-tre" min="0" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="ff-lock"><span>기타 묶인 지분 <output id="ff-lock-out"></output></span><input type="range" id="ff-lock" min="0" max="20" step="1" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -383,9 +381,9 @@
     <div class="sim" id="sim-tv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>거래대금 순위는 시가총액 순위와 다르다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tv-cv" role="img" aria-label="거래대금 순위는 시가총액 순위와 다르다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>날짜 <output id="tv-d-out"></output></span><input type="range" id="tv-d" min="0" max="249" step="1" value="249"></label>
+          <label class="ctrl" for="tv-d"><span>날짜 <output id="tv-d-out"></output></span><input type="range" id="tv-d" min="0" max="249" step="1" value="249"></label>
           <div class="btn-row"><button class="btn primary" id="tv-play">재생</button></div>
         </div>
       </div>
@@ -413,9 +411,9 @@
     <div class="sim" id="sim-lm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상한가·하한가 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lm-cv" role="img" aria-label="상한가·하한가 계산기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>전일 종가 <output id="lm-p-out"></output></span><input type="range" id="lm-p" min="0" max="1000" step="1" value="0"></label>
+          <label class="ctrl" for="lm-p"><span>전일 종가 <output id="lm-p-out"></output></span><input type="range" id="lm-p" min="0" max="1000" step="1" value="0"></label>
           <div class="seg" id="lm-co"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
         </div>
       </div>
@@ -433,9 +431,9 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>연속 상한가와 연속 하한가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="연속 상한가와 연속 하한가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>며칠 연속 <output id="st-n-out"></output></span><input type="range" id="st-n" min="1" max="8" step="1" value="3"></label>
+          <label class="ctrl" for="st-n"><span>며칠 연속 <output id="st-n-out"></output></span><input type="range" id="st-n" min="1" max="8" step="1" value="3"></label>
           <div class="seg" id="st-mode"><button data-value="up" class="on">상한가</button><button data-value="down">하한가</button><button data-value="alt">번갈아</button></div>
         </div>
       </div>
@@ -458,9 +456,9 @@
     <div class="sim" id="sim-vi">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>VI 발동: 2분의 냉각</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vi-cv"></canvas></div>
+        <div class="sim-view"><canvas id="vi-cv" role="img" aria-label="VI 발동: 2분의 냉각"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>일중 흔들림 <output id="vi-s-out"></output></span><input type="range" id="vi-s" min="0.5" max="3" step="0.1" value="1.2"></label>
+          <label class="ctrl" for="vi-s"><span>일중 흔들림 <output id="vi-s-out"></output></span><input type="range" id="vi-s" min="0.5" max="3" step="0.1" value="1.2"></label>
           <label class="check"><input type="checkbox" id="vi-dyn" checked> 동적 VI(1분 새 약 3% 급변)</label>
           <div class="btn-row"><button class="btn primary" id="vi-good">호재 뉴스</button><button class="btn" id="vi-bad">악재 뉴스</button></div>
           <div class="btn-row"><button class="btn" id="vi-play">일시정지</button><button class="btn" id="vi-re">다시 뽑기</button></div>
@@ -480,7 +478,7 @@
       <thead><tr><th>단계</th><th>조건(지수 하락, 1분 지속)</th><th>조치</th></tr></thead>
       <tbody>
         <tr><td>1단계</td><td class="num">−8%</td><td>모든 주식 거래 20분 중단, 이후 10분 동시호가로 재개</td></tr>
-        <tr><td>2단계</td><td class="num">−15%</td><td>다시 20분 중단, 10분 동시호가로 재개</td></tr>
+        <tr><td>2단계</td><td class="num">−15%(1단계 발동 때보다 1% 넘게 더 하락)</td><td>다시 20분 중단, 10분 동시호가로 재개</td></tr>
         <tr><td>3단계</td><td class="num">−20%</td><td>그날 장을 그대로 끝낸다</td></tr>
       </tbody>
     </table></div>
@@ -489,9 +487,9 @@
     <div class="sim" id="sim-cb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>서킷브레이커의 단계</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cb-cv"></canvas><span class="hint">지수 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="cb-cv" role="img" aria-label="서킷브레이커의 단계"></canvas><span class="hint">지수 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시각 <output id="cb-t-out"></output></span><input type="range" id="cb-t" min="545" max="925" step="5" value="660"></label>
+          <label class="ctrl" for="cb-t"><span>시각 <output id="cb-t-out"></output></span><input type="range" id="cb-t" min="545" max="925" step="5" value="660"></label>
           <div class="btn-row"><button class="btn" id="cb-m6">−6%</button><button class="btn" id="cb-m9">−9%</button><button class="btn" id="cb-m16">−16%</button><button class="btn" id="cb-m21">−21%</button></div>
         </div>
       </div>
@@ -518,7 +516,7 @@
     <div class="sim" id="sim-ix">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다섯 회사로 만드는 지수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ix-cv"></canvas><span class="hint">막대 끝을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ix-cv" role="img" aria-label="다섯 회사로 만드는 지수"></canvas><span class="hint">막대 끝을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="ix-moa">모아만 +10%</button><button class="btn" id="ix-byeol">별빛만 +30%</button></div>
           <div class="btn-row"><button class="btn" id="ix-all">모두 −5%</button><button class="btn" id="ix-re">초기화</button></div>
@@ -588,9 +586,9 @@
     <div class="sim" id="sim-dl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상장폐지까지의 길</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dl-cv" role="img" aria-label="상장폐지까지의 길"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>내가 가진 주식 <output id="dl-q-out"></output></span><input type="range" id="dl-q" min="100" max="2000" step="100" value="500"></label>
+          <label class="ctrl" for="dl-q"><span>내가 가진 주식 <output id="dl-q-out"></output></span><input type="range" id="dl-q" min="100" max="2000" step="100" value="500"></label>
           <div class="btn-row"><button class="btn primary" id="dl-next">다음 단계</button><button class="btn" id="dl-re">처음부터</button></div>
         </div>
       </div>
@@ -613,12 +611,12 @@
     <div class="sim" id="sim-oc">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>주문 판정기: 언제, 어디서, 얼마에, 언제 결제</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="oc-cv"></canvas><span class="hint">시각·가격 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="oc-cv" role="img" aria-label="주문 판정기: 언제, 어디서, 얼마에, 언제 결제"></canvas><span class="hint">시각·가격 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="oc-day"><button data-value="1">월</button><button data-value="2">화</button><button data-value="3">수</button><button data-value="4" class="on">목</button><button data-value="5">금</button><button data-value="6">토</button></div>
           <div class="seg" id="oc-co"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
-          <label class="ctrl"><span>주문 가격(전일 대비) <output id="oc-px-out"></output></span><input type="range" id="oc-px" min="-35" max="35" step="1" value="0"></label>
-          <label class="ctrl"><span>수량 <output id="oc-q-out"></output></span><input type="range" id="oc-q" min="1" max="300" step="1" value="10"></label>
+          <label class="ctrl" for="oc-px"><span>주문 가격(전일 대비) <output id="oc-px-out"></output></span><input type="range" id="oc-px" min="-35" max="35" step="1" value="0"></label>
+          <label class="ctrl" for="oc-q"><span>수량 <output id="oc-q-out"></output></span><input type="range" id="oc-q" min="1" max="300" step="1" value="10"></label>
           <label class="check"><input type="checkbox" id="oc-misu"> 증거금률 40% 계좌(미수 허용)</label>
         </div>
       </div>
@@ -628,7 +626,7 @@
         <div class="stat"><span class="k">필요한 돈 / 예수금</span><span class="v" id="oc-o-cash">—</span></div>
         <div class="stat"><span class="k">체결일 → 결제일</span><span class="v" id="oc-o-set">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 목요일 10:00, 한빛 10주(72,000원)는 KRX 접속매매로 바로 체결될 수 있고 결제는 다음 주 월요일이다. ② 가격을 +31%로 올리면 상한가 93,600원을 넘어 주문이 거부된다. ③ 수량을 150주로 늘리면 예수금 1,000만원을 넘는다. 미수 허용을 켜면 주문은 들어가지만 미수금이 생긴다. ④ 시각을 19:00으로 옮기면 NXT 애프터마켓만 남는다. 토요일은 다음 주 월요일 처리다. (가정: 예수금 1,000만원, 오늘 종가 = 전일 종가, 모든 종목이 NXT에서 거래된다고 가정, 공휴일 없는 주)</div>
+      <div class="sim-note">해볼 것: ① 목요일 10:00, 한빛 10주(72,000원)는 KRX 접속매매로 바로 체결될 수 있고 결제는 다음 주 월요일이다. ② 가격을 +31%로 올리면 상한가 93,600원을 넘어 주문이 거부된다. ③ 수량을 150주로 늘리면 예수금 1,000만원을 넘는다. 미수 허용을 켜면 주문은 들어가지만 미수금이 생긴다. ④ 시각을 19:00으로 옮겨도 KRX·NXT 애프터마켓에서 바로 체결될 수 있다. 20:00이 지나면 다음 영업일 예약이 된다. 토요일은 다음 주 월요일 처리다. (가정: 예수금 1,000만원, 오늘 종가 = 전일 종가, 모든 종목이 NXT에서 거래된다고 가정, 공휴일 없는 주)</div>
     </div>
 
     <p>하나의 주문에도 시간, 장소, 가격, 돈, 날짜라는 다섯 가지 조건이 걸려 있다. 대부분은 증권 앱이 알아서 걸러 주지만, 왜 주문이 거부되었는지, 왜 판 돈을 바로 찾을 수 없는지 알면 당황하지 않는다. 다음 장에서는 이 주문이 거래소의 호가창 안에서 실제로 어떻게 상대를 만나 가격이 정해지는지 들여다본다.</p>
@@ -793,7 +791,7 @@
     { lane: 0, a: 920, b: 930, name: "", c: "accent2" },
     { lane: 1, a: 510, b: 520, name: "", c: "ok" },
     { lane: 1, a: 940, b: 960, name: "종가", c: "ok" },
-    { lane: 1, a: 960, b: 1080, name: "시간외 단일가", c: "warn" },
+    { lane: 1, a: 960, b: 1200, name: "애프터마켓", c: "ok" },
     { lane: 2, a: 480, b: 530, name: "프리", c: "accent", soft: true },
     { lane: 2, a: 540, b: 920, name: "메인마켓", c: "accent" },
     { lane: 2, a: 930, b: 1200, name: "애프터마켓", c: "accent", soft: true },
@@ -805,7 +803,7 @@
     if (m >= 540 && m < 920) return { open: true, kind: "cont", name: "정규장 접속매매" };
     if (m >= 920 && m < 930) return { open: true, kind: "auction", name: "마감 동시호가(15:30 체결)" };
     if (m >= 940 && m < 960) return { open: true, kind: "closePx", name: "장후 시간외 종가" };
-    if (m >= 960 && m < 1080) return { open: true, kind: "single", name: "시간외 단일가(10분마다)" };
+    if (m >= 960 && m < 1200) return { open: true, kind: "cont", name: "애프터마켓(시간외 접속매매)" };
     return { open: false, kind: "none", name: m < 510 ? "열리기 전" : m < 940 ? "쉬는 시간" : "마감" };
   }
   function nxtState(m) {
@@ -1667,7 +1665,6 @@
       const inLim = px <= lim.upper && px >= lim.lower;
       if (!inLim) { pv = px > lim.upper ? "상한가 초과: 거부" : "하한가 미만: 거부"; pc = "warn-t"; }
       else if (live && !N.open && K.kind === "closePx") pv = "종가 " + MB.price(prev, { short: true }) + "로만 체결";
-      else if (live && !N.open && K.kind === "single") { const ok = Math.abs(px / prev - 1) <= 0.1 + 1e-9; pv = ok ? "시간외 단일가 범위 안" : "종가 ±10% 밖: 거부"; if (!ok) pc = "warn-t"; }
       else if (live && !N.open && K.kind === "auction") pv = "단일가로 체결 여부 결정";
       else pv = px >= prev ? "제한폭 안, 바로 체결 가능" : "제한폭 안, 현재가 아래라 대기";
       const cost = ST.cost({ side: "buy", price: px, qty: q });

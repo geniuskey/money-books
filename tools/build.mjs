@@ -16,8 +16,8 @@ const excluded = new Set(['.git', '.github', '.book-dist', 'node_modules', 'tool
 
 // Books written in this repository declare `meta` in their book.json. Their sources carry only <title> and
 // description; canonical and Open Graph tags are generated here, and their math is rendered to KaTeX HTML so
-// the pages need only the KaTeX stylesheet. The imported books (foundations/, probability/) keep their own
-// tags and CDN dependencies as they were imported.
+// the pages need only the KaTeX stylesheet. The six imported books keep their own tags and KaTeX CDN
+// dependencies as they were imported.
 const generated = new Map();
 for (const entry of book.books) {
   const { meta } = JSON.parse(await readFile(join(root, entry), 'utf8'));
@@ -94,6 +94,7 @@ await pages(output);
 if (mathErrors.length) throw new Error(`KaTeX could not parse ${mathErrors.length} formula(s):\n${mathErrors.join('\n')}`);
 await writeFile(join(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.sort().map((url) => `  <url><loc>${url}</loc></url>`).join('\n') + '\n</urlset>\n');
-await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+// One sitemap for the whole shelf; with no rules, robots.txt allows every crawler.
+await writeFile(join(output, 'robots.txt'), `Sitemap: ${origin}/sitemap.xml\n`);
 await writeFile(join(output, '.nojekyll'), '');
 console.log(`Built ${urls.length} pages across ${book.books.length} books for ${domain}`);

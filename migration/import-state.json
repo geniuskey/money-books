@@ -47,9 +47,7 @@
         "js/glossary-tooltips.js": "a009cd62a696961018ba3680132fb15834377900c35aa78d3664c0edaa3a887d",
         "js/money.js": "6a015df4ef45fe50896620ead76a14824f84665666990cc60daf0807b830bfa1",
         "og.png": "925d19415faa989b640d8ab202accc50628fdb65aaf2500f3974bfba866363e0",
-        "robots.txt": "2155b5f3b09603dd32a5b4f10888fee31ae3c0b1975b9313041ccd0e64d8d45b",
         "scripts/factcheck-regression.cjs": "b29316dc5486e0ccbb1e17aeb7b8c81550e5e8d0b541f6c95d165bfd88ca8d90",
-        "sitemap.xml": "2f114b6c081664dc1c89b3ab7c2bc52cefddcb540ec102a581bfb0f562e64ba3",
         "tools/check.py": "30c01a69910fd5cfba4f7924e38660ab8b8a08e130fdd581ec1bb6a5a772c727",
         "tools/head.py": "b3ab036a4ac757af517c645454f26333a6adf6447add0d25138e0848cffeb376"
       }
@@ -93,9 +91,7 @@
         "js/glossary-data.js": "e98c4808ee74aa704720fe4c6b3dd8cd6ea44fc64cc7d3d7177f380bbb71d7fe",
         "js/glossary-tooltips.js": "a009cd62a696961018ba3680132fb15834377900c35aa78d3664c0edaa3a887d",
         "og.png": "07644fe9a3a4a06df71ff2773a4c219e42b1582cc751e9f58e0480dae0092388",
-        "robots.txt": "719f7a3d9368330d23282eb48809541ca282274e550967f92340912e2d087eb1",
         "scripts/verify-factcheck.cjs": "a3d2e6c1ad6f91ebba1ae46d9d00054610e898c246fb6e71e709625103507eef",
-        "sitemap.xml": "516a5511e6e35eb5bbecc38ba039280cd768b3d73c6060e902f997e7e3bfe03e",
         "tools/check.py": "af8a55c8dd07b6e5d07daaad413dbef494c60affec634ddc74a3f022000d371f",
         "tools/head.py": "b70080c0fc8fd90830f959765f21e3d48aa3098a8f54fbf7942e6e3d113b354b"
       }
@@ -149,9 +145,7 @@
         "js/glossary-tooltips.js": "a009cd62a696961018ba3680132fb15834377900c35aa78d3664c0edaa3a887d",
         "js/stock.js": "c48ed27cdc822db07adbf18364654519125de9fdc78235d5ee4fcf19a5bb9eb4",
         "og.png": "f5f5bfe6f8a58ba29aa9062851591fadf3aa59d7bd358d7c8ed7f98ed1d91d32",
-        "robots.txt": "c5d20e595519ef9b6aba5a559e8ccf55546d0d799978add4ded7eb1b7a8c24ee",
         "scripts/verify-factcheck.cjs": "f7ab13a3219508cb8679132b1a6978130008d1efcf405387eb4880b8047f9f66",
-        "sitemap.xml": "fcc8897f334cca211a9e3c954b9f74bf17ba7ed4ac52d7ee3988d7d2cb767069",
         "tools/check.py": "1c7ea6c858a30cf381781b281f7c9d4a349248106d91755cdab2af54894c13b8",
         "tools/head.py": "f022d18e8883d538e3f9142227bbc52aff8284b173656114773915ef45b310e7"
       }
@@ -203,9 +197,7 @@
         "js/glossary-data.js": "46dc2fc5b248f0fcc1edced7e1fc242ec47238c0f1e90666c780321a8c3d9e61",
         "js/glossary-tooltips.js": "a009cd62a696961018ba3680132fb15834377900c35aa78d3664c0edaa3a887d",
         "og.png": "b0c86cabcb229d59b0802cc9d6adcd4bffc916e523cc7529b83249da86a17581",
-        "robots.txt": "49b418f817f135f1f3a7ddb3f343adf570e686fe9a0a03d9f57e0c069be179f4",
         "scripts/verify-factcheck.cjs": "300fe497b5ffa7b621b707df31aa956235049e04fdf80347cbf2677f04310f3b",
-        "sitemap.xml": "4130eb5675822618b931e4273364c32e5869ce3bde9d0ba698be012bbd15a241",
         "tools/check.py": "b242e5fe8eb54ae1d64d0c14b6e3b46d6bb3b35d7a2e27661ef7faadcda4c234",
         "tools/head.py": "9ff9c27181d4d576288256ad070eb93381875fed2a9f7bc8c3bb796ed6f1b487"
       }
@@ -252,9 +244,7 @@
         "js/glossary-tooltips.js": "a009cd62a696961018ba3680132fb15834377900c35aa78d3664c0edaa3a887d",
         "js/tax.js": "6bbfda3ed40c34ea22ff492be54bbf0daadb9b4703ede403bfb11a35d9828b16",
         "og.png": "f7c24d89ccd28b157ff8fa0890395f76378feb2f75a31b544ba55bde21ddbbf1",
-        "robots.txt": "88209a6b798728a4fd90cf80799c8a28f20f1e2458ec42dc9dba1603376c4f48",
         "scripts/verify-factcheck.cjs": "c7479cc325084a26637e644cd42157c2bde087050d40dd3c17ffbf3fc197d86a",
-        "sitemap.xml": "25773ac6c891774c4b97c1ea687c88a3a4d4740762089aaae55dbd3a08903c9f",
         "tools/check-engine.cjs": "69b2e2a700d171fddd6caa46db8b3ad755071caae44be9a9481df4001a606d18",
         "tools/check.py": "1c1974b7874d12b31ebc78313ca6c31646510747a8460f09ed234f0e2698b6b3",
         "tools/head.py": "78d8c3f95d6b476ab4a6a7bf1b99affc64f88d58c76e6a62b08bba388fea8df9",
@@ -305,9 +295,7 @@
         "js/glossary-tooltips.js": "a009cd62a696961018ba3680132fb15834377900c35aa78d3664c0edaa3a887d",
         "js/insure.js": "daa436878bcd9e813b9fecf2d6e625569bc4d2efda7b00d73e3cb40e46119308",
         "og.png": "fbb486db53ca31c5d10b91a0e2ff3026e33756c2bf305ed706d8b5add2225480",
-        "robots.txt": "9c3534318338a99f7c169ee08593c39dd76e4e16e776ffbf2db3183f81d67ee7",
         "scripts/verify-factcheck.cjs": "aff33420ca1105580b437e07081056207f1b5c86188d1bb766057199d1541e9c",
-        "sitemap.xml": "dbc90eb871713e57c44d8134c42acf6ec587f566bd7cf568734a503f82ae3ac7",
         "tools/check.py": "34ca8102888d10878de153c1241ba137357900d23a33864cfcebdc8edbbc68bf",
         "tools/head.py": "75de0dd011bf4e2a020ddd2fc31bde00e93d40eb92a42c9f29837a893fb00218"
       }

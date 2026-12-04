@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -92,9 +90,9 @@
     <div class="sim" id="sim-val">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>소득공제의 값은 한계세율이 정한다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="val-cv"></canvas><span class="hint">가로축 손잡이를 끌어 과세표준을 고른다</span></div>
+        <div class="sim-view"><canvas id="val-cv" role="img" aria-label="소득공제의 값은 한계세율이 정한다"></canvas><span class="hint">가로축 손잡이를 끌어 과세표준을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>소득공제액 <output id="val-d-out"></output></span><input type="range" id="val-d" min="10" max="1000" step="10" value="100"></label>
+          <label class="ctrl" for="val-d"><span>소득공제액 <output id="val-d-out"></output></span><input type="range" id="val-d" min="10" max="1000" step="10" value="100"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -167,10 +165,10 @@
     <div class="sim" id="sim-thr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>총급여 문턱 채우기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="thr-cv"></canvas><span class="hint">신용카드 막대 끝의 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="thr-cv" role="img" aria-label="총급여 문턱 채우기"></canvas><span class="hint">신용카드 막대 끝의 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>총급여 <output id="thr-g-out"></output></span><input type="range" id="thr-g" min="2000" max="12000" step="100" value="5000"></label>
-          <label class="ctrl"><span>체크카드 사용액 <output id="thr-d-out"></output></span><input type="range" id="thr-d" min="0" max="3000" step="10" value="460"></label>
+          <label class="ctrl" for="thr-g"><span>총급여 <output id="thr-g-out"></output></span><input type="range" id="thr-g" min="2000" max="12000" step="100" value="5000"></label>
+          <label class="ctrl" for="thr-d"><span>체크카드 사용액 <output id="thr-d-out"></output></span><input type="range" id="thr-d" min="0" max="3000" step="10" value="460"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -207,9 +205,9 @@
     <div class="sim" id="sim-lim">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한도에 걸리면 더 써도 0</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lim-cv"></canvas><span class="hint">가로축 손잡이를 끌어 사용액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="lim-cv" role="img" aria-label="한도에 걸리면 더 써도 0"></canvas><span class="hint">가로축 손잡이를 끌어 사용액을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>총급여 <output id="lim-g-out"></output></span><input type="range" id="lim-g" min="2000" max="15000" step="100" value="5000"></label>
+          <label class="ctrl" for="lim-g"><span>총급여 <output id="lim-g-out"></output></span><input type="range" id="lim-g" min="2000" max="15000" step="100" value="5000"></label>
           <div class="seg" id="lim-k"><button data-value="0" class="on">자녀 없음</button><button data-value="1">자녀 1명</button><button data-value="2">자녀 2명</button></div>
         </div>
       </div>
@@ -240,11 +238,11 @@
     <div class="sim" id="sim-sw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>체크카드로 옮기는 몫</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sw-cv" role="img" aria-label="체크카드로 옮기는 몫"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>신용카드 중 체크카드로 옮기는 몫 <output id="sw-m-out"></output></span><input type="range" id="sw-m" min="0" max="100" step="5" value="50"></label>
+          <label class="ctrl" for="sw-m"><span>신용카드 중 체크카드로 옮기는 몫 <output id="sw-m-out"></output></span><input type="range" id="sw-m" min="0" max="100" step="5" value="50"></label>
           <div class="seg" id="sw-s"><button data-value="1" class="on">다온의 사용액</button><button data-value="1.5">1.5배</button><button data-value="2.5">2.5배</button></div>
-          <label class="ctrl"><span>신용카드 혜택률(가정) <output id="sw-b-out"></output></span><input type="range" id="sw-b" min="0" max="2" step="0.1" value="0.5"></label>
+          <label class="ctrl" for="sw-b"><span>신용카드 혜택률(가정) <output id="sw-b-out"></output></span><input type="range" id="sw-b" min="0" max="2" step="0.1" value="0.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -323,17 +321,17 @@
         </tbody>
       </table>
     </div>
-    <p style="font-size:14px;color:var(--text-dim)"><span data-t="label"></span> 장기주택저당차입금 이자상환액 공제 한도(소득세법 제52조 제5항). 청약저축·임차차입금 공제를 포함한 전체 한도다. 집을 사는 쪽의 세금(취득세·보유세·양도세)은 EstateBook <a href="/estate/chapters/holdingtax.html">13장</a>·<a href="/estate/chapters/tradetax.html">14장</a>을 본다.</p>
+    <p style="font-size:14px;color:var(--text-dim)"><span data-t="label"></span> 장기주택저당차입금 이자상환액 공제 한도(소득세법 제52조). 청약저축·임차차입금 공제를 포함한 전체 한도다. 집을 사는 쪽의 세금(취득세·보유세·양도세)은 EstateBook <a href="/estate/chapters/holdingtax.html">13장</a>·<a href="/estate/chapters/tradetax.html">14장</a>을 본다.</p>
 
     <p>아래 시뮬레이터는 무주택 세대주인 다온이 청약저축과 전세대출 상환을 함께 한다고 가정한 것이다. 납입액과 상환액을 바꿔 합산 한도에 닿는 곳을 찾는다.</p>
 
     <div class="sim" id="sim-hs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>청약저축과 전세대출, 한도 하나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hs-cv" role="img" aria-label="청약저축과 전세대출, 한도 하나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>청약저축 연 납입 <output id="hs-s-out"></output></span><input type="range" id="hs-s" min="0" max="600" step="10" value="240"></label>
-          <label class="ctrl"><span>전세대출 연 원리금 상환 <output id="hs-l-out"></output></span><input type="range" id="hs-l" min="0" max="1500" step="10" value="0"></label>
+          <label class="ctrl" for="hs-s"><span>청약저축 연 납입 <output id="hs-s-out"></output></span><input type="range" id="hs-s" min="0" max="600" step="10" value="240"></label>
+          <label class="ctrl" for="hs-l"><span>전세대출 연 원리금 상환 <output id="hs-l-out"></output></span><input type="range" id="hs-l" min="0" max="1500" step="10" value="0"></label>
           <label class="check"><input type="checkbox" id="hs-hi"> 총급여가 청약저축 기준을 넘는다</label>
         </div>
       </div>

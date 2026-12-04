@@ -68,8 +68,6 @@
   .fq-weak li a { font-weight: 700; }
   .fq-weak li span { color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -118,11 +116,11 @@
     <div class="sim" id="sim-pt">
       <div class="sim-head"><span class="sim-tag">TOOL</span><h3>과세표준 → 산출세액</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pt-cv" role="img" aria-label="과세표준 → 산출세액"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="pt-k"><button data-value="income" class="on">종합소득세</button><button data-value="transfer">상속·증여세</button></div>
           <label class="pt-in">과세표준(만원) <input type="number" class="num-in" id="pt-n" min="0" step="100" value="3000" inputmode="numeric"></label>
-          <label class="ctrl"><span>슬라이더로 <output id="pt-r-out"></output></span><input type="range" id="pt-r" min="0" max="50000" step="100" value="3000"></label>
+          <label class="ctrl" for="pt-r"><span>슬라이더로 <output id="pt-r-out"></output></span><input type="range" id="pt-r" min="0" max="50000" step="100" value="3000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -173,7 +171,7 @@
           <button class="opt">소득과 상관없이 나이만 맞으면 된다</button>
           <button class="opt">총급여 <span data-t="financial.threshold"></span> 이하</button>
         </div>
-        <div class="quiz-exp">부양가족의 소득 요건은 연 소득금액 <span data-t="personal.depIncomeMax"></span> 이하이고, 근로소득만 있으면 총급여 <span data-t="personal.depWageGrossMax"></span> 이하다. 부모님은 <span data-t="personal.parentAgeMin" data-f="num"></span>세 이상이라는 나이 요건도 있다. 한 사람은 한 명의 자녀만 기본공제로 올릴 수 있다. <a href="taxbase.html">→ 3장 복습</a></div>
+        <div class="quiz-exp">부양가족의 소득 요건은 연 소득금액 <span data-t="personal.depIncomeMax"></span> 이하이고, 근로소득만 있으면 총급여 <span data-t="personal.depWageGrossMax"></span> 이하다. 부모님은 <span data-t="personal.parentAgeMin" data-f="num"></span>세 이상이라는 나이 요건도 있다. 한 사람은 한 명의 납세자에게만 기본공제 대상이 된다. <a href="taxbase.html">→ 3장 복습</a></div>
       </div>
       <div class="quiz-q" data-ch="deduction">
         <p><span class="qch">04 소득공제</span>신용카드 등 소득공제 계산에서 총급여 × <span data-t="card.threshold" data-f="pct"></span> 문턱을 가장 먼저 채우는 사용분은?</p>

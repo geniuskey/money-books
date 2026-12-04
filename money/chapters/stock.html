@@ -33,8 +33,6 @@
 <style>
   figure.diagram svg { max-width: 540px; margin: 0 auto; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -100,11 +98,11 @@
     <div class="sim" id="sim-ls">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빵이 팔린 돈이 주가가 되기까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ls-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ls-cv" role="img" aria-label="빵이 팔린 돈이 주가가 되기까지"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>매출 <output id="ls-rev-out"></output></span><input type="range" id="ls-rev" min="40" max="200" step="5" value="100"></label>
-          <label class="ctrl"><span>순이익률 <output id="ls-mg-out"></output></span><input type="range" id="ls-mg" min="-10" max="25" step="0.5" value="10"></label>
-          <label class="ctrl"><span>PER (시장이 쳐 주는 배수) <output id="ls-pe-out"></output></span><input type="range" id="ls-pe" min="4" max="40" step="1" value="15"></label>
+          <label class="ctrl" for="ls-rev"><span>매출 <output id="ls-rev-out"></output></span><input type="range" id="ls-rev" min="40" max="200" step="5" value="100"></label>
+          <label class="ctrl" for="ls-mg"><span>순이익률 <output id="ls-mg-out"></output></span><input type="range" id="ls-mg" min="-10" max="25" step="0.5" value="10"></label>
+          <label class="ctrl" for="ls-pe"><span>PER (시장이 쳐 주는 배수) <output id="ls-pe-out"></output></span><input type="range" id="ls-pe" min="4" max="40" step="1" value="15"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -141,10 +139,10 @@
     <div class="sim" id="sim-pe">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>PER 착시: 싼 주식과 비싼 주식의 5년 뒤</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="pe-cv"></canvas><span class="hint">5년 뒤 점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="pe-cv" role="img" aria-label="PER 착시: 싼 주식과 비싼 주식의 5년 뒤"></canvas><span class="hint">5년 뒤 점을 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>단단철강 이익 성장률(연) <output id="pe-a-out"></output></span><input type="range" id="pe-a" min="-40" max="10" step="1" value="-25"></label>
-          <label class="ctrl"><span>새싹소프트 이익 성장률(연) <output id="pe-b-out"></output></span><input type="range" id="pe-b" min="0" max="50" step="1" value="30"></label>
+          <label class="ctrl" for="pe-a"><span>단단철강 이익 성장률(연) <output id="pe-a-out"></output></span><input type="range" id="pe-a" min="-40" max="10" step="1" value="-25"></label>
+          <label class="ctrl" for="pe-b"><span>새싹소프트 이익 성장률(연) <output id="pe-b-out"></output></span><input type="range" id="pe-b" min="0" max="50" step="1" value="30"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -174,10 +172,10 @@
     <div class="sim" id="sim-dv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>미래 배당을 오늘의 돈으로 바꾸면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dv-cv" role="img" aria-label="미래 배당을 오늘의 돈으로 바꾸면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>배당 성장률 g <output id="dv-g-out"></output></span><input type="range" id="dv-g" min="0" max="7" step="0.5" value="5"></label>
-          <label class="ctrl"><span>할인율 r (기대 수익률) <output id="dv-r-out"></output></span><input type="range" id="dv-r" min="5" max="12" step="0.5" value="8"></label>
+          <label class="ctrl" for="dv-g"><span>배당 성장률 g <output id="dv-g-out"></output></span><input type="range" id="dv-g" min="0" max="7" step="0.5" value="5"></label>
+          <label class="ctrl" for="dv-r"><span>할인율 r (기대 수익률) <output id="dv-r-out"></output></span><input type="range" id="dv-r" min="5" max="12" step="0.5" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -196,9 +194,9 @@
     <div class="sim" id="sim-gd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고든 성장 모형: 성장률이 할인율에 다가가면</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="gd-cv"></canvas><span class="hint">곡선 위의 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="gd-cv" role="img" aria-label="고든 성장 모형: 성장률이 할인율에 다가가면"></canvas><span class="hint">곡선 위의 점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>할인율 r <output id="gd-r-out"></output></span><input type="range" id="gd-r" min="4" max="12" step="0.5" value="8"></label>
+          <label class="ctrl" for="gd-r"><span>할인율 r <output id="gd-r-out"></output></span><input type="range" id="gd-r" min="4" max="12" step="0.5" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -251,10 +249,10 @@
     <div class="sim" id="sim-rv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당 재투자 vs 인출: 1,000만원의 30년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rv-cv" role="img" aria-label="배당 재투자 vs 인출: 1,000만원의 30년"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>배당수익률 <output id="rv-y-out"></output></span><input type="range" id="rv-y" min="1" max="6" step="0.5" value="3"></label>
-          <label class="ctrl"><span>주가 상승률(연) <output id="rv-g-out"></output></span><input type="range" id="rv-g" min="0" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="rv-y"><span>배당수익률 <output id="rv-y-out"></output></span><input type="range" id="rv-y" min="1" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="rv-g"><span>주가 상승률(연) <output id="rv-g-out"></output></span><input type="range" id="rv-g" min="0" max="8" step="0.5" value="4"></label>
           <label class="check"><input type="checkbox" id="rv-tax" checked> 배당소득세 15.4%</label>
           <div class="btn-row"><button class="btn primary" id="rv-go">30년 재생</button></div>
         </div>
@@ -323,11 +321,11 @@
     <div class="sim" id="sim-ob">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>호가창: 주문이 줄을 서고 체결되는 곳</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="ob-cv"></canvas><span class="hint">가격 줄을 눌러 지정가를 고른다</span></div>
+        <div class="sim-view"><canvas id="ob-cv" role="img" aria-label="호가창: 주문이 줄을 서고 체결되는 곳"></canvas><span class="hint">가격 줄을 눌러 지정가를 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ob-side"><button data-value="buy" class="on">매수</button><button data-value="sell">매도</button></div>
           <div class="seg" id="ob-type"><button data-value="limit" class="on">지정가</button><button data-value="market">시장가</button></div>
-          <label class="ctrl"><span>수량 <output id="ob-q-out"></output></span><input type="range" id="ob-q" min="10" max="800" step="10" value="100"></label>
+          <label class="ctrl" for="ob-q"><span>수량 <output id="ob-q-out"></output></span><input type="range" id="ob-q" min="10" max="800" step="10" value="100"></label>
           <label class="check"><input type="checkbox" id="ob-auto" checked> 다른 투자자 주문 계속 들어오기</label>
           <div class="btn-row"><button class="btn primary" id="ob-go">주문 넣기</button><button class="btn" id="ob-re">처음부터</button></div>
         </div>
@@ -360,10 +358,10 @@
     <div class="sim" id="sim-tc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>잦은 매매의 30년 비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tc-cv" role="img" aria-label="잦은 매매의 30년 비용"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1년에 전부 갈아타는 횟수 <output id="tc-n-out"></output></span><input type="range" id="tc-n" min="0" max="12" step="0.5" value="4"></label>
-          <label class="ctrl"><span>왕복 비용(수수료+세금+스프레드) <output id="tc-c-out"></output></span><input type="range" id="tc-c" min="0.1" max="1.5" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="tc-n"><span>1년에 전부 갈아타는 횟수 <output id="tc-n-out"></output></span><input type="range" id="tc-n" min="0" max="12" step="0.5" value="4"></label>
+          <label class="ctrl" for="tc-c"><span>왕복 비용(수수료+세금+스프레드) <output id="tc-c-out"></output></span><input type="range" id="tc-c" min="0.1" max="1.5" step="0.05" value="0.5"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>사서 그대로 두기</span><span><i style="background:var(--bad)"></i>자주 사고팔기</span><span><i style="background:var(--text-faint)"></i>낸 원금</span></div>
@@ -389,7 +387,7 @@
     <div class="sim" id="sim-ix">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다섯 회사로 만든 지수</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="ix-cv"></canvas><span class="hint">막대 끝을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ix-cv" role="img" aria-label="다섯 회사로 만든 지수"></canvas><span class="hint">막대 끝을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="ix-day">무작위 하루</button><button class="btn" id="ix-bake">봄빛만 2배</button><button class="btn" id="ix-big">큰강만 −10%</button><button class="btn" id="ix-re">처음으로</button></div>
         </div>
@@ -414,10 +412,10 @@
     <div class="sim" id="sim-pk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>스무 명이 각자 고른 종목</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pk-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pk-cv" role="img" aria-label="스무 명이 각자 고른 종목"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>한 사람이 고르는 종목 수 <output id="pk-n-out"></output></span><input type="range" id="pk-n" min="1" max="30" step="1" value="1"></label>
-          <label class="ctrl"><span>보유 기간 <output id="pk-y-out"></output></span><input type="range" id="pk-y" min="5" max="30" step="1" value="20"></label>
+          <label class="ctrl" for="pk-n"><span>한 사람이 고르는 종목 수 <output id="pk-n-out"></output></span><input type="range" id="pk-n" min="1" max="30" step="1" value="1"></label>
+          <label class="ctrl" for="pk-y"><span>보유 기간 <output id="pk-y-out"></output></span><input type="range" id="pk-y" min="5" max="30" step="1" value="20"></label>
           <div class="btn-row"><button class="btn primary" id="pk-go">다시 뽑기</button></div>
         </div>
       </div>
@@ -437,9 +435,9 @@
     <div class="sim" id="sim-sk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>소수 종목이 시장 수익을 만든다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="sk-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="sk-cv" role="img" aria-label="소수 종목이 시장 수익을 만든다"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기간 <output id="sk-y-out"></output></span><input type="range" id="sk-y" min="1" max="30" step="1" value="20"></label>
+          <label class="ctrl" for="sk-y"><span>기간 <output id="sk-y-out"></output></span><input type="range" id="sk-y" min="1" max="30" step="1" value="20"></label>
           <div class="btn-row"><button class="btn" id="sk-go">새로 뽑기</button></div>
         </div>
       </div>
@@ -460,7 +458,7 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>생존 편향: 지워진 회사를 다시 넣으면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="생존 편향: 지워진 회사를 다시 넣으면"></canvas></div>
         <div class="sim-controls">
           <label class="check"><input type="checkbox" id="sv-hide"> 사라진 회사 지우기</label>
           <div class="btn-row"><button class="btn primary" id="sv-go">20년 재생</button><button class="btn" id="sv-new">새로 뽑기</button></div>

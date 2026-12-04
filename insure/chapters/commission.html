@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -90,11 +88,11 @@
     <div class="sim" id="sim-ld">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험료 속 사업비, 언제 얼마나 쓰이나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ld-cv"></canvas><span class="hint">첫해 막대의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ld-cv" role="img" aria-label="보험료 속 사업비, 언제 얼마나 쓰이나"></canvas><span class="hint">첫해 막대의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ld-prod"><button data-value="term" class="on">정기 3억</button><button data-value="cancer">암 진단 3천</button><button data-value="whole">종신 1억</button></div>
-          <label class="ctrl"><span>계약체결비용 α(첫해 연 보험료 대비) <output id="ld-a-out"></output></span><input type="range" id="ld-a" min="0" max="2" step="0.05" value="0.9"></label>
-          <label class="ctrl"><span>계약관리비용 β(매년 보험료 대비) <output id="ld-b-out"></output></span><input type="range" id="ld-b" min="0" max="0.2" step="0.01" value="0.08"></label>
+          <label class="ctrl" for="ld-a"><span>계약체결비용 α(첫해 연 보험료 대비) <output id="ld-a-out"></output></span><input type="range" id="ld-a" min="0" max="2" step="0.05" value="0.9"></label>
+          <label class="ctrl" for="ld-b"><span>계약관리비용 β(매년 보험료 대비) <output id="ld-b-out"></output></span><input type="range" id="ld-b" min="0" max="0.2" step="0.01" value="0.08"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>위험보험료</span><span><i style="background:var(--accent-2)"></i>저축보험료</span><span><i style="background:var(--bad)"></i>사업비</span></div>
@@ -128,10 +126,10 @@
     <div class="sim" id="sim-ru">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>수수료 지급 일정과 해지 시점</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ru-cv"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="ru-cv" role="img" aria-label="수수료 지급 일정과 해지 시점"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ru-mode"><button data-value="up" class="on">선지급(첫해 12배)</button><button data-value="split">분급(첫해 7배)</button><button data-value="even">균등(7년)</button></div>
-          <label class="ctrl"><span>월 보험료 <output id="ru-m-out"></output></span><input type="range" id="ru-m" min="30000" max="300000" step="10000" value="100000"></label>
+          <label class="ctrl" for="ru-m"><span>월 보험료 <output id="ru-m-out"></output></span><input type="range" id="ru-m" min="30000" max="300000" step="10000" value="100000"></label>
           <label class="check"><input type="checkbox" id="ru-si"> 시책 추가(첫해 월 보험료의 6배)</label>
         </div>
       </div>
@@ -159,9 +157,9 @@
     <div class="sim" id="sim-ps">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>유지율이 바꾸는 계약 한 건의 값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ps-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ps-cv" role="img" aria-label="유지율이 바꾸는 계약 한 건의 값"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>13회차 유지율 <output id="ps-p-out"></output></span><input type="range" id="ps-p" min="50" max="98" step="1" value="86"></label>
+          <label class="ctrl" for="ps-p"><span>13회차 유지율 <output id="ps-p-out"></output></span><input type="range" id="ps-p" min="50" max="98" step="1" value="86"></label>
           <div class="seg" id="ps-mode"><button data-value="up" class="on">선지급</button><button data-value="split">분급(첫해 7배)</button></div>
           <div class="btn-row"><button class="btn" id="ps-re">7년 다시 보기</button></div>
         </div>
@@ -213,10 +211,10 @@
     <div class="sim" id="sim-sw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>승환 계산기: 갈아탈 때 vs 유지하고 더할 때</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sw-cv" role="img" aria-label="승환 계산기: 갈아탈 때 vs 유지하고 더할 때"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기존 종신 경과 연수(20년납) <output id="sw-k-out"></output></span><input type="range" id="sw-k" min="1" max="19" step="1" value="14"></label>
-          <label class="ctrl"><span>새 종신 월 보험료 <output id="sw-m-out"></output></span><input type="range" id="sw-m" min="100000" max="400000" step="10000" value="200000"></label>
+          <label class="ctrl" for="sw-k"><span>기존 종신 경과 연수(20년납) <output id="sw-k-out"></output></span><input type="range" id="sw-k" min="1" max="19" step="1" value="14"></label>
+          <label class="ctrl" for="sw-m"><span>새 종신 월 보험료 <output id="sw-m-out"></output></span><input type="range" id="sw-m" min="100000" max="400000" step="10000" value="200000"></label>
           <div class="seg" id="sw-i"><button data-value="0.04" class="on">기존 예정이율 4%</button><button data-value="0.025">2.5%</button></div>
         </div>
       </div>
@@ -249,9 +247,9 @@
     <div class="sim" id="sim-si">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시책과 절판이 만드는 판매의 파도</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="si-cv"></canvas></div>
+        <div class="sim-view"><canvas id="si-cv" role="img" aria-label="시책과 절판이 만드는 판매의 파도"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>4~6월 시책(월 보험료의 배수) <output id="si-x-out"></output></span><input type="range" id="si-x" min="0" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="si-x"><span>4~6월 시책(월 보험료의 배수) <output id="si-x-out"></output></span><input type="range" id="si-x" min="0" max="6" step="0.5" value="3"></label>
           <label class="check"><input type="checkbox" id="si-j" checked> 12월 절판 공지</label>
         </div>
       </div>
@@ -308,10 +306,10 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>해지환급금 예시표로 사업비 거꾸로 읽기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="해지환급금 예시표로 사업비 거꾸로 읽기"></canvas><span class="hint">세로선을 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sv-type"><button data-value="std" class="on">표준형 종신</button><button data-value="low">저해지(50%)</button><button data-value="none">무해지</button></div>
-          <label class="ctrl"><span>계약체결비용 α <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="2" step="0.05" value="0.9"></label>
+          <label class="ctrl" for="sv-a"><span>계약체결비용 α <output id="sv-a-out"></output></span><input type="range" id="sv-a" min="0" max="2" step="0.05" value="0.9"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--text-dim)"></i>낸 돈(누적)</span><span><i style="background:var(--ok)"></i>해지환급금</span><span><i style="background:var(--accent-2)"></i>계약체결비용이 없었다면(점선)</span></div>
@@ -338,11 +336,11 @@
     <div class="sim" id="sim-ca">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>10년 뒤 누가 더 벌었나: 정직 모델 vs 승환 모델</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ca-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ca-cv" role="img" aria-label="10년 뒤 누가 더 벌었나: 정직 모델 vs 승환 모델"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>정직 모델의 소개율(유지 고객 중 연) <output id="ca-r-out"></output></span><input type="range" id="ca-r" min="0" max="20" step="1" value="8"></label>
-          <label class="ctrl"><span>승환 모델의 13회차 유지율 <output id="ca-p-out"></output></span><input type="range" id="ca-p" min="40" max="92" step="1" value="68"></label>
-          <label class="ctrl"><span>감독 강도(연 적발 확률) <output id="ca-a-out"></output></span><input type="range" id="ca-a" min="0" max="30" step="1" value="8"></label>
+          <label class="ctrl" for="ca-r"><span>정직 모델의 소개율(유지 고객 중 연) <output id="ca-r-out"></output></span><input type="range" id="ca-r" min="0" max="20" step="1" value="8"></label>
+          <label class="ctrl" for="ca-p"><span>승환 모델의 13회차 유지율 <output id="ca-p-out"></output></span><input type="range" id="ca-p" min="40" max="92" step="1" value="68"></label>
+          <label class="ctrl" for="ca-a"><span>감독 강도(연 적발 확률) <output id="ca-a-out"></output></span><input type="range" id="ca-a" min="0" max="30" step="1" value="8"></label>
           <div class="btn-row"><button class="btn" id="ca-re">10년 다시 그리기</button></div>
         </div>
       </div>
@@ -371,7 +369,7 @@
     <div class="casefile">
       <div class="tag"><b>CASE 지우네</b><span>상담 노트 · 15장</span></div>
       <h4>340만원짜리 제안을 거절한 이유</h4>
-      <p>지금까지의 상담으로 지우네에게 더할 계약은 두 가지다. 9장의 진단비 보강과 10장의 정기보험이다. 계산을 위해 진단비 보강을 암 진단비 2,000만원 추가, 뇌혈관질환·허혈성심장질환 진단비 각 1,000만원(90세 만기, 20년납)으로, 정기보험을 10장의 결론대로 2억원(60세 만기)과 2억원(50세 만기) 두 건으로 두면, 이 책의 모델로 월 보험료는 진단비 보강 약 5.4만원, 정기보험 약 4.3만원, 합계 약 9.7만원이다. 이 장의 수수료 가정(총 17배, 첫해 12배)으로 도윤이 받는 돈은 첫해 약 117만원, 7년 동안 모두 약 165만원이다. 정기보험을 14장의 결론대로 CM으로 가입하면 그 몫(약 73만원)은 도윤에게 오지 않는다.</p>
+      <p>지금까지의 상담으로 지우네에게 더할 계약은 두 가지다. 9장의 진단비 보강과 10장의 정기보험이다. 계산을 위해 진단비 보강을 암 진단비 2,000만원 추가(비갱신, 100세 만기 20년납)와 뇌혈관질환·허혈성심장질환 진단비 각 1,000만원(100세 만기 20년납, 무해지)으로, 정기보험을 10장의 결론대로 지우 2억원(60세 만기)+2억원(50세 만기), 민서 2억원(60세 만기)+1억원(50세 만기)으로 두면, 이 책의 모델로 월 보험료는 진단비 보강 약 4.7만원, 정기보험 약 6.1만원(지우 4.3만원, 민서 1.8만원), 합계 약 10.9만원이다. 이 장의 수수료 가정(총 17배, 첫해 12배)으로 도윤이 받는 돈은 첫해 약 130만원, 7년 동안 모두 약 185만원이다. 정기보험을 14장의 결론대로 CM으로 가입하면 그 몫(약 104만원)은 도윤에게 오지 않는다. <a href="planning.html">18장</a>에서 민서의 진단비(월 약 5.3만원)까지 더하면 신규 계약은 월 약 16.2만원, 첫해 수수료는 약 194만원이 된다.</p>
       <p>같은 GA의 선배는 다른 길을 귀띔했다. "지우 씨 종신, 2012년 거잖아. 정리하고 월 20만원짜리 새 종신으로 바꾸자고 해. 사망보장도 1억 2천으로 늘어나고." 새 종신 월 20만원이면 도윤의 수수료는 첫해 240만원, 모두 340만원이다. 도윤은 이 장의 승환 계산기를 지우네 앞에서 그대로 돌렸다. 지우의 종신은 예정이율이 약 4%인 시절의 계약이라 14년이 지난 지금 주계약 해지환급금(약 1,016만원)이 이미 낸 주계약 보험료(약 936만원)보다 많다. 갈아타면 늘어나는 보장까지 같게 맞췄을 때 앞으로 약 2,500만원을 더 내고, 암 보장의 면책·감액 기간과 고지의무 기간이 처음부터 다시 시작된다. 도윤의 결론은 이랬다. "종신은 6년만 더 내면 납입이 끝나요. 이건 제가 받을 수 있는 수수료 중 가장 큰 제안이지만, 지우에게는 가장 나쁜 제안이에요."</p>
       <p>지우는 고마우면서도 미안했다. 도윤은 웃으며 계산을 하나 더 보여 줬다. 승환 모델은 처음에 빨리 벌지만 유지되는 고객이 쌓이지 않고 환수와 적발 위험이 따라붙는다는, 이 장 마지막 시뮬레이터의 결론이었다. 도윤이 판 계약의 13회차 유지율은 GA 평균보다 높고, 그것이 e-클린보험서비스에 기록되고, 지우 같은 고객의 소개로 이어진다. 도윤에게 이 거절은 손해가 아니라 10년짜리 영업 방식의 선택이었다. 그래도 도윤은 숨기지 않았다. "솔직히 연말 시책 기간이면 이런 제안이 흔들릴 때도 있어. 그래서 계산기를 먼저 돌리는 거야."</p>
       <div class="clue"><div><b>이 장에서 정한 것</b>종신보험은 유지(승환 제안 거절). 진단비 보강은 도윤을 통해, 정기보험은 대면·CM 견적 비교. 도윤의 수수료는 숨기지 않고 구조를 설명한다.</div><div><b>아직 남은 문제</b>지우가 묻는다. "그런데 보험사가 망하면 이 계약들은 어떻게 돼?" 실손 보험료는 왜 해마다 오르는가.</div><div><b>다음 단계</b><a href="company.html">16장</a>에서 보험회사의 속사정, 지급여력과 예금자보호를 본다.</div></div>

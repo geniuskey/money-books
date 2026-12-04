@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .hl-cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); padding: 12px 14px; border-top: 1px solid var(--border); }
   .hl-cards > div { background: var(--bg-elev); border: 1px solid var(--border); border-left: 4px solid var(--text-faint); border-radius: 8px; padding: 8px 10px; font-size: 14px; line-height: 1.45; min-width: 0; }
@@ -109,7 +107,7 @@
     <div class="sim" id="sim-pop">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사람을 옮기면 실업률과 고용률은 어떻게 움직이나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pop-cv"></canvas><span class="hint">경계선 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="pop-cv" role="img" aria-label="사람을 옮기면 실업률과 고용률은 어떻게 움직이나"></canvas><span class="hint">경계선 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="pop-quit">구직 포기 20만명</button><button class="btn" id="pop-lose">실직 20만명</button></div>
           <div class="btn-row"><button class="btn" id="pop-join">새로 구직 20만명</button><button class="btn primary" id="pop-re">처음으로</button></div>
@@ -147,10 +145,10 @@
     <div class="sim" id="sim-base">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>기저효과: 작년 숫자를 끌면 올해의 헤드라인이 바뀐다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="base-cv"></canvas><span class="hint">작년(점선)의 점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="base-cv" role="img" aria-label="기저효과: 작년 숫자를 끌면 올해의 헤드라인이 바뀐다"></canvas><span class="hint">작년(점선)의 점을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="base-mode"><button data-value="yoy" class="on">전년 동월비</button><button data-value="mom">전월비</button></div>
-          <label class="ctrl"><span>올해의 실제 추세(1년 증가) <output id="base-t-out"></output></span><input type="range" id="base-t" min="-20" max="40" step="1" value="18"></label>
+          <label class="ctrl" for="base-t"><span>올해의 실제 추세(1년 증가) <output id="base-t-out"></output></span><input type="range" id="base-t" min="-20" max="40" step="1" value="18"></label>
           <div class="btn-row"><button class="btn" id="base-re">작년 되돌리기</button></div>
         </div>
       </div>
@@ -203,11 +201,11 @@
     <div class="sim" id="sim-wide">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 달, 네 개의 실업률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wide-cv"></canvas></div>
+        <div class="sim-view"><canvas id="wide-cv" role="img" aria-label="같은 달, 네 개의 실업률"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>실업자 <output id="wide-u-out"></output></span><input type="range" id="wide-u" min="20" max="200" step="1" value="60"></label>
-          <label class="ctrl"><span>시간관련 추가취업가능자 <output id="wide-t-out"></output></span><input type="range" id="wide-t" min="0" max="200" step="1" value="70"></label>
-          <label class="ctrl"><span>잠재경제활동인구 <output id="wide-p-out"></output></span><input type="range" id="wide-p" min="0" max="300" step="1" value="104"></label>
+          <label class="ctrl" for="wide-u"><span>실업자 <output id="wide-u-out"></output></span><input type="range" id="wide-u" min="20" max="200" step="1" value="60"></label>
+          <label class="ctrl" for="wide-t"><span>시간관련 추가취업가능자 <output id="wide-t-out"></output></span><input type="range" id="wide-t" min="0" max="200" step="1" value="70"></label>
+          <label class="ctrl" for="wide-p"><span>잠재경제활동인구 <output id="wide-p-out"></output></span><input type="range" id="wide-p" min="0" max="300" step="1" value="104"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -277,10 +275,10 @@
     <div class="sim" id="sim-okun">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경기가 식으면 실업률은 얼마나 오르나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="okun-cv"></canvas><span class="hint">점을 좌우로 끌어 산출 갭을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="okun-cv" role="img" aria-label="경기가 식으면 실업률은 얼마나 오르나"></canvas><span class="hint">점을 좌우로 끌어 산출 갭을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>오쿤 계수 β <output id="okun-b-out"></output></span><input type="range" id="okun-b" min="0.1" max="1" step="0.05" value="0.4"></label>
-          <label class="ctrl"><span>자연실업률 u* <output id="okun-n-out"></output></span><input type="range" id="okun-n" min="2" max="5" step="0.1" value="3"></label>
+          <label class="ctrl" for="okun-b"><span>오쿤 계수 β <output id="okun-b-out"></output></span><input type="range" id="okun-b" min="0.1" max="1" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="okun-n"><span>자연실업률 u* <output id="okun-n-out"></output></span><input type="range" id="okun-n" min="2" max="5" step="0.1" value="3"></label>
           <div class="seg" id="okun-cmp"><button data-value="0" class="on">선 하나</button><button data-value="1">β 0.2와 0.8 비교</button></div>
         </div>
       </div>
@@ -304,10 +302,10 @@
     <div class="sim" id="sim-flow">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>들어오는 흐름과 나가는 흐름이 정하는 실업률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="flow-cv"></canvas></div>
+        <div class="sim-view"><canvas id="flow-cv" role="img" aria-label="들어오는 흐름과 나가는 흐름이 정하는 실업률"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>월 이직률 s <output id="flow-s-out"></output></span><input type="range" id="flow-s" min="0.2" max="3" step="0.1" value="1"></label>
-          <label class="ctrl"><span>월 구직 성공률 f <output id="flow-f-out"></output></span><input type="range" id="flow-f" min="3" max="60" step="1" value="35"></label>
+          <label class="ctrl" for="flow-s"><span>월 이직률 s <output id="flow-s-out"></output></span><input type="range" id="flow-s" min="0.2" max="3" step="0.1" value="1"></label>
+          <label class="ctrl" for="flow-f"><span>월 구직 성공률 f <output id="flow-f-out"></output></span><input type="range" id="flow-f" min="3" max="60" step="1" value="35"></label>
           <div class="btn-row"><button class="btn" id="flow-hire">채용 한파(f 절반)</button><button class="btn primary" id="flow-re">처음으로</button></div>
         </div>
       </div>
@@ -344,12 +342,12 @@
     <div class="sim" id="sim-recalc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고용 동향 다시 계산하기: 한 달, 여러 개의 헤드라인</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rc-cv" role="img" aria-label="고용 동향 다시 계산하기: 한 달, 여러 개의 헤드라인"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>실업자 → 취업 <output id="rc-a-out"></output></span><input type="range" id="rc-a" min="-30" max="30" step="1" value="0"></label>
-          <label class="ctrl"><span>실업자 → 구직 포기 <output id="rc-b-out"></output></span><input type="range" id="rc-b" min="-30" max="40" step="1" value="0"></label>
-          <label class="ctrl"><span>쉬던 고령층 → 단기 일자리 <output id="rc-c-out"></output></span><input type="range" id="rc-c" min="-30" max="40" step="1" value="0"></label>
-          <label class="ctrl"><span>단시간 근로자(더 일하고 싶은) <output id="rc-d-out"></output></span><input type="range" id="rc-d" min="-40" max="60" step="1" value="0"></label>
+          <label class="ctrl" for="rc-a"><span>실업자 → 취업 <output id="rc-a-out"></output></span><input type="range" id="rc-a" min="-30" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="rc-b"><span>실업자 → 구직 포기 <output id="rc-b-out"></output></span><input type="range" id="rc-b" min="-30" max="40" step="1" value="0"></label>
+          <label class="ctrl" for="rc-c"><span>쉬던 고령층 → 단기 일자리 <output id="rc-c-out"></output></span><input type="range" id="rc-c" min="-30" max="40" step="1" value="0"></label>
+          <label class="ctrl" for="rc-d"><span>단시간 근로자(더 일하고 싶은) <output id="rc-d-out"></output></span><input type="range" id="rc-d" min="-40" max="60" step="1" value="0"></label>
           <div class="btn-row"><button class="btn" id="rc-p1">구직 포기형</button><button class="btn" id="rc-p2">고령층 일자리형</button><button class="btn" id="rc-p3">채용 한파형</button><button class="btn primary" id="rc-p0">발표 그대로</button></div>
         </div>
       </div>

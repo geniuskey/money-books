@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="economics"></script>
 </head>
@@ -61,10 +59,10 @@
     <div class="sim" id="sim-price">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가격선을 끌면: 남는 물건과 모자라는 물건</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pr-cv"></canvas><span class="hint">가격선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="pr-cv" role="img" aria-label="가격선을 끌면: 남는 물건과 모자라는 물건"></canvas><span class="hint">가격선을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn primary" id="pr-go">시장에 맡기기</button><button class="btn" id="pr-re">다시</button></div>
-          <label class="ctrl"><span>조정 속도 <output id="pr-k-out"></output></span><input type="range" id="pr-k" min="0.2" max="2" step="0.1" value="0.8"></label>
+          <label class="ctrl" for="pr-k"><span>조정 속도 <output id="pr-k-out"></output></span><input type="range" id="pr-k" min="0.2" max="2" step="0.1" value="0.8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -118,7 +116,7 @@
     <div class="sim" id="sim-shift">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사건이 일어나면 어느 곡선이 움직이나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sh-cv"></canvas><span class="hint">곡선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="sh-cv" role="img" aria-label="사건이 일어나면 어느 곡선이 움직이나"></canvas><span class="hint">곡선을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sh-ev"><button data-value="base" class="on">처음</button><button data-value="income">소득 증가</button><button data-value="subst">빵값 상승</button><button data-value="diet">쌀 소비 감소 추세</button><button data-value="rain">잦은 비, 출하 지연</button><button data-value="bumper">풍작</button><button data-value="cost">비료·인건비 상승</button></div>
         </div>
@@ -145,10 +143,10 @@
     <div class="sim" id="sim-harvest">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>풍년의 역설: 수확이 늘었는데 농가 수입이 준다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hv-cv" role="img" aria-label="풍년의 역설: 수확이 늘었는데 농가 수입이 준다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>수요의 가격 탄력성 <output id="hv-e-out"></output></span><input type="range" id="hv-e" min="0.1" max="2" step="0.05" value="0.3"></label>
-          <label class="ctrl"><span>올해 수확량(평년 대비) <output id="hv-h-out"></output></span><input type="range" id="hv-h" min="-20" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="hv-e"><span>수요의 가격 탄력성 <output id="hv-e-out"></output></span><input type="range" id="hv-e" min="0.1" max="2" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="hv-h"><span>올해 수확량(평년 대비) <output id="hv-h-out"></output></span><input type="range" id="hv-h" min="-20" max="20" step="1" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -214,10 +212,10 @@
     <div class="sim" id="sim-stock">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>정부 양곡을 풀면: 판매와 대여, 두 시점의 값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="정부 양곡을 풀면: 판매와 대여, 두 시점의 값"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>햅쌀 전 시장 물량(평년 대비) <output id="st-s-out"></output></span><input type="range" id="st-s" min="-15" max="5" step="1" value="-6"></label>
-          <label class="ctrl"><span>정부 양곡 공급(시장 물량 대비) <output id="st-r-out"></output></span><input type="range" id="st-r" min="0" max="12" step="0.5" value="3"></label>
+          <label class="ctrl" for="st-s"><span>햅쌀 전 시장 물량(평년 대비) <output id="st-s-out"></output></span><input type="range" id="st-s" min="-15" max="5" step="1" value="-6"></label>
+          <label class="ctrl" for="st-r"><span>정부 양곡 공급(시장 물량 대비) <output id="st-r-out"></output></span><input type="range" id="st-r" min="0" max="12" step="0.5" value="3"></label>
           <div class="seg" id="st-m"><button data-value="sell">판매(공매)</button><button data-value="lend" class="on">대여(나중에 반납)</button></div>
         </div>
       </div>
@@ -239,7 +237,7 @@
     <div class="sim" id="sim-ceiling">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가격 상한을 끌어내리면: 품귀, 줄, 암시장</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ce-cv"></canvas><span class="hint">상한선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ce-cv" role="img" aria-label="가격 상한을 끌어내리면: 품귀, 줄, 암시장"></canvas><span class="hint">상한선을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ce-d"><button data-value="0.5">수요 탄력적</button><button data-value="0.8" class="on">보통</button><button data-value="1.6">비탄력적</button></div>
         </div>
@@ -265,9 +263,9 @@
     <div class="sim" id="sim-tax">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세금·원가 상승의 귀착: 누가 얼마를 내나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tx-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tx-cv" role="img" aria-label="세금·원가 상승의 귀착: 누가 얼마를 내나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>단위당 세금(원가 상승) <output id="tx-t-out"></output></span><input type="range" id="tx-t" min="0" max="40" step="1" value="12"></label>
+          <label class="ctrl" for="tx-t"><span>단위당 세금(원가 상승) <output id="tx-t-out"></output></span><input type="range" id="tx-t" min="0" max="40" step="1" value="12"></label>
           <div class="seg" id="tx-d"><button data-value="2">수요 비탄력</button><button data-value="0.8" class="on">수요 보통</button><button data-value="0.3">수요 탄력</button></div>
           <div class="seg" id="tx-s"><button data-value="2">공급 비탄력</button><button data-value="0.8" class="on">공급 보통</button><button data-value="0.3">공급 탄력</button></div>
           <div class="seg" id="tx-m"><button data-value="tax" class="on">세금</button><button data-value="cost">원가 상승</button></div>
@@ -294,14 +292,14 @@
     <div class="sim" id="sim-market">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시장 종합판: 수요·공급·탄력성·세금·상한·비축 방출</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mk-cv"></canvas><span class="hint">곡선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="mk-cv" role="img" aria-label="시장 종합판: 수요·공급·탄력성·세금·상한·비축 방출"></canvas><span class="hint">곡선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>수요 기울기(클수록 비탄력) <output id="mk-b-out"></output></span><input type="range" id="mk-b" min="0.3" max="2.5" step="0.1" value="0.8"></label>
-          <label class="ctrl"><span>공급 기울기(클수록 비탄력) <output id="mk-d-out"></output></span><input type="range" id="mk-d" min="0.3" max="2.5" step="0.1" value="0.8"></label>
-          <label class="ctrl"><span>단위당 세금 <output id="mk-t-out"></output></span><input type="range" id="mk-t" min="0" max="40" step="1" value="0"></label>
-          <label class="ctrl"><span>정부 비축 방출(수량) <output id="mk-r-out"></output></span><input type="range" id="mk-r" min="0" max="25" step="1" value="0"></label>
+          <label class="ctrl" for="mk-b"><span>수요 기울기(클수록 비탄력) <output id="mk-b-out"></output></span><input type="range" id="mk-b" min="0.3" max="2.5" step="0.1" value="0.8"></label>
+          <label class="ctrl" for="mk-d"><span>공급 기울기(클수록 비탄력) <output id="mk-d-out"></output></span><input type="range" id="mk-d" min="0.3" max="2.5" step="0.1" value="0.8"></label>
+          <label class="ctrl" for="mk-t"><span>단위당 세금 <output id="mk-t-out"></output></span><input type="range" id="mk-t" min="0" max="40" step="1" value="0"></label>
+          <label class="ctrl" for="mk-r"><span>정부 비축 방출(수량) <output id="mk-r-out"></output></span><input type="range" id="mk-r" min="0" max="25" step="1" value="0"></label>
           <label class="check"><input type="checkbox" id="mk-c"> 가격 상한</label>
-          <label class="ctrl"><span>상한 가격 <output id="mk-p-out"></output></span><input type="range" id="mk-p" min="5" max="100" step="1" value="40"></label>
+          <label class="ctrl" for="mk-p"><span>상한 가격 <output id="mk-p-out"></output></span><input type="range" id="mk-p" min="5" max="100" step="1" value="40"></label>
           <div class="btn-row"><button class="btn" id="mk-rice">2025 가을 쌀 시장처럼</button><button class="btn" id="mk-re">처음으로</button></div>
         </div>
       </div>

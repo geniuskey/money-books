@@ -34,8 +34,6 @@
   .ov-narrow { display: none !important; }
   @media (max-width: 560px) { .ov-wide { display: none !important; } .ov-narrow { display: block !important; } }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -94,10 +92,10 @@
     <div class="sim" id="sim-tank">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>돈의 물탱크: 흐름이 수위를 만든다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tk-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tk-cv" role="img" aria-label="돈의 물탱크: 흐름이 수위를 만든다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>들어오는 돈(소득) <output id="tk-in-out"></output></span><input type="range" id="tk-in" min="0" max="600" step="0.1" value="265.6"></label>
-          <label class="ctrl"><span>나가는 돈(지출) <output id="tk-out-out"></output></span><input type="range" id="tk-out" min="0" max="600" step="0.1" value="212.4"></label>
+          <label class="ctrl" for="tk-in"><span>들어오는 돈(소득) <output id="tk-in-out"></output></span><input type="range" id="tk-in" min="0" max="600" step="0.1" value="265.6"></label>
+          <label class="ctrl" for="tk-out"><span>나가는 돈(지출) <output id="tk-out-out"></output></span><input type="range" id="tk-out" min="0" max="600" step="0.1" value="212.4"></label>
           <div class="btn-row"><button class="btn primary" id="tk-play">일시정지</button><button class="btn" id="tk-re">처음으로</button></div>
         </div>
       </div>
@@ -125,10 +123,10 @@
     <div class="sim" id="sim-run">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>소득이 끊기면 몇 달을 버티는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rw-cv" role="img" aria-label="소득이 끊기면 몇 달을 버티는가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>바로 쓸 수 있는 돈 <output id="rw-cash-out"></output></span><input type="range" id="rw-cash" min="0" max="10000" step="10" value="300"></label>
-          <label class="ctrl"><span>매달 나가는 돈 <output id="rw-sp-out"></output></span><input type="range" id="rw-sp" min="50" max="400" step="0.1" value="212.4"></label>
+          <label class="ctrl" for="rw-cash"><span>바로 쓸 수 있는 돈 <output id="rw-cash-out"></output></span><input type="range" id="rw-cash" min="0" max="10000" step="10" value="300"></label>
+          <label class="ctrl" for="rw-sp"><span>매달 나가는 돈 <output id="rw-sp-out"></output></span><input type="range" id="rw-sp" min="50" max="400" step="0.1" value="212.4"></label>
           <div class="btn-row"><button class="btn primary" id="rw-go">수도꼭지 잠그기</button><button class="btn" id="rw-re">다시 채우기</button></div>
         </div>
       </div>
@@ -153,7 +151,7 @@
     <div class="sim" id="sim-bs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>재무상태표 만들기: 자산 = 부채 + 순자산</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bs-cv"></canvas><span class="hint">항목을 아래 판으로 끈다</span></div>
+        <div class="sim-view"><canvas id="bs-cv" role="img" aria-label="재무상태표 만들기: 자산 = 부채 + 순자산"></canvas><span class="hint">항목을 아래 판으로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="bs-pre"><button data-value="empty">빈 표</button><button data-value="hg" class="on">한결</button><button data-value="jeon">전세 사는 30대</button><button data-value="home">집 산 40대</button></div>
         </div>
@@ -195,7 +193,7 @@
     <div class="sim" id="sim-ev">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>거래 하나하나가 표를 어떻게 바꾸는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ev-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ev-cv" role="img" aria-label="거래 하나하나가 표를 어떻게 바꾸는가"></canvas></div>
         <div class="sim-controls">
           <div class="btn-row">
             <button class="btn sm" id="ev-pay">월급 받기</button>
@@ -242,17 +240,17 @@
   <section id="hangyeol">
     <h2>한결을 소개한다</h2>
     <p>이 책은 한 사람의 돈을 처음부터 끝까지 따라간다. 이름은 이한결(가상의 인물로, 실제 인물과 관계없다). 스물일곱 살, 2026년 1월에 첫 직장에 들어갔다. 세전 연봉은 3,600만원이다. 서울에서 보증금 1,000만원, 월세 60만원짜리 원룸에 살고, 대학 때 받은 학자금 대출 1,200만원이 남아 있다. 금리는 연 1.7%, 앞으로 10년 동안 매달 같은 금액으로 나눠 갚는다. 통장에는 300만원이 있다.</p>
-    <p>1월 25일, 첫 월급 명세서가 왔다. 세전 300만원에서 4대 보험과 세금으로 34만 4,160원이 빠지고 265만 5,840원이 들어왔다. 왜 이만큼 빠지는지는 <a href="income.html">6장</a>에서 한 줄씩 읽는다. 한 달을 산 뒤 가계부를 정리하니 다음과 같았다.</p>
+    <p>1월 25일, 첫 월급 명세서가 왔다. 세전 300만원에서 4대 보험과 세금으로 34만 4,170원이 빠지고 265만 5,830원이 들어왔다. 왜 이만큼 빠지는지는 <a href="income.html">6장</a>에서 한 줄씩 읽는다. 한 달을 산 뒤 가계부를 정리하니 다음과 같았다.</p>
 
     <div class="slip">
-      <div class="row"><span>월 실수령액</span><span class="won plus">+2,655,840</span></div>
+      <div class="row"><span>월 실수령액</span><span class="won plus">+2,655,830</span></div>
       <div class="row"><span>월세</span><span class="won minus">−600,000</span></div>
       <div class="row"><span>관리비·공과금, 통신, 구독</span><span class="won minus">−235,000</span></div>
       <div class="row"><span>식비·카페</span><span class="won minus">−600,000</span></div>
       <div class="row"><span>쇼핑·여가</span><span class="won minus">−400,000</span></div>
       <div class="row"><span>교통, 경조사·기타</span><span class="won minus">−180,000</span></div>
       <div class="row"><span>학자금 상환(이자 17,000 + 원금 91,811)</span><span class="won minus">−108,811</span></div>
-      <div class="row total"><span>남는 돈</span><span class="won plus">+532,029</span></div>
+      <div class="row total"><span>남는 돈</span><span class="won plus">+532,019</span></div>
     </div>
 
     <p>아래 그림은 이 한 달의 흐름을 강물처럼 그린 것이다. 띠의 굵기가 금액이다. 그림 아래 버튼으로 "현금 기준"과 "순자산 기준"을 바꿔 보면, 같은 띠가 다른 색으로 칠해진다. 띠 위에 마우스를 올리면 그 띠만 밝아진다.</p>
@@ -260,7 +258,7 @@
     <div class="sim" id="sim-hg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결의 첫 달: 300만원은 어디로 갔나</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="hg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hg-cv" role="img" aria-label="한결의 첫 달: 300만원은 어디로 갔나"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="hg-view"><button data-value="cash" class="on">현금 기준</button><button data-value="nw">순자산 기준</button></div>
         </div>
@@ -346,9 +344,9 @@
     <div class="sim" id="sim-fi">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>저축률과 경제적 자립까지 걸리는 시간</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fi-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="fi-cv" role="img" aria-label="저축률과 경제적 자립까지 걸리는 시간"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>실질 수익률(연) <output id="fi-r-out"></output></span><input type="range" id="fi-r" min="0" max="7" step="0.5" value="4"></label>
+          <label class="ctrl" for="fi-r"><span>실질 수익률(연) <output id="fi-r-out"></output></span><input type="range" id="fi-r" min="0" max="7" step="0.5" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -366,11 +364,11 @@
     <div class="sim" id="sim-tw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 월급, 다른 저축률: 10년 뒤의 두 사람</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tw-cv" role="img" aria-label="같은 월급, 다른 저축률: 10년 뒤의 두 사람"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>A의 저축률 <output id="tw-a-out"></output></span><input type="range" id="tw-a" min="0" max="60" step="1" value="10"></label>
-          <label class="ctrl"><span>B의 저축률 <output id="tw-b-out"></output></span><input type="range" id="tw-b" min="0" max="60" step="1" value="30"></label>
-          <label class="ctrl"><span>저축 수익률(연) <output id="tw-r-out"></output></span><input type="range" id="tw-r" min="0" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="tw-a"><span>A의 저축률 <output id="tw-a-out"></output></span><input type="range" id="tw-a" min="0" max="60" step="1" value="10"></label>
+          <label class="ctrl" for="tw-b"><span>B의 저축률 <output id="tw-b-out"></output></span><input type="range" id="tw-b" min="0" max="60" step="1" value="30"></label>
+          <label class="ctrl" for="tw-r"><span>저축 수익률(연) <output id="tw-r-out"></output></span><input type="range" id="tw-r" min="0" max="8" step="0.5" value="4"></label>
           <div class="btn-row"><button class="btn primary" id="tw-go">10년 다시 재생</button></div>
         </div>
       </div>
@@ -395,10 +393,10 @@
     <div class="sim" id="sim-lc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>생애주기: 소득의 혹과 소비의 평지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lc-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lc-cv" role="img" aria-label="생애주기: 소득의 혹과 소비의 평지"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은퇴 나이 <output id="lc-ret-out"></output></span><input type="range" id="lc-ret" min="40" max="75" step="1" value="60"></label>
-          <label class="ctrl"><span>실질 수익률(연) <output id="lc-r-out"></output></span><input type="range" id="lc-r" min="0" max="4" step="0.5" value="0"></label>
+          <label class="ctrl" for="lc-ret"><span>은퇴 나이 <output id="lc-ret-out"></output></span><input type="range" id="lc-ret" min="40" max="75" step="1" value="60"></label>
+          <label class="ctrl" for="lc-r"><span>실질 수익률(연) <output id="lc-r-out"></output></span><input type="range" id="lc-r" min="0" max="4" step="0.5" value="0"></label>
           <label class="check"><input type="checkbox" id="lc-pen" checked> 국민연금(65세부터)</label>
         </div>
       </div>
@@ -529,11 +527,11 @@
     <div class="sim" id="sim-pj">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결의 순자산: 27세에서 60세까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pj-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pj-cv" role="img" aria-label="한결의 순자산: 27세에서 60세까지"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연봉 인상률(연) <output id="pj-raise-out"></output></span><input type="range" id="pj-raise" min="0" max="5" step="0.5" value="0"></label>
-          <label class="ctrl"><span>지출 증가율(연) <output id="pj-inf-out"></output></span><input type="range" id="pj-inf" min="0" max="5" step="0.5" value="0"></label>
-          <label class="ctrl"><span>저축 수익률(연) <output id="pj-r-out"></output></span><input type="range" id="pj-r" min="0" max="6" step="0.5" value="0"></label>
+          <label class="ctrl" for="pj-raise"><span>연봉 인상률(연) <output id="pj-raise-out"></output></span><input type="range" id="pj-raise" min="0" max="5" step="0.5" value="0"></label>
+          <label class="ctrl" for="pj-inf"><span>지출 증가율(연) <output id="pj-inf-out"></output></span><input type="range" id="pj-inf" min="0" max="5" step="0.5" value="0"></label>
+          <label class="ctrl" for="pj-r"><span>저축 수익률(연) <output id="pj-r-out"></output></span><input type="range" id="pj-r" min="0" max="6" step="0.5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -542,7 +540,7 @@
         <div class="stat"><span class="k">60세 순자산은 생활비의</span><span class="v" id="pj-o-yr">—</span></div>
         <div class="stat"><span class="k">59세의 월 남는 돈</span><span class="v" id="pj-o-m">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 모두 0인 "그대로"에서 37세 약 7,684만원, 60세 약 2억 5,372만원을 읽는다. 60세의 저수지는 그때 생활비로 약 10.5년치다. 60세에서 90세까지는 30년이다. ② 지출 증가율을 3%로 올리고 연봉 인상률은 0으로 둔다. 남는 돈이 해마다 줄다가 마이너스가 되고, 순자산이 꺾여 내려간다. ③ 연봉 인상률과 지출 증가율을 둘 다 3%로 둔다. 같이 오르면 남는 돈의 비율은 비슷하게 유지된다. ④ 저축 수익률을 4%로 올려 본다. (월세 보증금 1,000만원은 그대로 둔다. 현금이 마이너스가 되면 연 6%로 빌린다고 가정했다. 금액은 명목이며 물가는 따로 빼지 않았다.)</div>
+      <div class="sim-note">해볼 것: ① 모두 0인 "그대로"에서 37세 약 7,684만원, 60세 약 2억 5,371만원을 읽는다. 60세의 저수지는 그때 생활비로 약 10.5년치다. 60세에서 90세까지는 30년이다. ② 지출 증가율을 3%로 올리고 연봉 인상률은 0으로 둔다. 남는 돈이 해마다 줄다가 마이너스가 되고, 순자산이 꺾여 내려간다. ③ 연봉 인상률과 지출 증가율을 둘 다 3%로 둔다. 같이 오르면 남는 돈의 비율은 비슷하게 유지된다. ④ 저축 수익률을 4%로 올려 본다. (월세 보증금 1,000만원은 그대로 둔다. 현금이 마이너스가 되면 연 6%로 빌린다고 가정했다. 금액은 명목이며 물가는 따로 빼지 않았다.)</div>
     </div>
 
     <p>"그대로"의 답은 분명하다. 37세의 한결은 약 7,684만원, 60세의 한결은 약 2억 5천만원을 갖는다. 적지 않은 돈 같지만 60세 이후 30년을 살기에는 10.5년치에 불과하다. 게다가 이 숫자는 33년 동안 생활비가 한 푼도 오르지 않는다는 비현실적인 가정 위에 있다. 물가가 오르면 같은 2.5억으로 살 수 있는 것은 훨씬 줄어든다(<a href="inflation.html">3장</a>). 이 장의 시뮬레이터들이 가리키는 길은 세 가지다. 저축률을 높이고(쓰기), 모은 돈을 불리고(불리기), 노후에 들어올 흐름을 따로 만들어 두는 것(노후)이다.</p>

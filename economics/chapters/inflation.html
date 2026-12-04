@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="economics"></script>
 </head>
@@ -91,10 +89,10 @@
     <div class="sim" id="sim-basket">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>장바구니 채우기: 가격과 가중치가 만드는 물가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bk-cv"></canvas><span class="hint">막대 꼭대기를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="bk-cv" role="img" aria-label="장바구니 채우기: 가격과 가중치가 만드는 물가"></canvas><span class="hint">막대 꼭대기를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="bk-cat"><button data-value="0" class="on">식료품</button><button data-value="1">음식·숙박</button><button data-value="2">주거·광열</button><button data-value="3">교통</button><button data-value="4">교육·보건·통신</button><button data-value="5">기타</button></div>
-          <label class="ctrl"><span>고른 항목의 가중치 <output id="bk-w-out"></output></span><input type="range" id="bk-w" min="20" max="500" step="5" value="140"></label>
+          <label class="ctrl" for="bk-w"><span>고른 항목의 가중치 <output id="bk-w-out"></output></span><input type="range" id="bk-w" min="20" max="500" step="5" value="140"></label>
           <div class="seg" id="bk-who"><button data-value="cpi" class="on">지수의 가중치</button><button data-value="me">지우의 가중치</button></div>
           <div class="btn-row"><button class="btn" id="bk-re">처음으로</button></div>
         </div>
@@ -121,7 +119,7 @@
     <div class="sim" id="sim-level">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상승률이 내려가도 물가는 오른다: 변화율과 수준</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lv-cv"></canvas><span class="hint">2026년 이후 막대를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="lv-cv" role="img" aria-label="상승률이 내려가도 물가는 오른다: 변화율과 수준"></canvas><span class="hint">2026년 이후 막대를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="lv-dis">상승률을 1%로 낮추면</button><button class="btn" id="lv-def">디플레이션(−1%)</button></div>
           <div class="btn-row"><button class="btn" id="lv-hot">다시 4%로</button><button class="btn primary" id="lv-re">처음으로</button></div>
@@ -194,9 +192,9 @@
     <div class="sim" id="sim-adas">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>총수요·총공급: 같은 물가 상승, 다른 원인</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ad-cv"></canvas><span class="hint">총수요(AD) 선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ad-cv" role="img" aria-label="총수요·총공급: 같은 물가 상승, 다른 원인"></canvas><span class="hint">총수요(AD) 선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>생산 비용 충격(유가·원자재) <output id="ad-s-out"></output></span><input type="range" id="ad-s" min="-4" max="12" step="0.5" value="0"></label>
+          <label class="ctrl" for="ad-s"><span>생산 비용 충격(유가·원자재) <output id="ad-s-out"></output></span><input type="range" id="ad-s" min="-4" max="12" step="0.5" value="0"></label>
           <div class="btn-row"><button class="btn" id="ad-d">수요 과열</button><button class="btn" id="ad-c">유가 급등</button><button class="btn primary" id="ad-re">처음으로</button></div>
         </div>
       </div>
@@ -246,11 +244,11 @@
     <div class="sim" id="sim-expect">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>붙잡힌 기대와 풀린 기대: 같은 충격, 다른 물가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ex-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ex-cv" role="img" aria-label="붙잡힌 기대와 풀린 기대: 같은 충격, 다른 물가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>충격 크기(1년간 물가를 밀어 올리는 폭) <output id="ex-s-out"></output></span><input type="range" id="ex-s" min="0" max="4" step="0.25" value="1.5"></label>
-          <label class="ctrl"><span>목표에 대한 믿음 <output id="ex-c-out"></output></span><input type="range" id="ex-c" min="0" max="0.9" step="0.05" value="0.6"></label>
-          <label class="ctrl"><span>임금·가격이 지난 물가를 따라가는 정도 <output id="ex-f-out"></output></span><input type="range" id="ex-f" min="0.5" max="1.4" step="0.05" value="1"></label>
+          <label class="ctrl" for="ex-s"><span>충격 크기(1년간 물가를 밀어 올리는 폭) <output id="ex-s-out"></output></span><input type="range" id="ex-s" min="0" max="4" step="0.25" value="1.5"></label>
+          <label class="ctrl" for="ex-c"><span>목표에 대한 믿음 <output id="ex-c-out"></output></span><input type="range" id="ex-c" min="0" max="0.9" step="0.05" value="0.6"></label>
+          <label class="ctrl" for="ex-f"><span>임금·가격이 지난 물가를 따라가는 정도 <output id="ex-f-out"></output></span><input type="range" id="ex-f" min="0.5" max="1.4" step="0.05" value="1"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -273,11 +271,11 @@
     <div class="sim" id="sim-wage">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우의 연봉, 오늘의 돈으로 다시 세기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="wg-cv" role="img" aria-label="지우의 연봉, 오늘의 돈으로 다시 세기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연봉 인상률(명목, 연) <output id="wg-n-out"></output></span><input type="range" id="wg-n" min="0" max="10" step="0.1" value="3"></label>
-          <label class="ctrl"><span>물가 상승률(연) <output id="wg-p-out"></output></span><input type="range" id="wg-p" min="-1" max="10" step="0.1" value="2.1"></label>
-          <label class="ctrl"><span>기간 <output id="wg-y-out"></output></span><input type="range" id="wg-y" min="1" max="15" step="1" value="5"></label>
+          <label class="ctrl" for="wg-n"><span>연봉 인상률(명목, 연) <output id="wg-n-out"></output></span><input type="range" id="wg-n" min="0" max="10" step="0.1" value="3"></label>
+          <label class="ctrl" for="wg-p"><span>물가 상승률(연) <output id="wg-p-out"></output></span><input type="range" id="wg-p" min="-1" max="10" step="0.1" value="2.1"></label>
+          <label class="ctrl" for="wg-y"><span>기간 <output id="wg-y-out"></output></span><input type="range" id="wg-y" min="1" max="15" step="1" value="5"></label>
           <div class="btn-row"><button class="btn" id="wg-22">2022년처럼(물가 5.1%)</button><button class="btn" id="wg-25">2025년처럼(물가 2.1%)</button></div>
         </div>
       </div>
@@ -316,12 +314,12 @@
     <div class="sim" id="sim-decomp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>물가 분해 판: 유가·환율·임금·수요가 만드는 헤드라인과 근원물가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="물가 분해 판: 유가·환율·임금·수요가 만드는 헤드라인과 근원물가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>국제 유가(1년 전 대비) <output id="dc-o-out"></output></span><input type="range" id="dc-o" min="-50" max="100" step="5" value="0"></label>
-          <label class="ctrl"><span>원/달러 환율(1년 전 대비) <output id="dc-x-out"></output></span><input type="range" id="dc-x" min="-20" max="30" step="1" value="0"></label>
-          <label class="ctrl"><span>임금 상승률 <output id="dc-w-out"></output></span><input type="range" id="dc-w" min="0" max="10" step="0.5" value="3"></label>
-          <label class="ctrl"><span>수요(산출 갭) <output id="dc-g-out"></output></span><input type="range" id="dc-g" min="-4" max="4" step="0.5" value="0"></label>
+          <label class="ctrl" for="dc-o"><span>국제 유가(1년 전 대비) <output id="dc-o-out"></output></span><input type="range" id="dc-o" min="-50" max="100" step="5" value="0"></label>
+          <label class="ctrl" for="dc-x"><span>원/달러 환율(1년 전 대비) <output id="dc-x-out"></output></span><input type="range" id="dc-x" min="-20" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="dc-w"><span>임금 상승률 <output id="dc-w-out"></output></span><input type="range" id="dc-w" min="0" max="10" step="0.5" value="3"></label>
+          <label class="ctrl" for="dc-g"><span>수요(산출 갭) <output id="dc-g-out"></output></span><input type="range" id="dc-g" min="-4" max="4" step="0.5" value="0"></label>
           <label class="check"><input type="checkbox" id="dc-2nd"> 2차 효과: 임금이 물가를 따라간다</label>
           <div class="btn-row"><button class="btn" id="dc-p22">2022년형</button><button class="btn" id="dc-p26">2026년 유가형</button><button class="btn" id="dc-pd">수요 과열형</button><button class="btn primary" id="dc-p0">평상시</button></div>
         </div>

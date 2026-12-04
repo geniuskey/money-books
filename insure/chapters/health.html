@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -95,11 +93,11 @@
     <div class="sim" id="sim-sp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>영수증 한 장 나누기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="영수증 한 장 나누기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sp-set"><button data-value="inpatient" class="on">입원</button><button data-value="clinic">의원</button><button data-value="hospital">병원</button><button data-value="general">종합</button><button data-value="tertiary">상급종합</button></div>
-          <label class="ctrl"><span>총 진료비 <output id="sp-cost-out"></output></span><input type="range" id="sp-cost" min="4" max="7.5" step="0.05" value="6.7"></label>
-          <label class="ctrl"><span>비급여 비율 <output id="sp-nc-out"></output></span><input type="range" id="sp-nc" min="0" max="90" step="5" value="30"></label>
+          <label class="ctrl" for="sp-cost"><span>총 진료비 <output id="sp-cost-out"></output></span><input type="range" id="sp-cost" min="4" max="7.5" step="0.05" value="6.7"></label>
+          <label class="ctrl" for="sp-nc"><span>비급여 비율 <output id="sp-nc-out"></output></span><input type="range" id="sp-nc" min="0" max="90" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="sp-sil" checked> 4세대 실손 가입</label>
         </div>
       </div>
@@ -159,11 +157,11 @@
     <div class="sim" id="sim-cp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>1년 동안 쌓이는 본인부담과 상한선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cp-cv" role="img" aria-label="1년 동안 쌓이는 본인부담과 상한선"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>소득분위 <output id="cp-dec-out"></output></span><input type="range" id="cp-dec" min="1" max="10" step="1" value="7"></label>
-          <label class="ctrl"><span>월 총 진료비 <output id="cp-mon-out"></output></span><input type="range" id="cp-mon" min="500000" max="10000000" step="100000" value="3000000"></label>
-          <label class="ctrl"><span>비급여 비율 <output id="cp-nc-out"></output></span><input type="range" id="cp-nc" min="0" max="70" step="5" value="30"></label>
+          <label class="ctrl" for="cp-dec"><span>소득분위 <output id="cp-dec-out"></output></span><input type="range" id="cp-dec" min="1" max="10" step="1" value="7"></label>
+          <label class="ctrl" for="cp-mon"><span>월 총 진료비 <output id="cp-mon-out"></output></span><input type="range" id="cp-mon" min="500000" max="10000000" step="100000" value="3000000"></label>
+          <label class="ctrl" for="cp-nc"><span>비급여 비율 <output id="cp-nc-out"></output></span><input type="range" id="cp-nc" min="0" max="70" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="cp-sp"> 산정특례(본인부담 5%)</label>
           <div class="btn-row"><button class="btn" id="cp-pause">일시정지</button><button class="btn" id="cp-re">1월부터</button></div>
         </div>
@@ -240,13 +238,13 @@
     <div class="sim" id="sim-gn">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 입원, 다른 세대</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gn-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gn-cv" role="img" aria-label="같은 입원, 다른 세대"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="gn-set"><button data-value="inpatient" class="on">입원</button><button data-value="clinic">의원 외래</button></div>
           <div class="seg" id="gn-hosp"><button data-value="hospital" class="on">입원: 병·의원</button><button data-value="general">종합병원</button><button data-value="tertiary">상급종합</button></div>
-          <label class="ctrl"><span>총 진료비 <output id="gn-cost-out"></output></span><input type="range" id="gn-cost" min="4" max="7.5" step="0.05" value="6.7"></label>
-          <label class="ctrl"><span>비급여 비율 <output id="gn-nc-out"></output></span><input type="range" id="gn-nc" min="0" max="90" step="5" value="30"></label>
-          <label class="ctrl"><span>보장대상 비급여 중 비중증 몫(5세대) <output id="gn-mild-out"></output></span><input type="range" id="gn-mild" min="0" max="100" step="10" value="50"></label>
+          <label class="ctrl" for="gn-cost"><span>총 진료비 <output id="gn-cost-out"></output></span><input type="range" id="gn-cost" min="4" max="7.5" step="0.05" value="6.7"></label>
+          <label class="ctrl" for="gn-nc"><span>비급여 비율 <output id="gn-nc-out"></output></span><input type="range" id="gn-nc" min="0" max="90" step="5" value="30"></label>
+          <label class="ctrl" for="gn-mild"><span>보장대상 비급여 중 비중증 몫(5세대) <output id="gn-mild-out"></output></span><input type="range" id="gn-mild" min="0" max="100" step="10" value="50"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--ok)"></i>실손 보험금</span><span><i style="background:var(--bad)"></i>내 돈</span><span><i style="background:var(--text-faint)"></i>5세대는 중증·비중증을 구분</span></div>
@@ -274,10 +272,10 @@
     <div class="sim" id="sim-sw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>2세대 유지 vs 4세대 전환: 누적 비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sw-cv"></canvas><span class="hint">좌우로 끌어 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="sw-cv" role="img" aria-label="2세대 유지 vs 4세대 전환: 누적 비용"></canvas><span class="hint">좌우로 끌어 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>의료 이용량(평균 = 1) <output id="sw-use-out"></output></span><input type="range" id="sw-use" min="0.3" max="3" step="0.1" value="1"></label>
-          <label class="ctrl"><span>비급여 비중 <output id="sw-nc-out"></output></span><input type="range" id="sw-nc" min="5" max="60" step="5" value="25"></label>
+          <label class="ctrl" for="sw-use"><span>의료 이용량(평균 = 1) <output id="sw-use-out"></output></span><input type="range" id="sw-use" min="0.3" max="3" step="0.1" value="1"></label>
+          <label class="ctrl" for="sw-nc"><span>비급여 비중 <output id="sw-nc-out"></output></span><input type="range" id="sw-nc" min="5" max="60" step="5" value="25"></label>
           <label class="check"><input type="checkbox" id="sw-big"> 48세에 큰 입원 한 번(3,000만원)</label>
         </div>
       </div>
@@ -324,9 +322,9 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>비급여 보험금과 다음 해 보험료의 계단</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="비급여 보험금과 다음 해 보험료의 계단"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지난 1년 비급여 보험금 <output id="sc-amt-out"></output></span><input type="range" id="sc-amt" min="0" max="5000000" step="50000" value="300000"></label>
+          <label class="ctrl" for="sc-amt"><span>지난 1년 비급여 보험금 <output id="sc-amt-out"></output></span><input type="range" id="sc-amt" min="0" max="5000000" step="50000" value="300000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -350,10 +348,10 @@
     <div class="sim" id="sim-dp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>실손이 두 개면 무엇이 두 배가 되나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dp-cv" role="img" aria-label="실손이 두 개면 무엇이 두 배가 되나"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>같은 실손 계약 수 <output id="dp-n-out"></output></span><input type="range" id="dp-n" min="1" max="3" step="1" value="1"></label>
-          <label class="ctrl"><span>입원 총 진료비(비급여 30%) <output id="dp-bill-out"></output></span><input type="range" id="dp-bill" min="500000" max="20000000" step="100000" value="3000000"></label>
+          <label class="ctrl" for="dp-n"><span>같은 실손 계약 수 <output id="dp-n-out"></output></span><input type="range" id="dp-n" min="1" max="3" step="1" value="1"></label>
+          <label class="ctrl" for="dp-bill"><span>입원 총 진료비(비급여 30%) <output id="dp-bill-out"></output></span><input type="range" id="dp-bill" min="500000" max="20000000" step="100000" value="3000000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -376,9 +374,9 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>개인실손 중지와 재개</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">좌우로 끌어 퇴직 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="개인실손 중지와 재개"></canvas><span class="hint">좌우로 끌어 퇴직 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>퇴직(단체실손 종료) 나이 <output id="st-r-out"></output></span><input type="range" id="st-r" min="35" max="65" step="1" value="55"></label>
+          <label class="ctrl" for="st-r"><span>퇴직(단체실손 종료) 나이 <output id="st-r-out"></output></span><input type="range" id="st-r" min="35" max="65" step="1" value="55"></label>
           <div class="seg" id="st-gen"><button data-value="4" class="on">재개: 4세대</button><button data-value="5">재개: 5세대</button></div>
           <label class="check"><input type="checkbox" id="st-on" checked> 재직 중 개인실손 중지</label>
         </div>

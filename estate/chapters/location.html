@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -109,9 +107,9 @@
     <div class="sim" id="sim-br">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지불 의사 지대 곡선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="br-cv"></canvas><span class="hint">도심(호박색)과 집(빨간색) 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="br-cv" role="img" aria-label="지불 의사 지대 곡선"></canvas><span class="hint">도심(호박색)과 집(빨간색) 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>1km 더 멀 때 연 통근 비용 <output id="br-c-out"></output></span><input type="range" id="br-c" min="50" max="800" step="10" value="400"></label>
+          <label class="ctrl" for="br-c"><span>1km 더 멀 때 연 통근 비용 <output id="br-c-out"></output></span><input type="range" id="br-c" min="50" max="800" step="10" value="400"></label>
           <label class="check"><input type="checkbox" id="br-sub"> 30km 지점에 부도심(새 일자리 중심)</label>
         </div>
       </div>
@@ -120,7 +118,7 @@
         <div class="stat"><span class="k">그 자리 84㎡ 값</span><span class="v" id="br-o-p">—</span></div>
         <div class="stat"><span class="k">도시의 끝(도심에서)</span><span class="v" id="br-o-e">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(1km당 연 400만원)에서 집 손잡이를 도심 쪽으로 끌었다가 멀리 끈다. 1km마다 약 1억원씩 값이 내려간다. 연 400만원을 연 4%로 자본환원한 값이다. 도심 옆 40억원이 도심에서 30km 떨어진 곳에서는 10억원이 되고, 37km 남짓에서 도시가 끝난다. ② 통근 비용을 800만원까지 올린다. 곡선이 가팔라지고 도시의 끝이 도심 쪽으로 당겨진다. 멀리 있던 집은 아파트를 지을 값이 안 나오는 땅으로 떨어진다. 반대로 50만원으로 내리면 곡선이 거의 평평해지고 그래프 끝에서도 35억원이 넘는다. 교통이 빨라진 도시가 넓어지고 도심과 외곽의 값 차이가 줄어드는 이유다. ③ 부도심을 켠다. 30km 지점에 일자리가 생기면 그 둘레에 새 봉우리가 솟는다. 도심 손잡이를 끌어 두 중심을 가깝게, 멀게 놓아 본다. (교육용 단순화. 도심 옆 84㎡는 40억원, 부도심 옆은 15억원, 아파트를 지을 만한 최저 값은 2억 5,000만원, 할인율 4%로 두었다. 상업지는 같은 바닥면적으로 환산한 값이고 그래프 위쪽에서 잘린다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(1km당 연 400만원)에서 집 손잡이를 도심 쪽으로 끌었다가 멀리 끈다. 1km마다 약 1억원씩 값이 내려간다. 연 400만원을 연 4%로 자본환원한 값이다. 도심 옆 40억원이 도심에서 30km 떨어진 곳에서는 10억원이 되고, 37km 남짓에서 도시가 끝난다. ② 통근 비용을 800만원까지 올린다. 곡선이 가팔라지고 도시의 끝이 도심 쪽으로 당겨진다. 멀리 있던 집은 아파트를 지을 값이 안 나오는 땅으로 떨어진다. 반대로 50만원으로 내리면 곡선이 거의 평평해지고 그래프 끝(40km)에서도 35억원이다. 교통이 빨라진 도시가 넓어지고 도심과 외곽의 값 차이가 줄어드는 이유다. ③ 부도심을 켠다. 30km 지점에 일자리가 생기면 그 둘레에 새 봉우리가 솟는다. 도심 손잡이를 끌어 두 중심을 가깝게, 멀게 놓아 본다. (교육용 단순화. 도심 옆 84㎡는 40억원, 부도심 옆은 15억원, 아파트를 지을 만한 최저 값은 2억 5,000만원, 할인율 4%로 두었다. 상업지는 같은 바닥면적으로 환산한 값이고 그래프 위쪽에서 잘린다.)</div>
     </div>
 
     <p>이 그래프에서 집값을 깎은 것은 건물이 아니라 매일 반복되는 이동 비용이다. 다만 기본값 연 400만원은 통근 시간만으로 채우기에는 큰 값이다. 다음 절의 방법으로 재면 1km 더 멀어질 때 늘어나는 통근의 시간값은 맞벌이 두 사람을 합쳐도 연 수십만원 안팎이다(시속 30km로 달려 1km에 편도 2분, 시간가치 1시간 1만 5,000원이면 한 사람 연 약 24만원). 그런데도 서울처럼 도심 옆 40억원에서 수십km 밖 수억원까지 떨어지는 곡선을 그리려면 그 몇 배가 필요하다. 남는 몫은 도심 가까이에 몰린 학교와 학원가, 문화시설, 좋은 일자리의 밀도, 그리고 그 자리를 원하는 사람에 비해 집이 모자란다는 희소성과 앞으로 더 오를 것이라는 기대가 거리와 함께 옅어지는 몫으로 읽을 수 있다. 이 몫을 하나씩 떼어 재는 방법이 이 장 뒤쪽의 헤도닉 모형이다. 그래서 같은 거리라도 통근 비용이 크면(길이 막히고, 열차가 느리고, 맞벌이 둘이 함께 멀어지면) 곡선이 가팔라지고, 교통이 빨라지면 곡선이 눕는다. 그리고 일자리가 여러 곳에 생기면 도시의 봉우리도 여러 개가 된다. 경기 B시의 집값이 서울 도심과의 거리만으로 정해지지 않는 것도 B시 안팎에 일자리가 있기 때문이다.</p>
@@ -146,10 +144,10 @@
     <div class="sim" id="sim-tm">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>1년 통근을 근무일과 집값으로</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tm-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tm-cv" role="img" aria-label="1년 통근을 근무일과 집값으로"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>편도 통근 시간 <output id="tm-m-out"></output></span><input type="range" id="tm-m" min="10" max="120" step="5" value="55"></label>
-          <label class="ctrl"><span>시간가치(1시간) <output id="tm-v-out"></output></span><input type="range" id="tm-v" min="5000" max="40000" step="1000" value="15000"></label>
+          <label class="ctrl" for="tm-m"><span>편도 통근 시간 <output id="tm-m-out"></output></span><input type="range" id="tm-m" min="10" max="120" step="5" value="55"></label>
+          <label class="ctrl" for="tm-v"><span>시간가치(1시간) <output id="tm-v-out"></output></span><input type="range" id="tm-v" min="5000" max="40000" step="1000" value="15000"></label>
           <div class="seg" id="tm-who"><button data-value="1" class="on">한 사람</button><button data-value="2">맞벌이 둘 다</button></div>
         </div>
       </div>
@@ -182,9 +180,9 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>역에서 멀어지면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">집(빨간 손잡이)을 끌어 역에서 멀어지게 한다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="역에서 멀어지면"></canvas><span class="hint">집(빨간 손잡이)을 끌어 역에서 멀어지게 한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>역에서 도심까지 열차 <output id="st-r-out"></output></span><input type="range" id="st-r" min="10" max="60" step="5" value="30"></label>
+          <label class="ctrl" for="st-r"><span>역에서 도심까지 열차 <output id="st-r-out"></output></span><input type="range" id="st-r" min="10" max="60" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="st-bus" checked> 마을버스 운행</label>
         </div>
       </div>
@@ -194,7 +192,7 @@
         <div class="stat"><span class="k">84㎡ 값</span><span class="v" id="st-o-p">—</span></div>
         <div class="stat"><span class="k">역 앞(1분)과 차이</span><span class="v" id="st-o-d">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 집을 역 앞(1분)에서 10분까지 끈다. 이 모형에서는 약 1억 4,000만원, 역 앞 값의 17%가 빠진다. 걷는 시간이 통근에도, 불편함에도 함께 들어가기 때문이다. ② 계속 30분까지 끈다. 마을버스가 있으면 10분 남짓부터 곡선이 완만해진다. 마을버스를 끄면 곡선이 끝까지 가파르게 내려가서 30분 지점의 값이 역 앞의 절반 가까이로 떨어진다. ③ 열차 시간을 10분으로 줄인다. 비율로 본 경사는 같지만 집값 자체가 높아져서 1분의 값이 원으로는 더 커진다. 비싼 동네일수록 '역에서 1분'이 비싼 이유다. (교육용 헤도닉 모형. 마을버스는 기다리는 시간 6분에 걷는 시간의 30%가 걸린다고 두었다. 실제 시세가 아니다.)</div>
+      <div class="sim-note">해볼 것: ① 집을 역 앞(1분)에서 10분까지 끈다. 이 모형에서는 약 1억 4,000만원, 역 앞 값의 17%가 빠진다. 걷는 시간이 통근에도, 불편함에도 함께 들어가기 때문이다. ② 계속 30분까지 끈다. 마을버스가 있으면 9분 무렵부터 곡선이 완만해진다. 마을버스를 끄면 곡선이 끝까지 가파르게 내려가서 30분 지점의 값이 역 앞의 절반 가까이로 떨어진다. ③ 열차 시간을 10분으로 줄인다. 비율로 본 경사는 같지만 집값 자체가 높아져서 1분의 값이 원으로는 더 커진다. 비싼 동네일수록 '역에서 1분'이 비싼 이유다. (교육용 헤도닉 모형. 마을버스는 기다리는 시간 6분에 걷는 시간의 30%가 걸린다고 두었다. 실제 시세가 아니다.)</div>
     </div>
 
     <p>역세권 프리미엄은 두 갈래에서 온다. 통근 시간이 줄어드는 몫과, 걷는 것 자체의 불편이 줄어드는 몫이다. 마을버스나 자전거 같은 '첫 구간' 교통이 좋아지면 앞의 몫이 줄어 역에서 먼 집이 상대적으로 덜 손해를 본다. 그리고 같은 비율의 프리미엄도 비싼 동네에서는 원 단위로 더 크다. 이 장의 모형으로 역에서 5분이 덜 걸리면 값이 약 4% 오르는데, 그 4%가 17억원인 A구에서는 약 6,700만원, 4억 9,000만원인 E시에서는 약 1,900만원이다.</p>
@@ -260,12 +258,12 @@
     <div class="sim" id="sim-hd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>집값 폭포: 속성별 몫</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hd-cv" role="img" aria-label="집값 폭포: 속성별 몫"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="hd-area"><button data-value="A">서울 A구</button><button data-value="B" class="on">경기 B시</button><button data-value="E">경기 E시</button><button data-value="G">강남권</button></div>
-          <label class="ctrl"><span>도심까지 통근 <output id="hd-c-out"></output></span><input type="range" id="hd-c" min="10" max="90" step="5" value="55"></label>
-          <label class="ctrl"><span>학군 지수 <output id="hd-s-out"></output></span><input type="range" id="hd-s" min="0" max="1" step="0.05" value="0.5"></label>
-          <label class="ctrl"><span>건물 나이 <output id="hd-a-out"></output></span><input type="range" id="hd-a" min="0" max="40" step="1" value="17"></label>
+          <label class="ctrl" for="hd-c"><span>도심까지 통근 <output id="hd-c-out"></output></span><input type="range" id="hd-c" min="10" max="90" step="5" value="55"></label>
+          <label class="ctrl" for="hd-s"><span>학군 지수 <output id="hd-s-out"></output></span><input type="range" id="hd-s" min="0" max="1" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="hd-a"><span>건물 나이 <output id="hd-a-out"></output></span><input type="range" id="hd-a" min="0" max="40" step="1" value="17"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -323,9 +321,9 @@
     <div class="sim" id="sim-ex">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>새 노선 발표에서 개통까지</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ex-cv"></canvas><span class="hint">개통 세로선을 끌어 옮긴다</span></div>
+        <div class="sim-view"><canvas id="ex-cv" role="img" aria-label="새 노선 발표에서 개통까지"></canvas><span class="hint">개통 세로선을 끌어 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>발표 때 개통 확률 <output id="ex-p-out"></output></span><input type="range" id="ex-p" min="0.1" max="0.9" step="0.05" value="0.4"></label>
+          <label class="ctrl" for="ex-p"><span>발표 때 개통 확률 <output id="ex-p-out"></output></span><input type="range" id="ex-p" min="0.1" max="0.9" step="0.05" value="0.4"></label>
           <div class="seg" id="ex-sc"><button data-value="plan" class="on">계획대로</button><button data-value="delay">지연(4년)</button><button data-value="cancel">무산</button></div>
         </div>
       </div>
@@ -386,11 +384,11 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 지역의 가격 차이와 '시간값'</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="세 지역의 가격 차이와 &#x27;시간값&#x27;"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="case-who"><button data-value="h" class="on">하늘만</button><button data-value="j">재원만</button><button data-value="hj">두 사람</button></div>
-          <label class="ctrl"><span>시간가치(1시간) <output id="case-v-out"></output></span><input type="range" id="case-v" min="5000" max="40000" step="1000" value="15000"></label>
-          <label class="ctrl"><span>할인율 <output id="case-i-out"></output></span><input type="range" id="case-i" min="2" max="8" step="0.5" value="4"></label>
+          <label class="ctrl" for="case-v"><span>시간가치(1시간) <output id="case-v-out"></output></span><input type="range" id="case-v" min="5000" max="40000" step="1000" value="15000"></label>
+          <label class="ctrl" for="case-i"><span>할인율 <output id="case-i-out"></output></span><input type="range" id="case-i" min="2" max="8" step="0.5" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">

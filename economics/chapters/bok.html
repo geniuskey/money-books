@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <style>
   .dots { display: grid; grid-template-columns: 64px 1fr; gap: 4px 10px; align-items: center; font-size: 14px; margin: 8px 0 4px; }
   .dots span:nth-child(odd) { font-family: var(--mono); color: var(--text-dim); text-align: right; }
@@ -118,11 +116,11 @@
     <div class="sim" id="sim-corridor">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 회랑: 콜금리를 기준금리에 붙잡는 두 도구</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="co-cv"></canvas></div>
+        <div class="sim-view"><canvas id="co-cv" role="img" aria-label="금리 회랑: 콜금리를 기준금리에 붙잡는 두 도구"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>회랑 폭(위아래) <output id="co-w-out"></output></span><input type="range" id="co-w" min="0.25" max="1.5" step="0.25" value="1"></label>
-          <label class="ctrl"><span>공개시장운영 강도 <output id="co-o-out"></output></span><input type="range" id="co-o" min="0" max="100" step="5" value="85"></label>
-          <label class="ctrl"><span>하루 자금 흔들림 <output id="co-s-out"></output></span><input type="range" id="co-s" min="1" max="10" step="1" value="4"></label>
+          <label class="ctrl" for="co-w"><span>회랑 폭(위아래) <output id="co-w-out"></output></span><input type="range" id="co-w" min="0.25" max="1.5" step="0.25" value="1"></label>
+          <label class="ctrl" for="co-o"><span>공개시장운영 강도 <output id="co-o-out"></output></span><input type="range" id="co-o" min="0" max="100" step="5" value="85"></label>
+          <label class="ctrl" for="co-s"><span>하루 자금 흔들림 <output id="co-s-out"></output></span><input type="range" id="co-s" min="1" max="10" step="1" value="4"></label>
           <label class="check"><input type="checkbox" id="co-off"> 대기성 여수신(회랑) 없애기</label>
         </div>
       </div>
@@ -145,11 +143,11 @@
     <div class="sim" id="sim-multiplier">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예금은 몇 번 불어나는가: 교과서 승수와 대출 수요</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mu-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mu-cv" role="img" aria-label="예금은 몇 번 불어나는가: 교과서 승수와 대출 수요"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지급준비율 <output id="mu-r-out"></output></span><input type="range" id="mu-r" min="0.5" max="20" step="0.5" value="7"></label>
-          <label class="ctrl"><span>현금 누출 <output id="mu-c-out"></output></span><input type="range" id="mu-c" min="0" max="30" step="1" value="5"></label>
-          <label class="ctrl"><span>대출 수요(빌려 갈 사람) <output id="mu-d-out"></output></span><input type="range" id="mu-d" min="10" max="100" step="5" value="100"></label>
+          <label class="ctrl" for="mu-r"><span>지급준비율 <output id="mu-r-out"></output></span><input type="range" id="mu-r" min="0.5" max="20" step="0.5" value="7"></label>
+          <label class="ctrl" for="mu-c"><span>현금 누출 <output id="mu-c-out"></output></span><input type="range" id="mu-c" min="0" max="30" step="1" value="5"></label>
+          <label class="ctrl" for="mu-d"><span>대출 수요(빌려 갈 사람) <output id="mu-d-out"></output></span><input type="range" id="mu-d" min="10" max="100" step="5" value="100"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -196,11 +194,11 @@
     <div class="sim" id="sim-taylor">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>테일러 준칙 평면: 물가와 경기를 끌면 권장 금리가 나온다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ty-cv"></canvas><span class="hint">손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="ty-cv" role="img" aria-label="테일러 준칙 평면: 물가와 경기를 끌면 권장 금리가 나온다"></canvas><span class="hint">손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>중립 실질금리 r* <output id="ty-n-out"></output></span><input type="range" id="ty-n" min="-1" max="2" step="0.25" value="0.5"></label>
-          <label class="ctrl"><span>물가 반응 계수 <output id="ty-a-out"></output></span><input type="range" id="ty-a" min="0" max="1.5" step="0.1" value="0.5"></label>
-          <label class="ctrl"><span>경기 반응 계수 <output id="ty-b-out"></output></span><input type="range" id="ty-b" min="0" max="1.5" step="0.1" value="0.5"></label>
+          <label class="ctrl" for="ty-n"><span>중립 실질금리 r* <output id="ty-n-out"></output></span><input type="range" id="ty-n" min="-1" max="2" step="0.25" value="0.5"></label>
+          <label class="ctrl" for="ty-a"><span>물가 반응 계수 <output id="ty-a-out"></output></span><input type="range" id="ty-a" min="0" max="1.5" step="0.1" value="0.5"></label>
+          <label class="ctrl" for="ty-b"><span>경기 반응 계수 <output id="ty-b-out"></output></span><input type="range" id="ty-b" min="0" max="1.5" step="0.1" value="0.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -222,10 +220,10 @@
     <div class="sim" id="sim-history">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>실제 기준금리와 테일러 준칙: 2021~2026</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hi-cv"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="hi-cv" role="img" aria-label="실제 기준금리와 테일러 준칙: 2021~2026"></canvas><span class="hint">세로선을 끌어 시점을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가정한 산출 갭 <output id="hi-g-out"></output></span><input type="range" id="hi-g" min="-2" max="2" step="0.25" value="0"></label>
-          <label class="ctrl"><span>중립 실질금리 r* <output id="hi-n-out"></output></span><input type="range" id="hi-n" min="-1" max="2" step="0.25" value="0.5"></label>
+          <label class="ctrl" for="hi-g"><span>가정한 산출 갭 <output id="hi-g-out"></output></span><input type="range" id="hi-g" min="-2" max="2" step="0.25" value="0"></label>
+          <label class="ctrl" for="hi-n"><span>중립 실질금리 r* <output id="hi-n-out"></output></span><input type="range" id="hi-n" min="-1" max="2" step="0.25" value="0.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -262,10 +260,10 @@
     <div class="sim" id="sim-zlb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>큰 충격이 오면: 0%의 벽과 그 너머의 도구</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="zl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="zl-cv" role="img" aria-label="큰 충격이 오면: 0%의 벽과 그 너머의 도구"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>수요 충격(산출 갭) <output id="zl-s-out"></output></span><input type="range" id="zl-s" min="-8" max="0" step="0.5" value="-5"></label>
-          <label class="ctrl"><span>충격 전 기준금리 <output id="zl-i-out"></output></span><input type="range" id="zl-i" min="0.5" max="5" step="0.25" value="1.25"></label>
+          <label class="ctrl" for="zl-s"><span>수요 충격(산출 갭) <output id="zl-s-out"></output></span><input type="range" id="zl-s" min="-8" max="0" step="0.5" value="-5"></label>
+          <label class="ctrl" for="zl-i"><span>충격 전 기준금리 <output id="zl-i-out"></output></span><input type="range" id="zl-i" min="0.5" max="5" step="0.25" value="1.25"></label>
           <label class="check"><input type="checkbox" id="zl-qe"> 양적완화·포워드 가이던스 쓰기</label>
         </div>
       </div>
@@ -307,12 +305,12 @@
     <div class="sim" id="sim-chair">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금통위 의자에 앉기: 2년 동안의 기준금리를 정하라</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ch-cv"></canvas><span class="hint">위쪽 점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="ch-cv" role="img" aria-label="금통위 의자에 앉기: 2년 동안의 기준금리를 정하라"></canvas><span class="hint">위쪽 점을 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지금 물가상승률 <output id="ch-p-out"></output></span><input type="range" id="ch-p" min="0" max="6" step="0.1" value="2.9"></label>
-          <label class="ctrl"><span>산출 갭(경기 온도) <output id="ch-g-out"></output></span><input type="range" id="ch-g" min="-4" max="4" step="0.25" value="0.5"></label>
-          <label class="ctrl"><span>가계부채 증가율(연) <output id="ch-d-out"></output></span><input type="range" id="ch-d" min="0" max="12" step="0.5" value="5"></label>
-          <label class="ctrl"><span>원/달러 환율 변화 <output id="ch-x-out"></output></span><input type="range" id="ch-x" min="-10" max="15" step="1" value="0"></label>
+          <label class="ctrl" for="ch-p"><span>지금 물가상승률 <output id="ch-p-out"></output></span><input type="range" id="ch-p" min="0" max="6" step="0.1" value="2.9"></label>
+          <label class="ctrl" for="ch-g"><span>산출 갭(경기 온도) <output id="ch-g-out"></output></span><input type="range" id="ch-g" min="-4" max="4" step="0.25" value="0.5"></label>
+          <label class="ctrl" for="ch-d"><span>가계부채 증가율(연) <output id="ch-d-out"></output></span><input type="range" id="ch-d" min="0" max="12" step="0.5" value="5"></label>
+          <label class="ctrl" for="ch-x"><span>원/달러 환율 변화 <output id="ch-x-out"></output></span><input type="range" id="ch-x" min="-10" max="15" step="1" value="0"></label>
           <div class="seg" id="ch-pre"><button data-value="hold" class="on">동결</button><button data-value="rule">준칙대로</button><button data-value="fast">빠른 인상</button><button data-value="cut">인하</button></div>
         </div>
       </div>
@@ -665,7 +663,7 @@
       EB.stat("ch-o-t", taylorNow().toFixed(2) + "%");
       EB.stat("ch-o-p", '<span class="' + (Math.abs(e.pi - 2) > 1 ? "bad-t" : "") + '">' + e.pi.toFixed(2) + "%</span>");
       EB.stat("ch-o-y", (e.y >= 0 ? "+" : "−") + Math.abs(e.y).toFixed(2) + "% · " + e.u.toFixed(1) + "%");
-      EB.stat("ch-o-h", '<span class="' + (e.h < -3 ? "bad-t" : e.h > 5 ? "warn-t" : "") + '">' + e.h.toFixed(1) + "%</span> · " + e.debt.toFixed(1) + "%");
+      EB.stat("ch-o-h", '<span class="' + (e.h < -3 ? "bad-t" : e.h > 5 ? "warn-t" : "") + '">' + (e.h <= -0.05 ? "−" : "") + Math.abs(e.h).toFixed(1) + "%</span> · " + e.debt.toFixed(1) + "%");
       EB.stat("ch-o-s", dev.toFixed(2) + "%p");
     }, { aspect: 0.8, minHeight: 420, maxHeight: 520 });
     function draw() { cv.redraw(); }

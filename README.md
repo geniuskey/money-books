@@ -39,7 +39,7 @@ tools/import-books.py                 개별 저장소에서 가져오기(원본
 tools/sync-catalog.py                 catalog.js·catalog.json 생성(migration/books.json + roadmap.json, 장·시뮬레이터 수는 소스에서 셈 + book.json의 map)
 tools/sync-sitemap.py                 루트 사이트맵 생성
 tools/build.mjs                       정적 배포물(.book-dist/) 생성, 분석 태그 추가
-tools/check.py                        메타데이터·링크 정적 검사
+tools/check.py                        메타데이터·링크·구조화 데이터, 슬라이더·캔버스 이름 정적 검사
 tools/factcheck.cjs                   각 책의 scripts/*.cjs(계산 엔진·인라인 스크립트 회귀 검사) 실행
 tools/browser-check.cjs               데스크톱·모바일 브라우저 검사(Playwright)
 tools/og.mjs                          서가 공유 이미지 og.png 생성(Playwright)
@@ -57,7 +57,9 @@ node tools/browser-check.cjs            # Playwright 필요(PW_PATH 또는 ../bo
 
 배포물은 `.book-dist/`입니다. GitHub Pages의 Source를 GitHub Actions로 설정하고 커스텀 도메인 `money.euiyun.com`과 DNS를 연결합니다. `main`에 push하거나 Deploy Book 워크플로를 실행하면 검사·빌드 후 배포합니다. 이 저장소의 CNAME 설정만으로 DNS나 GitHub 설정이 자동으로 바뀌지는 않습니다.
 
-여섯 권은 가져올 때의 canonical·Open Graph·구조화 데이터와 KaTeX CDN을 그대로 씁니다(주소만 `money.euiyun.com/{slug}/`로 바꿈). 책 안의 `tools/head.py`·`tools/check.py`는 개별 저장소 시절의 도구로, 서가 빌드에는 쓰지 않습니다.
+여섯 권은 가져올 때의 canonical·Open Graph·구조화 데이터와 KaTeX CDN을 그대로 씁니다(주소만 `money.euiyun.com/{slug}/`로 바꿈). 책 안의 `tools/head.py`·`tools/check.py`는 개별 저장소 시절의 도구로, 서가 빌드에는 쓰지 않습니다. `robots.txt`와 `sitemap.xml`은 빌드가 서가 루트에 하나씩만 씁니다(`robots.txt`는 `Sitemap:` 한 줄). 책 폴더에 따로 두지 않습니다.
+
+시뮬레이터의 `<label class="ctrl"><span>이름 <output></output></span><input type="range"></label>`는 레이블이 첫 번째 `<output>`에 붙으므로 `for="입력 id"`를 꼭 적습니다. 시뮬레이터 캔버스에는 `role="img" aria-label="시뮬레이터 제목"`을 붙입니다. `npm test`가 둘 다 확인합니다.
 
 책·장·시뮬레이터 수가 바뀌면 `npm run catalog`, `npm run sitemap`, `node tools/og.mjs`로 목록과 공유 이미지를 갱신합니다. 서가 지도(분야 버튼과 ‘읽는 순서’ 위의 지도)는 `book.json`의 `map`에서 고칩니다. 묶음 `id`는 책의 `stage`와 같고, 모든 책은 한 묶음에 들어가야 합니다. 바꾼 뒤 books 저장소에서 `python3 tools/sync-books.py`를 실행하면 books.euiyun.com 지식 지도에도 반영됩니다. `shelf.css`와 `shared/js/shelf.js`는 books 저장소 `tools/shelf-kit/`의 공통 파일을 `python3 tools/sync-shelf-kit.py`로 복사한 것입니다. 서가마다 다른 값(제목·주소·표지의 짧은 이름 `coverTitles`·지도 `map`)은 `book.json`에 둡니다.
 
@@ -70,7 +72,7 @@ node tools/browser-check.cjs            # Playwright 필요(PW_PATH 또는 ../bo
 - 쪽마다 `shared/css/book-shell.css`·`shared/js/book-shell.js`를 붙여 상단 바의 ‘전체 책’ 버튼을 ‘돈 서가’로 바꿨습니다. Cloudflare 비컨은 지우고 빌드가 분석 태그를 붙입니다.
 - 테마 저장 키를 `money-theme` 하나로 통일했습니다. 각 책의 `book.json`은 서가 주소·저장소·`basePath`로 바꿨습니다.
 
-원본 저장소를 지우기 전까지는 `npm run import:check`로 원본과 달라진 곳을 확인할 수 있습니다. 원본을 지운 뒤에는 MathBooks처럼 `tools/import-books.py`와 `migration/import-state.json`을 지우고, 서가 정보가 든 `migration/books.json`만 남깁니다.
+원본 저장소를 지우기 전까지는 `npm run import:check`로 원본과 달라진 곳을 확인할 수 있습니다. 이미 지운 원본(지금은 `../moneybook`)은 건너뜁니다. 원본을 지운 뒤에는 MathBooks처럼 `tools/import-books.py`와 `migration/import-state.json`을 지우고, 서가 정보가 든 `migration/books.json`만 남깁니다.
 
 ## 라이선스
 

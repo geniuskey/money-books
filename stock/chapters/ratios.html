@@ -42,8 +42,6 @@
   .gs-opts .btn.wrong { border-color: var(--bad); color: var(--bad); }
   .sim-note.gs-msg { color: var(--text); font-size: 14.5px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -106,14 +104,14 @@
     <div class="sim" id="sim-pay">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>PER과 회수 기간: 이익으로 주가를 갚는 데 몇 년?</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pay-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pay-cv" role="img" aria-label="PER과 회수 기간: 이익으로 주가를 갚는 데 몇 년?"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>회사 불러오기</span>
             <div class="seg" id="pay-co"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="moa">모아</button></div>
           </div>
-          <label class="ctrl"><span>주가 <output id="pay-p-out"></output></span><input type="range" id="pay-p" min="10000" max="200000" step="1000" value="72000"></label>
-          <label class="ctrl"><span>주당순이익(EPS) <output id="pay-e-out"></output></span><input type="range" id="pay-e" min="500" max="15000" step="100" value="7200"></label>
-          <label class="ctrl"><span>이익 성장률(연) <output id="pay-g-out"></output></span><input type="range" id="pay-g" min="-10" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="pay-p"><span>주가 <output id="pay-p-out"></output></span><input type="range" id="pay-p" min="10000" max="200000" step="1000" value="72000"></label>
+          <label class="ctrl" for="pay-e"><span>주당순이익(EPS) <output id="pay-e-out"></output></span><input type="range" id="pay-e" min="500" max="15000" step="100" value="7200"></label>
+          <label class="ctrl" for="pay-g"><span>이익 성장률(연) <output id="pay-g-out"></output></span><input type="range" id="pay-g" min="-10" max="30" step="1" value="0"></label>
           <div class="btn-row"><button class="btn" id="pay-re">다시 쌓기</button></div>
         </div>
       </div>
@@ -143,12 +141,12 @@
     <div class="sim" id="sim-rulers">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>다섯 회사, 여러 개의 자</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ru-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ru-cv" role="img" aria-label="다섯 회사, 여러 개의 자"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>지표</span>
             <div class="seg" id="ru-m"><button data-value="per" class="on">PER</button><button data-value="pbr">PBR</button><button data-value="psr">PSR</button><button data-value="evEbitda">EV/EBITDA</button><button data-value="dy">배당수익률</button><button data-value="roe">ROE</button></div>
           </div>
-          <label class="ctrl"><span>다섯 회사 주가 변화 <output id="ru-s-out"></output></span><input type="range" id="ru-s" min="-50" max="100" step="5" value="0"></label>
+          <label class="ctrl" for="ru-s"><span>다섯 회사 주가 변화 <output id="ru-s-out"></output></span><input type="range" id="ru-s" min="-50" max="100" step="5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -193,10 +191,10 @@
     <div class="sim" id="sim-pr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>ROE와 PBR: 선 위인가, 아래인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pr-cv"></canvas><span class="hint">회사 점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="pr-cv" role="img" aria-label="ROE와 PBR: 선 위인가, 아래인가"></canvas><span class="hint">회사 점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>요구수익률 r <output id="pr-r-out"></output></span><input type="range" id="pr-r" min="6" max="14" step="0.5" value="9"></label>
-          <label class="ctrl"><span>영구 성장률 g <output id="pr-g-out"></output></span><input type="range" id="pr-g" min="0" max="5" step="0.5" value="2"></label>
+          <label class="ctrl" for="pr-r"><span>요구수익률 r <output id="pr-r-out"></output></span><input type="range" id="pr-r" min="6" max="14" step="0.5" value="9"></label>
+          <label class="ctrl" for="pr-g"><span>영구 성장률 g <output id="pr-g-out"></output></span><input type="range" id="pr-g" min="0" max="5" step="0.5" value="2"></label>
           <div class="btn-row"><button class="btn" id="pr-re">ROE 원래대로</button></div>
         </div>
       </div>
@@ -260,7 +258,7 @@
     <div class="sim" id="sim-dp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>듀퐁 세 막대: 곱하면 ROE</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dp-cv"></canvas><span class="hint">막대 꼭대기를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="dp-cv" role="img" aria-label="듀퐁 세 막대: 곱하면 ROE"></canvas><span class="hint">막대 꼭대기를 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>회사 불러오기</span>
             <div class="seg" id="dp-co"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
@@ -283,11 +281,11 @@
     <div class="sim" id="sim-lv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>레버리지로 올린 ROE의 대가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lv-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="lv-cv" role="img" aria-label="레버리지로 올린 ROE의 대가"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>부채비율 <output id="lv-de-out"></output></span><input type="range" id="lv-de" min="0" max="1500" step="25" value="100"></label>
-          <label class="ctrl"><span>불황 때 자산 수익률 <output id="lv-bad-out"></output></span><input type="range" id="lv-bad" min="-10" max="0" step="0.5" value="-3"></label>
-          <label class="ctrl"><span>부채 이자율 <output id="lv-i-out"></output></span><input type="range" id="lv-i" min="2" max="10" step="0.5" value="5"></label>
+          <label class="ctrl" for="lv-de"><span>부채비율 <output id="lv-de-out"></output></span><input type="range" id="lv-de" min="0" max="1500" step="25" value="100"></label>
+          <label class="ctrl" for="lv-bad"><span>불황 때 자산 수익률 <output id="lv-bad-out"></output></span><input type="range" id="lv-bad" min="-10" max="0" step="0.5" value="-3"></label>
+          <label class="ctrl" for="lv-i"><span>부채 이자율 <output id="lv-i-out"></output></span><input type="range" id="lv-i" min="2" max="10" step="0.5" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -312,10 +310,10 @@
     <div class="sim" id="sim-ev">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>EV 계산기: 같은 시가총액, 다른 회사 값</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ev-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ev-cv" role="img" aria-label="EV 계산기: 같은 시가총액, 다른 회사 값"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>회사 B 차입금 <output id="ev-d-out"></output></span><input type="range" id="ev-d" min="0" max="20000" step="500" value="8000"></label>
-          <label class="ctrl"><span>회사 B 현금 <output id="ev-c-out"></output></span><input type="range" id="ev-c" min="0" max="8000" step="500" value="1000"></label>
+          <label class="ctrl" for="ev-d"><span>회사 B 차입금 <output id="ev-d-out"></output></span><input type="range" id="ev-d" min="0" max="20000" step="500" value="8000"></label>
+          <label class="ctrl" for="ev-c"><span>회사 B 현금 <output id="ev-c-out"></output></span><input type="range" id="ev-c" min="0" max="8000" step="500" value="1000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -324,7 +322,7 @@
         <div class="stat"><span class="k">EV/EBITDA A</span><span class="v" id="ev-o-ma">—</span></div>
         <div class="stat"><span class="k">EV/EBITDA B</span><span class="v" id="ev-o-mb">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 처음 상태에서 A는 3.5배, B는 8.5배다. 시가총액만 보면 똑같던 두 회사가 EV로는 두 배 넘게 차이 난다. ② B의 차입금을 0으로, 현금을 8,000억으로 하면 EV가 시가총액보다 훨씬 작아진다. 주식 값의 상당 부분이 금고 속 현금이다. ③ B의 차입금을 2조로 올리면 회사 값의 3분의 2 가까이가 빚이다. (가상 회사. 차입금은 이자 붙는 빚만, 현금은 바로 쓸 수 있는 현금성 자산만)</div>
+      <div class="sim-note">해볼 것: ① 처음 상태에서 A는 3.5배, B는 8.5배다. 시가총액만 보면 똑같던 두 회사가 EV로는 두 배 넘게 차이 난다. ② B의 차입금을 0으로, 현금을 8,000억으로 하면 EV가 시가총액보다 훨씬 작아진다. 주식 값의 상당 부분이 금고 속 현금이다. ③ B의 차입금을 2조로 올리면 회사 값의 3분의 2 넘게(약 69%)가 빚이다. (가상 회사. 차입금은 이자 붙는 빚만, 현금은 바로 쓸 수 있는 현금성 자산만)</div>
     </div>
 
     <p>현금이 많은 회사는 PER로 보면 실제보다 비싸 보이고, 빚이 많은 회사는 실제보다 싸 보인다. EV/EBITDA는 그 착시를 줄인다. 다섯 회사로 보면 한빛반도체 약 5.5배, 누리식품 5.5배, 모아플랫폼 약 26.6배다. 모아는 시가총액 18조원에 현금 1조 5,000억원, 차입금 8,000억원이라 EV(17조 3,000억원)가 시가총액보다 조금 작다. 은행에는 이 지표를 쓰지 않는다. 은행에게 부채(예금)는 빚이라기보다 원재료여서, 시가총액에 더하면 회사 값이 터무니없이 커진다.</p>
@@ -338,11 +336,11 @@
     <div class="sim" id="sim-dv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>배당수익률 = 배당성향 ÷ PER, 그리고 이익이 줄면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dv-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dv-cv" role="img" aria-label="배당수익률 = 배당성향 ÷ PER, 그리고 이익이 줄면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>배당성향 <output id="dv-pay-out"></output></span><input type="range" id="dv-pay" min="0" max="100" step="2.5" value="47.5"></label>
-          <label class="ctrl"><span>PER <output id="dv-per-out"></output></span><input type="range" id="dv-per" min="3" max="40" step="0.5" value="9.5"></label>
-          <label class="ctrl"><span>다음 해 이익 변화(배당은 그대로) <output id="dv-sh-out"></output></span><input type="range" id="dv-sh" min="-80" max="50" step="5" value="0"></label>
+          <label class="ctrl" for="dv-pay"><span>배당성향 <output id="dv-pay-out"></output></span><input type="range" id="dv-pay" min="0" max="100" step="2.5" value="47.5"></label>
+          <label class="ctrl" for="dv-per"><span>PER <output id="dv-per-out"></output></span><input type="range" id="dv-per" min="3" max="40" step="0.5" value="9.5"></label>
+          <label class="ctrl" for="dv-sh"><span>다음 해 이익 변화(배당은 그대로) <output id="dv-sh-out"></output></span><input type="range" id="dv-sh" min="-80" max="50" step="5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -364,7 +362,7 @@
     <div class="sim" id="sim-sb">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>업종별 정상 범위: 상자 그림</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sb-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sb-cv" role="img" aria-label="업종별 정상 범위: 상자 그림"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>지표</span>
             <div class="seg" id="sb-m"><button data-value="per" class="on">PER</button><button data-value="pbr">PBR</button><button data-value="roe">ROE</button><button data-value="dy">배당수익률</button></div>
@@ -392,9 +390,9 @@
     <div class="sim" id="sim-oo">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>일회성 이익이 만든 낮은 PER</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="oo-cv"></canvas></div>
+        <div class="sim-view"><canvas id="oo-cv" role="img" aria-label="일회성 이익이 만든 낮은 PER"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>올해 일회성 이익 <output id="oo-x-out"></output></span><input type="range" id="oo-x" min="0" max="2000" step="100" value="800"></label>
+          <label class="ctrl" for="oo-x"><span>올해 일회성 이익 <output id="oo-x-out"></output></span><input type="range" id="oo-x" min="0" max="2000" step="100" value="800"></label>
           <label class="check"><input type="checkbox" id="oo-adj"> 일회성 이익을 빼고 보기</label>
         </div>
       </div>
@@ -413,7 +411,7 @@
     <div class="sim" id="sim-cy">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>경기 순환 속 한빛반도체: PER이 낮을 때 사면?</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cy-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cy-cv" role="img" aria-label="경기 순환 속 한빛반도체: PER이 낮을 때 사면?"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>매매 표시</span>
             <div class="seg" id="cy-s"><button data-value="low" class="on">PER 낮을 때 사기</button><button data-value="high">PER 높을 때 사기</button></div>
@@ -445,10 +443,10 @@
     <div class="sim" id="sim-pg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>성장률이 정당화하는 PER과 PEG</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pg-cv"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="pg-cv" role="img" aria-label="성장률이 정당화하는 PER과 PEG"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>10년 뒤 PER <output id="pg-t-out"></output></span><input type="range" id="pg-t" min="8" max="20" step="1" value="12"></label>
-          <label class="ctrl"><span>요구수익률 <output id="pg-r-out"></output></span><input type="range" id="pg-r" min="7" max="12" step="0.5" value="9"></label>
+          <label class="ctrl" for="pg-t"><span>10년 뒤 PER <output id="pg-t-out"></output></span><input type="range" id="pg-t" min="8" max="20" step="1" value="12"></label>
+          <label class="ctrl" for="pg-r"><span>요구수익률 <output id="pg-r-out"></output></span><input type="range" id="pg-r" min="7" max="12" step="0.5" value="9"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -470,11 +468,11 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지표 스크리너: 조건에 걸린 종목의 속사정</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">세로선·가로선을 끈다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="지표 스크리너: 조건에 걸린 종목의 속사정"></canvas><span class="hint">세로선·가로선을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>PER 상한 <output id="sc-per-out"></output></span><input type="range" id="sc-per" min="3" max="60" step="1" value="8"></label>
-          <label class="ctrl"><span>ROE 하한 <output id="sc-roe-out"></output></span><input type="range" id="sc-roe" min="0" max="30" step="1" value="12"></label>
-          <label class="ctrl"><span>PBR 상한 <output id="sc-pbr-out"></output></span><input type="range" id="sc-pbr" min="0.3" max="6" step="0.1" value="2"></label>
+          <label class="ctrl" for="sc-per"><span>PER 상한 <output id="sc-per-out"></output></span><input type="range" id="sc-per" min="3" max="60" step="1" value="8"></label>
+          <label class="ctrl" for="sc-roe"><span>ROE 하한 <output id="sc-roe-out"></output></span><input type="range" id="sc-roe" min="0" max="30" step="1" value="12"></label>
+          <label class="ctrl" for="sc-pbr"><span>PBR 상한 <output id="sc-pbr-out"></output></span><input type="range" id="sc-pbr" min="0.3" max="6" step="0.1" value="2"></label>
           <label class="check"><input type="checkbox" id="sc-trap"> 숨은 사정 보기</label>
           <div class="btn-row"><button class="btn" id="sc-new">다른 종목들</button></div>
         </div>
@@ -493,7 +491,7 @@
     <div class="sim" id="sim-gs">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>어느 회사일까: 지표만 보고 성격 맞히기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gs-cv" role="img" aria-label="어느 회사일까: 지표만 보고 성격 맞히기"></canvas></div>
         <div class="sim-controls">
           <div class="gs-opts" id="gs-opts">
             <button class="btn" data-value="cyc">경기민감 제조업</button>
@@ -523,13 +521,13 @@
     <div class="sim" id="sim-ds">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>다섯 회사 지표 대시보드</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ds-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ds-cv" role="img" aria-label="다섯 회사 지표 대시보드"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>회사</span>
             <div class="seg" id="ds-co"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
           </div>
-          <label class="ctrl"><span>주가 변화 <output id="ds-p-out"></output></span><input type="range" id="ds-p" min="-50" max="100" step="5" value="0"></label>
-          <label class="ctrl"><span>이익 변화(영업·순이익) <output id="ds-e-out"></output></span><input type="range" id="ds-e" min="-100" max="200" step="10" value="0"></label>
+          <label class="ctrl" for="ds-p"><span>주가 변화 <output id="ds-p-out"></output></span><input type="range" id="ds-p" min="-50" max="100" step="5" value="0"></label>
+          <label class="ctrl" for="ds-e"><span>이익 변화(영업·순이익) <output id="ds-e-out"></output></span><input type="range" id="ds-e" min="-100" max="200" step="10" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">

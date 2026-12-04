@@ -20,7 +20,7 @@ const shotIdx = args.indexOf("--shots");
 const shots = shotIdx >= 0 ? path.resolve(args.splice(shotIdx, 2)[1]) : null;
 const filters = args;
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json" };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (p.endsWith("/")) p += "index.html";
@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
 });
 
 function pages() {
-  const list = ["index.html"];
+  const list = ["index.html", "404.html"];
   for (const book of JSON.parse(fs.readFileSync(path.join(ROOT, "book.json"), "utf8")).books.map((p) => path.dirname(p))) {
     list.push(`${book}/index.html`);
     for (const f of fs.readdirSync(path.join(ROOT, book, "chapters")).filter((f) => f.endsWith(".html")).sort()) list.push(`${book}/chapters/${f}`);
@@ -62,9 +62,14 @@ function pages() {
         document.querySelectorAll(".seg button").forEach((b) => b.click());
       }).catch((e) => errs.push("controls: " + e.message));
       await page.waitForTimeout(300);
-      const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, nan: [...document.querySelectorAll(".stat .v, output")].filter((e) => /NaN|Infinity|undefined/.test(e.textContent)).map((e) => e.id || e.textContent).slice(0, 5) }));
+      const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, nan: [...document.querySelectorAll(".stat .v, output")].filter((e) => /NaN|Infinity|undefined/.test(e.textContent)).map((e) => e.id || e.textContent).slice(0, 5),
+        // Controls a script builds need a name too (a wrapping <label> names its first <output>, not the slider).
+        unnamed: [...document.querySelectorAll("input:not([type=hidden]), select")].filter((e) => !e.labels?.length && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby") && !e.title).map((e) => e.id || e.type).slice(0, 5),
+        headed: document.querySelectorAll("h1 .gl-term, h2 .gl-term, h3 .gl-term, h4 .gl-term").length }));
       if (m.sw > m.iw + 1) errs.push(`horizontal overflow ${m.sw} > ${m.iw}`);
       if (m.nan.length) errs.push("NaN/Infinity in readouts: " + m.nan.join(", "));
+      if (m.unnamed.length) errs.push("controls without a name: " + m.unnamed.join(", "));
+      if (m.headed) errs.push(`${m.headed} glossary term(s) inside headings`);
       if (shots) await page.screenshot({ path: path.join(shots, rel.replace(/\//g, "__").replace(/\.html$/, "") + `.${name}.png`), fullPage: false });
       if (errs.length) { bad++; console.log(`FAIL ${rel} [${name}]\n  ` + [...new Set(errs)].slice(0, 8).join("\n  ")); }
       else console.log(`ok   ${rel} [${name}]`);

@@ -102,8 +102,6 @@
   .fq-weak li a { font-weight: 700; }
   .fq-weak li span { color: var(--text-dim); }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -206,11 +204,11 @@
       <div class="sim-body side">
         <div class="sim-view">
           <p class="ns-q" id="ns-q"></p>
-          <canvas id="ns-cv"></canvas>
+          <canvas id="ns-cv" role="img" aria-label="숫자 감각: 슬라이더로 답하기"></canvas>
           <p class="ns-exp" id="ns-exp"></p>
         </div>
         <div class="sim-controls">
-          <label class="ctrl"><span>내 답 <output id="ns-a-out"></output></span><input type="range" id="ns-a" min="0" max="100" step="1" value="50"></label>
+          <label class="ctrl" for="ns-a"><span>내 답 <output id="ns-a-out"></output></span><input type="range" id="ns-a" min="0" max="100" step="1" value="50"></label>
           <div class="btn-row"><button class="btn primary" id="ns-go">확인</button><button class="btn" id="ns-next">다음 문제</button></div>
         </div>
       </div>
@@ -241,7 +239,7 @@
     <div class="sim" id="sim-rd">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>부별·장별 정답률</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="부별·장별 정답률"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="rd-mode"><button data-value="radar" class="on">레이더(여섯 부)</button><button data-value="bars">막대(장별)</button></div>
           <div class="seg" id="rd-src"><button data-value="all" class="on">모든 활동</button><button data-value="quiz">종합 퀴즈만</button></div>

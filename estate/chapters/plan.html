@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -117,11 +115,11 @@
     <div class="sim" id="sim-fund">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>잔금일의 자금 폭포</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fund-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fund-cv" role="img" aria-label="잔금일의 자금 폭포"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 <output id="fund-p-out"></output></span><input type="range" id="fund-p" min="4.5" max="7.5" step="0.1" value="6"></label>
-          <label class="ctrl"><span>주택담보대출 <output id="fund-l-out"></output></span><input type="range" id="fund-l" min="1.5" max="4.5" step="0.01" value="3.44"></label>
-          <label class="ctrl"><span>비상금 목표(생활비 개월) <output id="fund-e-out"></output></span><input type="range" id="fund-e" min="0" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="fund-p"><span>집값 <output id="fund-p-out"></output></span><input type="range" id="fund-p" min="4.5" max="7.5" step="0.1" value="6"></label>
+          <label class="ctrl" for="fund-l"><span>주택담보대출 <output id="fund-l-out"></output></span><input type="range" id="fund-l" min="1.5" max="4.5" step="0.01" value="3.44"></label>
+          <label class="ctrl" for="fund-e"><span>비상금 목표(생활비 개월) <output id="fund-e-out"></output></span><input type="range" id="fund-e" min="0" max="12" step="1" value="6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -150,10 +148,10 @@
     <div class="sim" id="sim-aff">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>월 상환 한도에서 집값을 거꾸로</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="aff-cv"></canvas><span class="hint">오른쪽 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="aff-cv" role="img" aria-label="월 상환 한도에서 집값을 거꾸로"></canvas><span class="hint">오른쪽 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>대출 금리 <output id="aff-r-out"></output></span><input type="range" id="aff-r" min="3" max="7" step="0.1" value="4"></label>
-          <label class="ctrl"><span>비상금(생활비 개월) <output id="aff-e-out"></output></span><input type="range" id="aff-e" min="0" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="aff-r"><span>대출 금리 <output id="aff-r-out"></output></span><input type="range" id="aff-r" min="3" max="7" step="0.1" value="4"></label>
+          <label class="ctrl" for="aff-e"><span>비상금(생활비 개월) <output id="aff-e-out"></output></span><input type="range" id="aff-e" min="0" max="12" step="1" value="6"></label>
           <label class="check"><input type="checkbox" id="aff-s" checked> 금리 +2%p 스트레스 곡선 보기</label>
         </div>
       </div>
@@ -223,11 +221,11 @@
     <div class="sim" id="sim-time">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시점을 맞히려 할 때</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="time-cv"></canvas></div>
+        <div class="sim-view"><canvas id="time-cv" role="img" aria-label="시점을 맞히려 할 때"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값의 추세(연, 아무도 모른다) <output id="time-m-out"></output></span><input type="range" id="time-m" min="-4" max="5" step="0.5" value="1"></label>
-          <label class="ctrl"><span>변동성(연) <output id="time-s-out"></output></span><input type="range" id="time-s" min="2" max="15" step="1" value="6"></label>
-          <label class="ctrl"><span>기다리는 하락 폭 <output id="time-d-out"></output></span><input type="range" id="time-d" min="2" max="20" step="1" value="5"></label>
+          <label class="ctrl" for="time-m"><span>집값의 추세(연, 아무도 모른다) <output id="time-m-out"></output></span><input type="range" id="time-m" min="-4" max="5" step="0.5" value="1"></label>
+          <label class="ctrl" for="time-s"><span>변동성(연) <output id="time-s-out"></output></span><input type="range" id="time-s" min="2" max="15" step="1" value="6"></label>
+          <label class="ctrl" for="time-d"><span>기다리는 하락 폭 <output id="time-d-out"></output></span><input type="range" id="time-d" min="2" max="20" step="1" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -249,10 +247,10 @@
     <div class="sim" id="sim-close">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>잔금일 타임라인</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="close-cv"></canvas><span class="hint">잔금일 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="close-cv" role="img" aria-label="잔금일 타임라인"></canvas><span class="hint">잔금일 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>보증금 반환 지연 <output id="close-d-out"></output></span><input type="range" id="close-d" min="0" max="60" step="5" value="0"></label>
-          <label class="ctrl"><span>단기 자금 금리 <output id="close-r-out"></output></span><input type="range" id="close-r" min="4" max="10" step="0.5" value="6"></label>
+          <label class="ctrl" for="close-d"><span>보증금 반환 지연 <output id="close-d-out"></output></span><input type="range" id="close-d" min="0" max="60" step="5" value="0"></label>
+          <label class="ctrl" for="close-r"><span>단기 자금 금리 <output id="close-r-out"></output></span><input type="range" id="close-r" min="4" max="10" step="0.5" value="6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -315,10 +313,10 @@
     <div class="sim" id="sim-two">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>종전 주택을 언제 파는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="two-cv"></canvas><span class="hint">'팔기' 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="two-cv" role="img" aria-label="종전 주택을 언제 파는가"></canvas><span class="hint">'팔기' 손잡이를 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="two-reg"><button data-value="both" class="on">둘 다 조정대상지역</button><button data-value="other">하나라도 아님</button></div>
-          <label class="ctrl"><span>종전 주택 양도가 <output id="two-p-out"></output></span><input type="range" id="two-p" min="6" max="30" step="0.1" value="8"></label>
+          <label class="ctrl" for="two-p"><span>종전 주택 양도가 <output id="two-p-out"></output></span><input type="range" id="two-p" min="6" max="30" step="0.1" value="8"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -339,12 +337,12 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>계획 스트레스 시험</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="계획 스트레스 시험"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="st-type"><button data-value="var">변동금리</button><button data-value="cyc" class="on">주기형(5년)</button><button data-value="fix">고정금리</button></div>
-          <label class="ctrl"><span>금리 상승 <output id="st-r-out"></output></span><input type="range" id="st-r" min="0" max="4" step="0.25" value="2"></label>
-          <label class="ctrl"><span>소득 감소(가구 실수령) <output id="st-i-out"></output></span><input type="range" id="st-i" min="0" max="60" step="5" value="0"></label>
-          <label class="ctrl"><span>산 뒤 집값 변화 <output id="st-p-out"></output></span><input type="range" id="st-p" min="-40" max="10" step="5" value="0"></label>
+          <label class="ctrl" for="st-r"><span>금리 상승 <output id="st-r-out"></output></span><input type="range" id="st-r" min="0" max="4" step="0.25" value="2"></label>
+          <label class="ctrl" for="st-i"><span>소득 감소(가구 실수령) <output id="st-i-out"></output></span><input type="range" id="st-i" min="0" max="60" step="5" value="0"></label>
+          <label class="ctrl" for="st-p"><span>산 뒤 집값 변화 <output id="st-p-out"></output></span><input type="range" id="st-p" min="-40" max="10" step="5" value="0"></label>
           <label class="check"><input type="checkbox" id="st-l"> 잔금 대출이 20% 덜 나옴</label>
         </div>
       </div>
@@ -398,12 +396,12 @@
     <div class="sim" id="sim-two-path">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>(가) 2년 뒤 사기 vs (나) 지금 사기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tp-cv"></canvas><span class="hint">아래 손잡이를 끌어 해를 고른다</span></div>
+        <div class="sim-view"><canvas id="tp-cv" role="img" aria-label="(가) 2년 뒤 사기 vs (나) 지금 사기"></canvas><span class="hint">아래 손잡이를 끌어 해를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 상승률(연) <output id="tp-g-out"></output></span><input type="range" id="tp-g" min="-3" max="5" step="0.25" value="2"></label>
-          <label class="ctrl"><span>대출 금리(나: 2027년 고정) <output id="tp-r-out"></output></span><input type="range" id="tp-r" min="3" max="7" step="0.1" value="4"></label>
-          <label class="ctrl"><span>2029년 금리 변화(가) <output id="tp-dr-out"></output></span><input type="range" id="tp-dr" min="-1.5" max="2.5" step="0.25" value="0"></label>
-          <label class="ctrl"><span>청약 당첨 확률(2년 합계) <output id="tp-w-out"></output></span><input type="range" id="tp-w" min="0" max="50" step="1" value="10"></label>
+          <label class="ctrl" for="tp-g"><span>집값 상승률(연) <output id="tp-g-out"></output></span><input type="range" id="tp-g" min="-3" max="5" step="0.25" value="2"></label>
+          <label class="ctrl" for="tp-r"><span>대출 금리(나: 2027년 고정) <output id="tp-r-out"></output></span><input type="range" id="tp-r" min="3" max="7" step="0.1" value="4"></label>
+          <label class="ctrl" for="tp-dr"><span>2029년 금리 변화(가) <output id="tp-dr-out"></output></span><input type="range" id="tp-dr" min="-1.5" max="2.5" step="0.25" value="0"></label>
+          <label class="ctrl" for="tp-w"><span>청약 당첨 확률(2년 합계) <output id="tp-w-out"></output></span><input type="range" id="tp-w" min="0" max="50" step="1" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">

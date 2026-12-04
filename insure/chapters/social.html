@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -92,15 +90,15 @@
       <figcaption><b>그림 1. 월급 명세서에 이미 있는 보험.</b> 세전 400만원이면 4대 보험으로 매달 약 39만원이 빠진다. 국민연금·건강보험·장기요양보험은 회사가 같은 금액을 더 내고, 고용보험은 회사가 조금 더 내며, 산재보험은 회사가 전부 낸다. 요율은 2026년 기준(국민연금 9.5%의 절반, 건강보험 7.19%의 절반, 장기요양은 건강보험료의 13.14%)이며 해마다 바뀐다.</figcaption>
     </figure>
 
-    <p>사적 보험료와 비교하면 크기가 실감 난다. 지우네가 보험사에 내는 돈이 자동차보험을 빼고 월 21.8만원인데, 지우 혼자 4대 보험으로 그 두 배 가까이를 내고 있다. 회사 몫까지 합치면 지우를 위해 매달 80만원 가까운 돈이 사회보험으로 들어간다. 이 돈이 무엇을 사 주는지 모르고 사적 보험을 설계하면 같은 위험을 두 번 사거나, 반대로 사회보험이 막지 못하는 빈틈을 놓친다.</p>
+    <p>사적 보험료와 비교하면 크기가 실감 난다. 지우네가 보험사에 내는 돈이 자동차보험을 빼고 월 21.8만원인데, 지우 혼자 4대 보험으로 그 두 배 가까이를 내고 있다. 회사 몫까지 합치면 지우를 위해 매달 약 85만원이 사회보험으로 들어간다. 이 돈이 무엇을 사 주는지 모르고 사적 보험을 설계하면 같은 위험을 두 번 사거나, 반대로 사회보험이 막지 못하는 빈틈을 놓친다.</p>
     <p>아래에서 세전 월급을 바꿔 본다. 위쪽 막대는 내 몫과 회사 몫의 구성이고, 아래 곡선은 월급 대비 내 몫의 비율이다. 곡선 위 손잡이를 끌어도 된다.</p>
 
     <div class="sim" id="sim-ps">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>월급과 4대 보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ps-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ps-cv" role="img" aria-label="월급과 4대 보험료"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 월급 <output id="ps-g-out"></output></span><input type="range" id="ps-g" min="1500000" max="10000000" step="50000" value="4000000"></label>
+          <label class="ctrl" for="ps-g"><span>세전 월급 <output id="ps-g-out"></output></span><input type="range" id="ps-g" min="1500000" max="10000000" step="50000" value="4000000"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>국민연금</span><span><i style="background:var(--ok)"></i>건강보험</span><span><i style="background:var(--accent-2)"></i>장기요양</span><span><i style="background:var(--warn)"></i>고용보험</span><span><i style="background:var(--text-dim)"></i>산재(회사)</span></div>
@@ -170,9 +168,9 @@
     <div class="sim" id="sim-nv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>평생 건강보험료 vs 기대 급여</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nv-cv"></canvas><span class="hint">좌우로 끌어 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="nv-cv" role="img" aria-label="평생 건강보험료 vs 기대 급여"></canvas><span class="hint">좌우로 끌어 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>세전 월급(현역) <output id="nv-g-out"></output></span><input type="range" id="nv-g" min="1500000" max="10000000" step="50000" value="4000000"></label>
+          <label class="ctrl" for="nv-g"><span>세전 월급(현역) <output id="nv-g-out"></output></span><input type="range" id="nv-g" min="1500000" max="10000000" step="50000" value="4000000"></label>
           <label class="check"><input type="checkbox" id="nv-emp"> 회사가 내는 몫도 포함</label>
         </div>
       </div>
@@ -209,12 +207,12 @@
     <div class="sim" id="sim-np">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>장애연금·유족연금 어림 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="np-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="np-cv" role="img" aria-label="장애연금·유족연금 어림 계산기"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="np-kind"><button data-value="d1">장애 1급</button><button data-value="d2" class="on">장애 2급</button><button data-value="d3">장애 3급</button><button data-value="d4">장애 4급</button><button data-value="sv">유족</button></div>
-          <label class="ctrl"><span>본인 평균소득(B, 월) <output id="np-b-out"></output></span><input type="range" id="np-b" min="1000000" max="8000000" step="50000" value="4000000"></label>
-          <label class="ctrl"><span>가입연수 <output id="np-n-out"></output></span><input type="range" id="np-n" min="1" max="40" step="1" value="6"></label>
-          <label class="ctrl"><span>부양 자녀 수 <output id="np-k-out"></output></span><input type="range" id="np-k" min="0" max="3" step="1" value="0"></label>
+          <label class="ctrl" for="np-b"><span>본인 평균소득(B, 월) <output id="np-b-out"></output></span><input type="range" id="np-b" min="1000000" max="8000000" step="50000" value="4000000"></label>
+          <label class="ctrl" for="np-n"><span>가입연수 <output id="np-n-out"></output></span><input type="range" id="np-n" min="1" max="40" step="1" value="6"></label>
+          <label class="ctrl" for="np-k"><span>부양 자녀 수 <output id="np-k-out"></output></span><input type="range" id="np-k" min="0" max="3" step="1" value="0"></label>
           <label class="check"><input type="checkbox" id="np-sp" checked> 배우자 있음(장애연금의 부양가족연금)</label>
         </div>
       </div>
@@ -254,11 +252,11 @@
     <div class="sim" id="sim-sj">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>일을 쉬는 동안 들어오는 돈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sj-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sj-cv" role="img" aria-label="일을 쉬는 동안 들어오는 돈"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sj-cause"><button data-value="work" class="on">업무상 부상(산재)</button><button data-value="pilot">업무 외 질병 · 시범지역</button><button data-value="none">업무 외 질병</button></div>
-          <label class="ctrl"><span>세전 월급 <output id="sj-g-out"></output></span><input type="range" id="sj-g" min="2000000" max="8000000" step="100000" value="4000000"></label>
-          <label class="ctrl"><span>쉬는 기간 <output id="sj-m-out"></output></span><input type="range" id="sj-m" min="1" max="12" step="1" value="6"></label>
+          <label class="ctrl" for="sj-g"><span>세전 월급 <output id="sj-g-out"></output></span><input type="range" id="sj-g" min="2000000" max="8000000" step="100000" value="4000000"></label>
+          <label class="ctrl" for="sj-m"><span>쉬는 기간 <output id="sj-m-out"></output></span><input type="range" id="sj-m" min="1" max="12" step="1" value="6"></label>
           <div class="btn-row"><button class="btn" id="sj-re">처음부터</button></div>
         </div>
       </div>
@@ -269,7 +267,7 @@
         <div class="stat"><span class="k">소득대체율</span><span class="v" id="sj-o-r">—</span></div>
         <div class="stat"><span class="k">빈틈</span><span class="v" id="sj-o-g">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 업무상 부상, 월 400만원, 6개월이면 휴업급여가 한 달 약 276만원씩 들어온다(첫 달은 3일을 뺀다). 치료비도 산재가 낸다. ② "업무 외 질병 · 시범지역"을 누른다. 상병수당은 하루 약 5만원(최저임금의 60% 수준)이고 대기기간 뒤 최대 120일로 가정했다. 5개월째부터는 0이다. ③ "업무 외 질병"을 누른다. 막대가 모두 비어 있다. 같은 6개월인데 원인에 따라 받는 돈이 약 1,630만원에서 0원까지 갈린다. 사적 보험의 소득보장이 겨냥해야 할 곳이 바로 이 빈 막대다. (산재 휴업급여 = 평균임금의 70%, 최고·최저 보상 기준은 단순화. 상병수당은 시범사업 모형마다 대기기간·지급기간·금액이 달라 대기 7일·120일·하루 49,536원을 가정했다. 회사 유급병가는 넣지 않았다.)</div>
+      <div class="sim-note">해볼 것: ① 업무상 부상, 월 400만원, 6개월이면 휴업급여가 한 달 약 276만원씩 들어온다(첫 달은 3일을 뺀다). 치료비도 산재가 낸다. ② "업무 외 질병 · 시범지역"을 누른다. 상병수당은 하루 약 5만원(최저임금의 60% 수준)이고 대기기간 뒤 최대 120일로 가정했다. 5개월째 첫 주에 끝나 6개월째는 0이다. ③ "업무 외 질병"을 누른다. 막대가 모두 비어 있다. 같은 6개월인데 원인에 따라 받는 돈이 약 1,630만원에서 0원까지 갈린다. 사적 보험의 소득보장이 겨냥해야 할 곳이 바로 이 빈 막대다. (산재 휴업급여 = 평균임금의 70%, 최고·최저 보상 기준은 단순화. 상병수당은 시범사업 모형마다 대기기간·지급기간·금액이 달라 대기 7일·120일·하루 49,536원을 가정했다. 회사 유급병가는 넣지 않았다.)</div>
     </div>
 
     <p>같은 6개월이라도 원인이 무엇이냐에 따라 막대의 높이가 극단적으로 다르다. 업무상 부상이면 소득의 약 70%가 이어지고, 시범지역의 업무 외 질병이면 처음 몇 달 하루 5만원 남짓이 들어오며, 그 밖의 업무 외 질병이면 사회보험이 주는 소득은 0이다. 대부분의 큰 병(암, 뇌졸중, 심장병)은 업무 외 질병이다. 사적 보험의 진단비가 "소득 공백"을 겨냥해야 하는 이유가 여기 있다(<a href="fixed.html">9장</a>).</p>
@@ -284,10 +282,10 @@
     <div class="sim" id="sim-ub">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>실업급여: 60%라는 말과 상한</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ub-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ub-cv" role="img" aria-label="실업급여: 60%라는 말과 상한"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>퇴직 전 세전 월급 <output id="ub-g-out"></output></span><input type="range" id="ub-g" min="1500000" max="10000000" step="50000" value="4000000"></label>
-          <label class="ctrl"><span>고용보험 가입기간 <output id="ub-y-out"></output></span><input type="range" id="ub-y" min="0.5" max="15" step="0.5" value="6"></label>
+          <label class="ctrl" for="ub-g"><span>퇴직 전 세전 월급 <output id="ub-g-out"></output></span><input type="range" id="ub-g" min="1500000" max="10000000" step="50000" value="4000000"></label>
+          <label class="ctrl" for="ub-y"><span>고용보험 가입기간 <output id="ub-y-out"></output></span><input type="range" id="ub-y" min="0.5" max="15" step="0.5" value="6"></label>
           <label class="check"><input type="checkbox" id="ub-50"> 50세 이상(또는 장애인)</label>
         </div>
       </div>
@@ -298,7 +296,7 @@
         <div class="stat"><span class="k">월급 대비</span><span class="v" id="ub-o-r">—</span></div>
         <div class="stat"><span class="k">받는 기간 · 총액</span><span class="v" id="ub-o-t">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 월 400만원이면 60%는 하루 약 7.9만원이지만 상한에 걸려 약 6만 8천원, 월 약 204만원이다. 월급 대비 약 51%다. ② 월급을 1,000만원까지 올린다. 받는 돈은 그대로라 월급 대비 20%까지 떨어진다. 곡선이 평평하게 눌린 구간 전체가 상한이 만든 빈틈이다. ③ 월급을 150만원까지 내린다. 이번엔 하한 덕분에 월급과 거의 같은 금액을 받는다. 상한과 하한이 가까워 실업급여는 사실상 소득과 거의 무관한 정액에 가깝다. 가입기간을 0.5년과 15년으로 바꾸면 기간이 120일에서 240일(50세 이상 270일)까지 달라진다. (2026년 기준 약: 상한 1일 68,100원, 하한 66,048원(최저임금 10,320원 × 8시간 × 80%). 평균임금은 월급 × 12 ÷ 365로 단순화했다.)</div>
+      <div class="sim-note">해볼 것: ① 월 400만원이면 60%는 하루 약 7.9만원이지만 상한에 걸려 약 6만 8천원, 월 약 204만원이다. 월급 대비 약 51%다. ② 월급을 1,000만원까지 올린다. 받는 돈은 그대로라 월급 대비 20%까지 떨어진다. 곡선이 평평하게 눌린 구간 전체가 상한이 만든 빈틈이다. ③ 월급을 150만원까지 내린다. 이번엔 하한 덕분에 월급보다 많은 금액(월급 대비 약 132%)을 받는다. 상한과 하한이 가까워 실업급여는 사실상 소득과 거의 무관한 정액에 가깝다. 가입기간을 0.5년과 15년으로 바꾸면 기간이 120일에서 240일(50세 이상 270일)까지 달라진다. (2026년 기준 약: 상한 1일 68,100원, 하한 66,048원(최저임금 10,320원 × 8시간 × 80%). 평균임금은 월급 × 12 ÷ 365로 단순화했다.)</div>
     </div>
 
     <p>"실업급여는 월급의 60%"라는 말은 월급이 약 340만원 근처인 사람에게만 맞는다. 그보다 많이 벌던 사람은 상한에 걸려 60%에 한참 못 미치고, 적게 벌던 사람은 하한 덕분에 60%보다 많이 받는다. 결국 실업급여는 실직 기간에 생활의 바닥을 깔아 주는 정액에 가깝다. 소득이 높은 가구일수록 실직의 빈틈은 비상금이 막아야 한다. 실직은 보험으로 사기 어려운 위험이기도 하다. 본인이 시기를 어느 정도 고를 수 있어 역선택과 도덕적 해이가 심하기 때문이다(<a href="asymmetry.html">4장</a>). 그래서 실직 위험의 사적 대비는 보험보다 비상금이 맡는다(<a href="pooling.html">2장</a>).</p>
@@ -338,11 +336,11 @@
     <div class="sim" id="sim-lt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>장기요양 한 달 비용</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="lt-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lt-cv" role="img" aria-label="장기요양 한 달 비용"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="lt-g"><button data-value="1" class="on">1등급</button><button data-value="2">2등급</button><button data-value="3">3등급</button><button data-value="4">4등급</button><button data-value="5">5등급</button></div>
           <div class="seg" id="lt-use"><button data-value="home">재가(집)</button><button data-value="fac" class="on">시설(요양원)</button></div>
-          <label class="ctrl"><span>비급여(식비·간식·상급침실 등, 월) <output id="lt-x-out"></output></span><input type="range" id="lt-x" min="0" max="1500000" step="50000" value="500000"></label>
+          <label class="ctrl" for="lt-x"><span>비급여(식비·간식·상급침실 등, 월) <output id="lt-x-out"></output></span><input type="range" id="lt-x" min="0" max="1500000" step="50000" value="500000"></label>
           <label class="check"><input type="checkbox" id="lt-cut"> 본인부담 감경(40%) 대상</label>
         </div>
       </div>
@@ -367,10 +365,10 @@
     <div class="sim" id="sim-gp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위험별 필요와 사회보험, 그리고 빈틈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gp-cv" role="img" aria-label="위험별 필요와 사회보험, 그리고 빈틈"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연봉(세전) <output id="gp-s-out"></output></span><input type="range" id="gp-s" min="24000000" max="120000000" step="1000000" value="48000000"></label>
-          <label class="ctrl"><span>장애·사망 대비 기간 <output id="gp-y-out"></output></span><input type="range" id="gp-y" min="5" max="25" step="1" value="10"></label>
+          <label class="ctrl" for="gp-s"><span>연봉(세전) <output id="gp-s-out"></output></span><input type="range" id="gp-s" min="24000000" max="120000000" step="1000000" value="48000000"></label>
+          <label class="ctrl" for="gp-y"><span>장애·사망 대비 기간 <output id="gp-y-out"></output></span><input type="range" id="gp-y" min="5" max="25" step="1" value="10"></label>
           <label class="check"><input type="checkbox" id="gp-sj"> 업무상 사고·질병(산재 인정)</label>
           <label class="check"><input type="checkbox" id="gp-sick"> 상병수당 시범지역</label>
         </div>
@@ -416,7 +414,7 @@
     <div class="casefile">
       <div class="tag"><b>CASE 지우네</b><span>상담 노트 · 13장</span></div>
       <h4>보장 분석표의 첫 줄은 사회보험이다</h4>
-      <p>지우는 국민연금 고지서를 노후 연금으로만 알고 있었다. 도윤이 국민연금공단 조회 화면을 함께 열어 보며 단순화 모델로 계산하자 숫자가 나왔다. 지우는 가입 6년째지만 장애연금과 유족연금은 20년 가입한 것으로 쳐서 기본연금액이 월 약 76만원이다. 지우가 장애 2급이 되면 장애연금 월 약 61만원에 배우자 몫이 붙고, 지우가 사망하면 민서는 유족연금 월 약 33만원(배우자 몫 포함, 가입 10년 미만이라 40%)을 받는다. 민서 쪽으로 계산하면 민서가 사망할 때 지우가 받는 유족연금은 월 약 26만원이다. 지우는 "국민연금이 보험이었다"는 말을 두 번 했다.</p>
+      <p>지우는 국민연금 고지서를 노후 연금으로만 알고 있었다. 도윤이 국민연금공단 조회 화면을 함께 열어 보며 단순화 모델로 계산하자 숫자가 나왔다. 지우는 가입 6년째지만 장애연금과 유족연금은 20년 가입한 것으로 쳐서 기본연금액이 월 약 76만원이다. 지우가 장애 2급이 되면 장애연금 월 약 61만원에 배우자 몫이 붙고, 지우가 사망하면 민서는 유족연금 월 약 33만원(배우자 몫 포함, 가입 10년 미만이라 40%)을 받는다. 민서 쪽으로 계산하면 민서가 사망할 때 지우가 받는 유족연금은 월 약 26만원이다. <a href="life.html">10장</a>의 니즈 분석은 조회 전이라 이보다 조금 낮게(지우 약 30만원, 민서 약 20만원) 가정했으니, 공백 계산은 그만큼 보수적이다. 지우는 "국민연금이 보험이었다"는 말을 두 번 했다.</p>
       <p>큰 병의 바닥은 8장에서 확인한 본인부담상한(326만원)과 산정특례다. 다만 지우네가 사는 곳은 상병수당 시범지역이 아니고, 지우 회사에는 유급병가가 1년에 며칠뿐이다. 업무 외 질병으로 쉬면 소득은 사회보험에서 거의 나오지 않는다. 출퇴근길 사고라면 산재가 휴업급여로 월급의 70%(월 약 276만원)를 주지만, 도윤은 "설계는 산재가 아닌 경우를 기준으로 한다"고 못 박았다. 실직은 구직급여가 6개월 필요의 약 62%를 막고, 남는 약 754만원은 예금 3,000만원이 감당할 수 있는 크기다. 실직을 보험으로 사지 않는 이유다.</p>
       <p>정리하면 사적 보험이 메울 빈틈은 업무 밖의 장애와 사망, 그리고 큰 병의 소득 공백과 비급여로 좁혀졌다. 도윤의 시각에서 이 계산은 제안할 보장 금액을 줄이는 일이다. 유족연금 현재가치 약 9,300만원(25년 기준)만큼 필요 사망보장이 줄고, 수수료도 그만큼 준다. 도윤은 그 사실을 숨기지 않고 말했고, 지우는 오히려 다음 상담 날짜를 먼저 잡았다.</p>
       <div class="clue"><div><b>이 장에서 정한 것</b>사회보험 안전망: 상한제(326만원), 장애연금 월 약 61만원, 유족연금 월 약 33만원, 산재(업무상만), 상병수당 없음(시범지역 아님), 실직은 구직급여 + 비상금. 사적 보장은 업무 밖 사고·질병 기준.</div><div><b>아직 남은 문제</b>사회보험을 뺀 뒤에도 남는 사망·장애·소득 공백의 빈틈을 어떤 상품으로, 누구에게서, 얼마의 비용으로 메울 것인가.</div><div><b>다음 단계</b><a href="agent.html">14장</a>에서 도윤은 자기 입장과 판매채널의 차이를 먼저 꺼낸다.</div></div>

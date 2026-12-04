@@ -33,8 +33,6 @@
 <style>
   figure.diagram svg { max-width: 520px; margin: 0 auto; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -87,11 +85,11 @@
     <div class="sim" id="sim-tower">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 겹의 건물: 65세에 매달 들어오는 돈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tw-cv" role="img" aria-label="세 겹의 건물: 65세에 매달 들어오는 돈"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>은퇴 전 월 소득(오늘 돈) <output id="tw-b-out"></output></span><input type="range" id="tw-b" min="150" max="630" step="10" value="400"></label>
-          <label class="ctrl"><span>가입·근속 연수 <output id="tw-y-out"></output></span><input type="range" id="tw-y" min="10" max="40" step="1" value="33"></label>
-          <label class="ctrl"><span>개인연금 월 납입 <output id="tw-p-out"></output></span><input type="range" id="tw-p" min="0" max="75" step="5" value="30"></label>
+          <label class="ctrl" for="tw-b"><span>은퇴 전 월 소득(오늘 돈) <output id="tw-b-out"></output></span><input type="range" id="tw-b" min="150" max="630" step="10" value="400"></label>
+          <label class="ctrl" for="tw-y"><span>가입·근속 연수 <output id="tw-y-out"></output></span><input type="range" id="tw-y" min="10" max="40" step="1" value="33"></label>
+          <label class="ctrl" for="tw-p"><span>개인연금 월 납입 <output id="tw-p-out"></output></span><input type="range" id="tw-p" min="0" max="75" step="5" value="30"></label>
           <label class="check"><input type="checkbox" id="tw-h"> 4층 주택연금 얹기(예시 월 100만원)</label>
         </div>
       </div>
@@ -145,10 +143,10 @@
     <div class="sim" id="sim-payg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>부과식의 저울: 노인이 늘면 보험료율은?</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pg-cv" role="img" aria-label="부과식의 저울: 노인이 늘면 보험료율은?"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>부양비 (수급자 ÷ 가입자) <output id="pg-d-out"></output></span><input type="range" id="pg-d" min="0.1" max="1.2" step="0.05" value="0.3"></label>
-          <label class="ctrl"><span>평균 연금 ÷ 평균 소득 <output id="pg-r-out"></output></span><input type="range" id="pg-r" min="10" max="50" step="1" value="25"></label>
+          <label class="ctrl" for="pg-d"><span>부양비 (수급자 ÷ 가입자) <output id="pg-d-out"></output></span><input type="range" id="pg-d" min="0.1" max="1.2" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="pg-r"><span>평균 연금 ÷ 평균 소득 <output id="pg-r-out"></output></span><input type="range" id="pg-r" min="10" max="50" step="1" value="25"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -196,9 +194,9 @@
     <div class="sim" id="sim-nps">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>국민연금 계산기: 소득이 낮을수록 대체율이 높다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="np-cv"></canvas><span class="hint">점을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="np-cv" role="img" aria-label="국민연금 계산기: 소득이 낮을수록 대체율이 높다"></canvas><span class="hint">점을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가입 연수 n <output id="np-y-out"></output></span><input type="range" id="np-y" min="10" max="40" step="1" value="30"></label>
+          <label class="ctrl" for="np-y"><span>가입 연수 n <output id="np-y-out"></output></span><input type="range" id="np-y" min="10" max="40" step="1" value="30"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--accent)"></i>선택한 가입 연수</span><span><i style="background:var(--text-faint)"></i>40년 가입</span></div>
         </div>
       </div>
@@ -224,9 +222,9 @@
     <div class="sim" id="sim-infl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>물가 연동 연금과 고정 연금, 30년 뒤의 구매력</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="if-cv"></canvas><span class="hint">세로 선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="if-cv" role="img" aria-label="물가 연동 연금과 고정 연금, 30년 뒤의 구매력"></canvas><span class="hint">세로 선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>물가상승률(연) <output id="if-i-out"></output></span><input type="range" id="if-i" min="0" max="5" step="0.1" value="2.5"></label>
+          <label class="ctrl" for="if-i"><span>물가상승률(연) <output id="if-i-out"></output></span><input type="range" id="if-i" min="0" max="5" step="0.1" value="2.5"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--accent)"></i>물가 연동(국민연금)</span><span><i style="background:var(--bad)"></i>명목 고정</span></div>
         </div>
       </div>
@@ -248,10 +246,10 @@
     <div class="sim" id="sim-age">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>조기·연기 수령의 손익분기 나이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ag-cv"></canvas><span class="hint">아래 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ag-cv" role="img" aria-label="조기·연기 수령의 손익분기 나이"></canvas><span class="hint">아래 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기대수명 <output id="ag-l-out"></output></span><input type="range" id="ag-l" min="70" max="100" step="1" value="86"></label>
-          <label class="ctrl"><span>실질 할인율(연) <output id="ag-d-out"></output></span><input type="range" id="ag-d" min="0" max="4" step="0.5" value="0"></label>
+          <label class="ctrl" for="ag-l"><span>기대수명 <output id="ag-l-out"></output></span><input type="range" id="ag-l" min="70" max="100" step="1" value="86"></label>
+          <label class="ctrl" for="ag-d"><span>실질 할인율(연) <output id="ag-d-out"></output></span><input type="range" id="ag-d" min="0" max="4" step="0.5" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -324,10 +322,10 @@
     <div class="sim" id="sim-jump">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>이직할 때마다 퇴직금을 써 버리면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="jp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="jp-cv" role="img" aria-label="이직할 때마다 퇴직금을 써 버리면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>이직 주기 <output id="jp-c-out"></output></span><input type="range" id="jp-c" min="2" max="15" step="1" value="4"></label>
-          <label class="ctrl"><span>IRP 실질 운용수익률 <output id="jp-r-out"></output></span><input type="range" id="jp-r" min="0" max="5" step="0.5" value="2.5"></label>
+          <label class="ctrl" for="jp-c"><span>이직 주기 <output id="jp-c-out"></output></span><input type="range" id="jp-c" min="2" max="15" step="1" value="4"></label>
+          <label class="ctrl" for="jp-r"><span>IRP 실질 운용수익률 <output id="jp-r-out"></output></span><input type="range" id="jp-r" min="0" max="5" step="0.5" value="2.5"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--accent)"></i>IRP에 남긴 사람</span><span><i style="background:var(--bad)"></i>써 버린 사람</span></div>
         </div>
       </div>
@@ -349,11 +347,11 @@
     <div class="sim" id="sim-dbdc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>DB 대 DC: 임금상승률과 운용수익률의 줄다리기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dd-cv"></canvas><span class="hint">지도 위 점을 끈다</span></div>
+        <div class="sim-view"><canvas id="dd-cv" role="img" aria-label="DB 대 DC: 임금상승률과 운용수익률의 줄다리기"></canvas><span class="hint">지도 위 점을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>임금상승률(연) <output id="dd-g-out"></output></span><input type="range" id="dd-g" min="0" max="8" step="0.1" value="4"></label>
-          <label class="ctrl"><span>DC 운용수익률(연) <output id="dd-r-out"></output></span><input type="range" id="dd-r" min="0" max="8" step="0.1" value="3"></label>
-          <label class="ctrl"><span>근속 연수 <output id="dd-n-out"></output></span><input type="range" id="dd-n" min="5" max="35" step="1" value="30"></label>
+          <label class="ctrl" for="dd-g"><span>임금상승률(연) <output id="dd-g-out"></output></span><input type="range" id="dd-g" min="0" max="8" step="0.1" value="4"></label>
+          <label class="ctrl" for="dd-r"><span>DC 운용수익률(연) <output id="dd-r-out"></output></span><input type="range" id="dd-r" min="0" max="8" step="0.1" value="3"></label>
+          <label class="ctrl" for="dd-n"><span>근속 연수 <output id="dd-n-out"></output></span><input type="range" id="dd-n" min="5" max="35" step="1" value="30"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--accent-2)"></i>DB</span><span><i style="background:var(--accent)"></i>DC</span></div>
         </div>
       </div>
@@ -373,7 +371,7 @@
     <div class="sim" id="sim-dc30">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 적립금, 다른 수익률: 30년의 차이</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="dc-cv"></canvas><span class="hint">끝 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="같은 적립금, 다른 수익률: 30년의 차이"></canvas><span class="hint">끝 손잡이를 위아래로 끈다</span></div>
       </div>
       <div class="sim-controls">
         <div class="btn-row"><button class="btn primary" id="dc-go">30년 다시 재생</button><button class="btn" id="dc-re">3% 대 4%로</button></div>
@@ -397,11 +395,11 @@
     <div class="sim" id="sim-credit">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세액공제와 복리를 겹치면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cr-cv" role="img" aria-label="세액공제와 복리를 겹치면"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연 납입액 <output id="cr-p-out"></output></span><input type="range" id="cr-p" min="0" max="1800" step="50" value="900"></label>
-          <label class="ctrl"><span>총급여 <output id="cr-s-out"></output></span><input type="range" id="cr-s" min="2000" max="30000" step="100" value="3600"></label>
-          <label class="ctrl"><span>납입 기간 <output id="cr-n-out"></output></span><input type="range" id="cr-n" min="10" max="35" step="1" value="30"></label>
+          <label class="ctrl" for="cr-p"><span>연 납입액 <output id="cr-p-out"></output></span><input type="range" id="cr-p" min="0" max="1800" step="50" value="900"></label>
+          <label class="ctrl" for="cr-s"><span>총급여 <output id="cr-s-out"></output></span><input type="range" id="cr-s" min="2000" max="30000" step="100" value="3600"></label>
+          <label class="ctrl" for="cr-n"><span>납입 기간 <output id="cr-n-out"></output></span><input type="range" id="cr-n" min="10" max="35" step="1" value="30"></label>
           <label class="check"><input type="checkbox" id="cr-re" checked> 환급액을 다음 해에 다시 넣는다</label>
           <div class="legend" style="padding:0"><span><i style="background:var(--text-dim)"></i>원금</span><span><i style="background:var(--accent-2)"></i>환급 재투자</span><span><i style="background:var(--ok)"></i>운용 수익</span></div>
         </div>
@@ -462,11 +460,11 @@
     <div class="sim" id="sim-payout">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>몇 년에 나눠 받을까: 연금 수령 세금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="po-cv"></canvas></div>
+        <div class="sim-view"><canvas id="po-cv" role="img" aria-label="몇 년에 나눠 받을까: 연금 수령 세금"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연금 계좌 잔액 <output id="po-b-out"></output></span><input type="range" id="po-b" min="3000" max="300000" step="1000" value="10000"></label>
-          <label class="ctrl"><span>나눠 받는 기간 <output id="po-n-out"></output></span><input type="range" id="po-n" min="1" max="30" step="1" value="10"></label>
-          <label class="ctrl"><span>수령 시작 나이 <output id="po-a-out"></output></span><input type="range" id="po-a" min="55" max="70" step="1" value="55"></label>
+          <label class="ctrl" for="po-b"><span>연금 계좌 잔액 <output id="po-b-out"></output></span><input type="range" id="po-b" min="3000" max="300000" step="1000" value="10000"></label>
+          <label class="ctrl" for="po-n"><span>나눠 받는 기간 <output id="po-n-out"></output></span><input type="range" id="po-n" min="1" max="30" step="1" value="10"></label>
+          <label class="ctrl" for="po-a"><span>수령 시작 나이 <output id="po-a-out"></output></span><input type="range" id="po-a" min="55" max="70" step="1" value="55"></label>
           <div class="legend" style="padding:0"><span><i style="background:var(--ok)"></i>실수령</span><span><i style="background:var(--warn)"></i>연금소득세</span><span><i style="background:var(--bad)"></i>16.5% 과세</span></div>
         </div>
       </div>

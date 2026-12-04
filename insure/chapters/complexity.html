@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -76,7 +74,7 @@
     <div class="sim" id="sim-rd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>특약 조합의 폭발</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rd-cv"></canvas><span class="hint">카드를 눌러 금액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="rd-cv" role="img" aria-label="특약 조합의 폭발"></canvas><span class="hint">카드를 눌러 금액을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="rd-until"><button data-value="80">80세 만기</button><button data-value="90">90세</button><button data-value="100" class="on">100세</button></div>
           <div class="seg" id="rd-pay"><button data-value="10">10년납</button><button data-value="20" class="on">20년납</button><button data-value="30">30년납</button></div>
@@ -107,7 +105,7 @@
     <div class="sim" id="sim-bd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>어느 묶음이 더 싸게 산 것인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bd-cv"></canvas></div>
+        <div class="sim-view"><canvas id="bd-cv" role="img" aria-label="어느 묶음이 더 싸게 산 것인가"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="bd-q"><button data-value="0" class="on">문제 1</button><button data-value="1">문제 2</button><button data-value="2">문제 3</button></div>
           <div class="btn-row"><button class="btn" id="bd-a">A가 낫다</button><button class="btn" id="bd-b">B가 낫다</button><button class="btn" id="bd-s">비슷하다</button></div>
@@ -161,11 +159,11 @@
     <div class="sim" id="sim-df">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>정의가 넓으면 몇 배 더 받나</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="df-cv"></canvas></div>
+        <div class="sim-view"><canvas id="df-cv" role="img" aria-label="정의가 넓으면 몇 배 더 받나"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="df-sex"><button data-value="m" class="on">남성</button><button data-value="f">여성</button></div>
           <div class="seg" id="df-until"><button data-value="80">80세까지</button><button data-value="100" class="on">100세까지</button></div>
-          <label class="ctrl"><span>가입 나이 <output id="df-age-out"></output></span><input type="range" id="df-age" min="20" max="60" step="1" value="32"></label>
+          <label class="ctrl" for="df-age"><span>가입 나이 <output id="df-age-out"></output></span><input type="range" id="df-age" min="20" max="60" step="1" value="32"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -205,7 +203,7 @@
     <div class="sim" id="sim-cx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 "암 3,000만원", 두 계약이 주는 돈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cx-cv"></canvas><span class="hint">점을 끌어 진단 시점을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="cx-cv" role="img" aria-label="같은 &quot;암 3,000만원&quot;, 두 계약이 주는 돈"></canvas><span class="hint">점을 끌어 진단 시점을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="cx-type"><button data-value="gen" class="on">위암 등 일반암</button><button data-value="thy">갑상선암</button><button data-value="cis">제자리암</button><button data-value="bor">경계성종양</button><button data-value="skin">기타피부암</button><button data-value="col">대장점막내암</button></div>
         </div>
@@ -270,11 +268,11 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>선택지가 많을수록 나빠지는 선택</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">세로선을 끌어 상품 수를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="선택지가 많을수록 나빠지는 선택"></canvas><span class="hint">세로선을 끌어 상품 수를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시장의 상품 수 <output id="sc-n-out"></output></span><input type="range" id="sc-n" min="0" max="9" step="1" value="6"></label>
-          <label class="ctrl"><span>자세히 살펴볼 수 있는 상품 수 <output id="sc-k-out"></output></span><input type="range" id="sc-k" min="1" max="10" step="1" value="3"></label>
-          <label class="ctrl"><span>상품의 복잡도(겉과 속의 어긋남) <output id="sc-c-out"></output></span><input type="range" id="sc-c" min="0" max="2" step="0.1" value="1.2"></label>
+          <label class="ctrl" for="sc-n"><span>시장의 상품 수 <output id="sc-n-out"></output></span><input type="range" id="sc-n" min="0" max="9" step="1" value="6"></label>
+          <label class="ctrl" for="sc-k"><span>자세히 살펴볼 수 있는 상품 수 <output id="sc-k-out"></output></span><input type="range" id="sc-k" min="1" max="10" step="1" value="3"></label>
+          <label class="ctrl" for="sc-c"><span>상품의 복잡도(겉과 속의 어긋남) <output id="sc-c-out"></output></span><input type="range" id="sc-c" min="0" max="2" step="0.1" value="1.2"></label>
           <label class="check"><input type="checkbox" id="sc-std"> 표준화·비교공시(어긋남을 70% 줄인다)</label>
         </div>
       </div>
@@ -322,10 +320,10 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>표준 묶음 vs 맞춤 설계</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="표준 묶음 vs 맞춤 설계"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="tl-who"><button data-value="single">1인 가구</button><button data-value="couple" class="on">맞벌이 신혼</button><button data-value="kids">외벌이·자녀 둘</button></div>
-          <label class="ctrl"><span>월 보험료 예산(한 사람) <output id="tl-b-out"></output></span><input type="range" id="tl-b" min="30000" max="300000" step="10000" value="120000"></label>
+          <label class="ctrl" for="tl-b"><span>월 보험료 예산(한 사람) <output id="tl-b-out"></output></span><input type="range" id="tl-b" min="30000" max="300000" step="10000" value="120000"></label>
           <label class="check"><input type="checkbox" id="tl-com"> 맞춤 설계가 수수료 높은 보장 쪽으로 기운다</label>
         </div>
       </div>

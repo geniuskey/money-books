@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -60,9 +58,9 @@
     <div class="sim" id="sim-eq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>집값 막대를 대출과 내 돈으로 쪼개기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="eq-cv"></canvas><span class="hint">왼쪽 막대의 경계 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="eq-cv" role="img" aria-label="집값 막대를 대출과 내 돈으로 쪼개기"></canvas><span class="hint">왼쪽 막대의 경계 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 변화 <output id="eq-g-out"></output></span><input type="range" id="eq-g" min="-40" max="40" step="1" value="10"></label>
+          <label class="ctrl" for="eq-g"><span>집값 변화 <output id="eq-g-out"></output></span><input type="range" id="eq-g" min="-40" max="40" step="1" value="10"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -129,10 +127,10 @@
     <div class="sim" id="sim-gap">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갭투자의 2년: 이자는 없고 만기는 있다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="gap-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gap-cv" role="img" aria-label="갭투자의 2년: 이자는 없고 만기는 있다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>살 때 전세가율 <output id="gap-j-out"></output></span><input type="range" id="gap-j" min="40" max="95" step="1" value="66"></label>
-          <label class="ctrl"><span>2년 뒤 집값 변화 <output id="gap-g-out"></output></span><input type="range" id="gap-g" min="-30" max="30" step="1" value="-9"></label>
+          <label class="ctrl" for="gap-j"><span>살 때 전세가율 <output id="gap-j-out"></output></span><input type="range" id="gap-j" min="40" max="95" step="1" value="66"></label>
+          <label class="ctrl" for="gap-g"><span>2년 뒤 집값 변화 <output id="gap-g-out"></output></span><input type="range" id="gap-g" min="-30" max="30" step="1" value="-9"></label>
           <label class="check"><input type="checkbox" id="gap-f" checked> 전세 시세도 같은 비율로 움직인다</label>
         </div>
       </div>
@@ -144,7 +142,7 @@
       <div class="sim-note">해볼 것: ① 기본값(전세가율 66%, 집값 −9%)을 본다. 갭 2억 3,120만원에서 집값 6,120만원이 빠져 내 돈의 약 26%가 사라지고, 만기에 약 4,040만원을 현금으로 돌려줘야 한다. 실제 남궁현은 전세 시세가 더 많이 내려 5,000만원을 돌려줬다. ② 전세가율을 90%로 올린다. 배수가 10배가 되고, 집값이 10%만 내려도 갭이 전부 사라진다. ③ '전세 시세도 같은 비율로'를 끄고 집값을 내린다. 전세 시세가 버티면 만기 정산은 없지만 집값이 보증금 아래로 내려가는 순간 집을 팔아도 보증금을 다 돌려줄 수 없다. 이때 위험은 세입자에게 넘어간다. ④ 전세가율을 40%로 내린다. 배수가 약 1.67배로 떨어지고, 집값이 −9%면 갭 수익률은 약 −15%다. (2년 보유, 취득세·중개보수·보유세·내 돈의 기회비용과 계약갱신 시 5% 증액 상한은 넣지 않았다.)</div>
     </div>
 
-    <p>배수는 전세가율 하나로 정해진다. 보증금이 집값의 \(j\)이면 배수는 \(1/(1-j)\)다. 남궁현의 66%는 약 2.9배다. 2026년 서울 고가 지역은 사정이 다르다. KB부동산 기준 서울 아파트 전세가율은 2026년 1월 50% 아래로 내려왔고 송파·용산·서초는 40% 안팎이다. 서울 강남권에서 84㎡가 40억원대에 거래되는 집을 전세가율 40%로 끼고 사면 전세는 16억원, 갭은 24억원이고 배수는 40억 ÷ 24억 ≈ 1.67배다. 집값이 10% 오르면 갭에는 약 17%가 들어온다. 66%일 때의 약 29%, 90%일 때의 100%와 비교하면 지렛대가 거의 없다. 대신 처음부터 24억원의 내 돈이 필요하다. 고가 지역의 갭투자는 '적은 돈으로 크게'가 아니라 '큰 돈으로 조금 덜'에 가깝고, 서울 전역이 토지거래허가구역이라 실거주 의무 때문에 이런 매수 자체가 막혀 있기도 하다(<a href="policy.html">15장</a>).</p>
+    <p>배수는 전세가율 하나로 정해진다. 보증금이 집값의 \(j\)이면 배수는 \(1/(1-j)\)다. 남궁현의 66%는 약 2.9배다. 2026년 서울 고가 지역은 사정이 다르다. KB부동산 기준 서울 아파트 전세가율은 2026년 1월 50% 아래로 내려왔고 송파·용산·서초는 40% 안팎이다. 서울 강남권에서 84㎡가 40억원대에 거래되는 집을 전세가율 40%로 끼고 사면 전세는 16억원, 갭은 24억원이고 배수는 40억 ÷ 24억 ≈ 1.67배다. 집값이 10% 오르면 갭에는 약 17%가 들어온다. 66%일 때의 약 29%, 90%일 때의 100%와 비교하면 지렛대가 거의 없다. 대신 처음부터 24억원의 내 돈이 필요하다. 고가 지역의 갭투자는 '적은 돈으로 크게'가 아니라 '큰 돈으로 조금 덜'에 가깝고, 서울 전역이 토지거래허가구역이라 실거주 의무 때문에 이런 매수가 원칙적으로 막혀 있기도 하다(무주택자에게만 한시 유예 특례, <a href="policy.html">15장</a>).</p>
     <p>갭투자의 손익은 대출로 산 경우와 같은 식을 따른다. 집값 변화가 배수만큼 커져서 내 돈에 들어온다. 다른 점은 시간표다. 대출은 매달 조금씩 대가를 치르니 문제가 생겨도 천천히 드러난다. 보증금은 2년 동안 아무 일도 없다가 만기 한 날에 목돈을 요구한다. 그리고 그날은 하필 집값과 전세가가 함께 내린 날, 곧 집을 팔기도 어렵고 돈을 빌리기도 어려운 날인 경우가 많다. 보증금 레버리지의 위험은 '이자율'이 아니라 '만기의 타이밍'에 들어 있다.</p>
     <p>이 위험은 집주인만의 것이 아니다. 집주인이 차액을 메우지 못하면 세입자가 보증금을 제때 돌려받지 못한다. 집값이 보증금 아래로 내려간 <span class="term">깡통전세</span>에서는 세입자가 손실의 일부를 떠안는다. 갭투자자의 높은 배수는 사실 세입자의 돈으로 만들어진 것이고, 그 배수가 손실로 바뀔 때 세입자도 그 지렛대 끝에 서 있다. 세입자가 자기 보증금을 지키는 법은 <a href="contract.html">7장</a>에서 다뤘다.</p>
 
@@ -169,10 +167,10 @@
     <div class="sim" id="sim-asy">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빨간 선은 확실하고, 청록 띠는 넓다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="asy-cv"></canvas><span class="hint">아래 시간축 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="asy-cv" role="img" aria-label="빨간 선은 확실하고, 청록 띠는 넓다"></canvas><span class="hint">아래 시간축 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>대출 금리 <output id="asy-r-out"></output></span><input type="range" id="asy-r" min="2" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>집값 변동성(연) <output id="asy-s-out"></output></span><input type="range" id="asy-s" min="2" max="16" step="1" value="7"></label>
+          <label class="ctrl" for="asy-r"><span>대출 금리 <output id="asy-r-out"></output></span><input type="range" id="asy-r" min="2" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="asy-s"><span>집값 변동성(연) <output id="asy-s-out"></output></span><input type="range" id="asy-s" min="2" max="16" step="1" value="7"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -200,11 +198,11 @@
     <div class="sim" id="sim-mc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>3,000개의 미래에서 내 돈은</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="3,000개의 미래에서 내 돈은"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>집값 변동성(연) <output id="mc-s-out"></output></span><input type="range" id="mc-s" min="2" max="20" step="1" value="8"></label>
-          <label class="ctrl"><span>LTV(집값 중 대출) <output id="mc-l-out"></output></span><input type="range" id="mc-l" min="0" max="90" step="1" value="61"></label>
-          <label class="ctrl"><span>보유 기간 <output id="mc-y-out"></output></span><input type="range" id="mc-y" min="1" max="10" step="1" value="5"></label>
+          <label class="ctrl" for="mc-s"><span>집값 변동성(연) <output id="mc-s-out"></output></span><input type="range" id="mc-s" min="2" max="20" step="1" value="8"></label>
+          <label class="ctrl" for="mc-l"><span>LTV(집값 중 대출) <output id="mc-l-out"></output></span><input type="range" id="mc-l" min="0" max="90" step="1" value="61"></label>
+          <label class="ctrl" for="mc-y"><span>보유 기간 <output id="mc-y-out"></output></span><input type="range" id="mc-y" min="1" max="10" step="1" value="5"></label>
           <label class="check"><input type="checkbox" id="mc-rent" checked> 실거주: 아끼는 주거비를 넣는다</label>
         </div>
       </div>
@@ -233,11 +231,11 @@
     <div class="sim" id="sim-shock">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 가지 충격이 겹칠 때의 현금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="shock-cv"></canvas></div>
+        <div class="sim-view"><canvas id="shock-cv" role="img" aria-label="세 가지 충격이 겹칠 때의 현금"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>금리 상승 <output id="shock-r-out"></output></span><input type="range" id="shock-r" min="0" max="4" step="0.25" value="0"></label>
-          <label class="ctrl"><span>공실(한 해 중) <output id="shock-v-out"></output></span><input type="range" id="shock-v" min="0" max="6" step="1" value="0"></label>
-          <label class="ctrl"><span>집값·임대 시세 하락 <output id="shock-d-out"></output></span><input type="range" id="shock-d" min="0" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="shock-r"><span>금리 상승 <output id="shock-r-out"></output></span><input type="range" id="shock-r" min="0" max="4" step="0.25" value="0"></label>
+          <label class="ctrl" for="shock-v"><span>공실(한 해 중) <output id="shock-v-out"></output></span><input type="range" id="shock-v" min="0" max="6" step="1" value="0"></label>
+          <label class="ctrl" for="shock-d"><span>집값·임대 시세 하락 <output id="shock-d-out"></output></span><input type="range" id="shock-d" min="0" max="30" step="1" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -260,10 +258,10 @@
     <div class="sim" id="sim-liq">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빨리 팔까, 기다릴까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="liq-cv"></canvas><span class="hint">아래 시간축 손잡이를 끌어 매도 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="liq-cv" role="img" aria-label="빨리 팔까, 기다릴까"></canvas><span class="hint">아래 시간축 손잡이를 끌어 매도 시점을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="liq-mk"><button data-value="hot">활황</button><button data-value="normal" class="on">보통</button><button data-value="cold">침체</button></div>
-          <label class="ctrl"><span>매달 나가는 보유비용 <output id="liq-c-out"></output></span><input type="range" id="liq-c" min="50" max="400" step="10" value="160"></label>
+          <label class="ctrl" for="liq-c"><span>매달 나가는 보유비용 <output id="liq-c-out"></output></span><input type="range" id="liq-c" min="50" max="400" step="10" value="160"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -364,11 +362,11 @@
     <div class="sim" id="sim-auc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경매로 넘어가면 남는 것</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="auc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="auc-cv" role="img" aria-label="경매로 넘어가면 남는 것"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>낙찰가율(시세 대비) <output id="auc-a-out"></output></span><input type="range" id="auc-a" min="50" max="100" step="1" value="80"></label>
-          <label class="ctrl"><span>집값 하락 <output id="auc-d-out"></output></span><input type="range" id="auc-d" min="0" max="40" step="1" value="10"></label>
-          <label class="ctrl"><span>연체부터 배당까지 <output id="auc-m-out"></output></span><input type="range" id="auc-m" min="4" max="24" step="1" value="12"></label>
+          <label class="ctrl" for="auc-a"><span>낙찰가율(시세 대비) <output id="auc-a-out"></output></span><input type="range" id="auc-a" min="50" max="100" step="1" value="80"></label>
+          <label class="ctrl" for="auc-d"><span>집값 하락 <output id="auc-d-out"></output></span><input type="range" id="auc-d" min="0" max="40" step="1" value="10"></label>
+          <label class="ctrl" for="auc-m"><span>연체부터 배당까지 <output id="auc-m-out"></output></span><input type="range" id="auc-m" min="4" max="24" step="1" value="12"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -412,12 +410,12 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네 스트레스 테스트</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="하늘네 스트레스 테스트"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="st-loan"><button data-value="3.8" class="on">대출 3.8억</button><button data-value="4.05">4.05억</button><button data-value="4.3">4.3억</button></div>
-          <label class="ctrl"><span>대출 금리 <output id="st-r-out"></output></span><input type="range" id="st-r" min="3" max="8" step="0.25" value="4"></label>
-          <label class="ctrl"><span>소득 감소 <output id="st-i-out"></output></span><input type="range" id="st-i" min="0" max="60" step="5" value="0"></label>
-          <label class="ctrl"><span>집값 하락 <output id="st-d-out"></output></span><input type="range" id="st-d" min="0" max="40" step="1" value="0"></label>
+          <label class="ctrl" for="st-r"><span>대출 금리 <output id="st-r-out"></output></span><input type="range" id="st-r" min="3" max="8" step="0.25" value="4"></label>
+          <label class="ctrl" for="st-i"><span>소득 감소 <output id="st-i-out"></output></span><input type="range" id="st-i" min="0" max="60" step="5" value="0"></label>
+          <label class="ctrl" for="st-d"><span>집값 하락 <output id="st-d-out"></output></span><input type="range" id="st-d" min="0" max="40" step="1" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">

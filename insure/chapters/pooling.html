@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -127,7 +125,7 @@
     <div class="sim" id="sim-rk">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우네 위험 카드 분류하기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rk-cv"></canvas><span class="hint">카드를 끌어 칸에 놓는다</span></div>
+        <div class="sim-view"><canvas id="rk-cv" role="img" aria-label="지우네 위험 카드 분류하기"></canvas><span class="hint">카드를 끌어 칸에 놓는다</span></div>
         <div class="sim-controls">
           <div class="btn-row"><button class="btn" id="rk-reset">카드 되돌리기</button><button class="btn" id="rk-ans">도윤의 답 보기</button></div>
         </div>
@@ -152,10 +150,10 @@
     <div class="sim" id="sim-ll">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>대수의 법칙 마을</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ll-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ll-cv" role="img" aria-label="대수의 법칙 마을"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>함께 나누는 가구 수 <output id="ll-n-out"></output></span><input type="range" id="ll-n" min="0" max="5" step="1" value="0"></label>
-          <label class="ctrl"><span>사고 확률(1년) <output id="ll-p-out"></output></span><input type="range" id="ll-p" min="0.2" max="5" step="0.1" value="1"></label>
+          <label class="ctrl" for="ll-n"><span>함께 나누는 가구 수 <output id="ll-n-out"></output></span><input type="range" id="ll-n" min="0" max="5" step="1" value="0"></label>
+          <label class="ctrl" for="ll-p"><span>사고 확률(1년) <output id="ll-p-out"></output></span><input type="range" id="ll-p" min="0.2" max="5" step="0.1" value="1"></label>
           <div class="btn-row"><button class="btn" id="ll-pause">일시정지</button><button class="btn" id="ll-re">처음부터</button></div>
         </div>
       </div>
@@ -183,10 +181,10 @@
     <div class="sim" id="sim-co">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상관계수와 흔들림의 바닥</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="co-cv"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="co-cv" role="img" aria-label="상관계수와 흔들림의 바닥"></canvas><span class="hint">손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="co-pre"><button data-value="fire" class="on">화재</button><button data-value="storm">태풍·홍수</button><button data-value="pandemic">전염병</button></div>
-          <label class="ctrl"><span>상관계수 ρ <output id="co-r-out"></output></span><input type="range" id="co-r" min="0" max="0.2" step="0.001" value="0.001"></label>
+          <label class="ctrl" for="co-r"><span>상관계수 ρ <output id="co-r-out"></output></span><input type="range" id="co-r" min="0" max="0.2" step="0.001" value="0.001"></label>
           <div class="btn-row"><button class="btn" id="co-go">30년 다시 돌리기</button></div>
         </div>
       </div>
@@ -240,11 +238,11 @@
     <div class="sim" id="sim-ld">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보험료 한 장 뜯어보기: 보험사가 적자를 보는 해</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ld-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ld-cv" role="img" aria-label="보험료 한 장 뜯어보기: 보험사가 적자를 보는 해"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가입자 수 <output id="ld-n-out"></output></span><input type="range" id="ld-n" min="0" max="3" step="1" value="2"></label>
-          <label class="ctrl"><span>안전 마진(기대손실 대비) <output id="ld-m-out"></output></span><input type="range" id="ld-m" min="0" max="30" step="1" value="5"></label>
-          <label class="ctrl"><span>사업비율(보험료 대비) <output id="ld-e-out"></output></span><input type="range" id="ld-e" min="0" max="40" step="1" value="15"></label>
+          <label class="ctrl" for="ld-n"><span>가입자 수 <output id="ld-n-out"></output></span><input type="range" id="ld-n" min="0" max="3" step="1" value="2"></label>
+          <label class="ctrl" for="ld-m"><span>안전 마진(기대손실 대비) <output id="ld-m-out"></output></span><input type="range" id="ld-m" min="0" max="30" step="1" value="5"></label>
+          <label class="ctrl" for="ld-e"><span>사업비율(보험료 대비) <output id="ld-e-out"></output></span><input type="range" id="ld-e" min="0" max="40" step="1" value="15"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -274,11 +272,11 @@
     <div class="sim" id="sim-ut">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>효용 곡선과 낼 용의가 있는 최대 보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ut-cv"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="ut-cv" role="img" aria-label="효용 곡선과 낼 용의가 있는 최대 보험료"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지금 자산 W <output id="ut-w-out"></output></span><input type="range" id="ut-w" min="1000" max="50000" step="500" value="3000"></label>
-          <label class="ctrl"><span>사고 확률 p <output id="ut-p-out"></output></span><input type="range" id="ut-p" min="0.5" max="20" step="0.5" value="5"></label>
-          <label class="ctrl"><span>시장 보험의 부가율 <output id="ut-l-out"></output></span><input type="range" id="ut-l" min="0" max="150" step="5" value="30"></label>
+          <label class="ctrl" for="ut-w"><span>지금 자산 W <output id="ut-w-out"></output></span><input type="range" id="ut-w" min="1000" max="50000" step="500" value="3000"></label>
+          <label class="ctrl" for="ut-p"><span>사고 확률 p <output id="ut-p-out"></output></span><input type="range" id="ut-p" min="0.5" max="20" step="0.5" value="5"></label>
+          <label class="ctrl" for="ut-l"><span>시장 보험의 부가율 <output id="ut-l-out"></output></span><input type="range" id="ut-l" min="0" max="150" step="5" value="30"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -302,9 +300,9 @@
     <div class="sim" id="sim-rt">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>지우네 보유 한도 긋기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="rt-cv"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="rt-cv" role="img" aria-label="지우네 보유 한도 긋기"></canvas><span class="hint">세로선을 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>비상금 <output id="rt-f-out"></output></span><input type="range" id="rt-f" min="500" max="10000" step="100" value="3000"></label>
+          <label class="ctrl" for="rt-f"><span>비상금 <output id="rt-f-out"></output></span><input type="range" id="rt-f" min="500" max="10000" step="100" value="3000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -772,14 +770,16 @@
 
   /* ---------------------------------------------------------- 5. 효용 곡선 */
   (function () {
-    let Lf = 0.9, G = null;
+    let G = null;
     const redraw = () => cv && cv.redraw();
     const Wr = IB.range("ut-w", (v) => won(v * 1e4), redraw);
     const Pr = IB.range("ut-p", (v) => v + "%", redraw);
     const Ld = IB.range("ut-l", (v) => v + "%", redraw);
+    // 손실은 금액으로 기억한다: 자산을 바꿔도 손실 L은 그대로이고, 자산 범위(3~98.5%) 안으로만 맞춘다
+    let Labs = 0.9 * Wr() * 1e4;
     let cv = null;
     cv = IB.canvas("#ut-cv", (ctx, w, h) => {
-      const P = IB.palette(), W = Wr() * 1e4, p = Pr() / 100, L = Lf * W, lo = W * 0.012;
+      const P = IB.palette(), W = Wr() * 1e4, p = Pr() / 100, L = IB.clamp(Labs, 0.03 * W, 0.985 * W), Lf = L / W, lo = W * 0.012;
       const EU = (1 - p) * Math.log(W) + p * Math.log(W - L), CE = Math.exp(EU), pis = W - CE, Ew = W - p * L;
       const box = { x: 30, y: 26, w: w - 46, h: h - 26 - (w < 480 ? 140 : 126) };
       const curve = []; for (let i = 0; i <= 160; i++) { const x = lo + ((W * 1.04 - lo) * i) / 160; curve.push([x, Math.log(x)]); }
@@ -815,7 +815,7 @@
       IB.stat("ut-o-m", won(pis) + " <small>(×" + (pis / (p * L)).toFixed(2) + ")</small>");
       IB.stat("ut-o-v", prem <= pis ? tone("ok-t", "살 만하다") : tone("bad-t", "비싸다, 보유 쪽"));
     }, { aspect: 0.72, minHeight: 380, maxHeight: 480 });
-    IB.drag(cv.canvas, { move(x) { if (!G) return; const b = G.c.box, v = ((x - b.x) / b.w) * G.W * 1.04; Lf = IB.clamp((G.W - v) / G.W, 0.03, 0.985); cv.redraw(); } });
+    IB.drag(cv.canvas, { move(x) { if (!G) return; const b = G.c.box, v = ((x - b.x) / b.w) * G.W * 1.04; Labs = IB.clamp((G.W - v) / G.W, 0.03, 0.985) * G.W; cv.redraw(); } });
   })();
 
   /* ---------------------------------------------------------- 6. 보유 한도 */

@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -100,7 +98,7 @@
     <div class="sim" id="sim-reg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>등기부에서 위험 신호 찾기</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="reg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="reg-cv" role="img" aria-label="등기부에서 위험 신호 찾기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="reg-doc"><button data-value="now" class="on">지금 전셋집</button><button data-value="buy">매수 후보 매물</button><button data-value="villa">연습용 빌라</button></div>
           <div class="btn-row"><button class="btn" id="reg-show">답 모두 보기</button><button class="btn" id="reg-reset">지우기</button></div>
@@ -129,11 +127,11 @@
     <div class="sim" id="sim-wf">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>경매 대금은 누구에게 먼저 가는가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wf-cv"></canvas><span class="hint">낙찰가 선을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="wf-cv" role="img" aria-label="경매 대금은 누구에게 먼저 가는가"></canvas><span class="hint">낙찰가 선을 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>선순위 대출 원금 <output id="wf-p-out"></output></span><input type="range" id="wf-p" min="0" max="2.4" step="0.1" value="1"></label>
+          <label class="ctrl" for="wf-p"><span>선순위 대출 원금 <output id="wf-p-out"></output></span><input type="range" id="wf-p" min="0" max="2.4" step="0.1" value="1"></label>
           <div class="seg" id="wf-r"><button data-value="1.2" class="on">원금의 120%로 설정</button><button data-value="1.3">130%로 설정</button></div>
-          <label class="ctrl"><span>내 보증금 <output id="wf-d-out"></output></span><input type="range" id="wf-d" min="0.5" max="3" step="0.1" value="1.6"></label>
+          <label class="ctrl" for="wf-d"><span>내 보증금 <output id="wf-d-out"></output></span><input type="range" id="wf-d" min="0.5" max="3" step="0.1" value="1.6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -141,7 +139,7 @@
         <div class="stat"><span class="k">(최고액 + 보증금) ÷ 시세</span><span class="v" id="wf-o-r">—</span></div>
         <div class="stat"><span class="k">돌려받는 보증금</span><span class="v" id="wf-o-b">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(원금 1억, 120% 설정 → 최고액 1억 2,000만원, 보증금 1억 6,000만원)에서 낙찰가율 80%면 보증금 중 약 4,300만원을 잃는다. 시세 대비 빚과 보증금의 합이 93%다. ② 낙찰가 선을 위로 끌어 손실이 0이 되는 지점을 찾는다. (최고액 + 보증금)보다 조금 더 높아야 한다. ③ 원금을 0으로 내린다. 선순위가 없으면 같은 낙찰가에서 보증금을 거의 다 받는다. ④ 낙찰가 선을 끝까지 내린다. 선순위 몫이 먼저 채워지고 보증금은 통째로 사라진다. (보수적으로 채권최고액 전부를 선순위 빚으로 보았고 경매 비용은 낙찰가의 1%로 두었다. 소액임차인 최우선변제와 세금은 넣지 않았다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(원금 1억, 120% 설정 → 최고액 1억 2,000만원, 보증금 1억 6,000만원)에서 낙찰가율 80%면 보증금 중 약 4,300만원을 잃는다. 시세 대비 빚과 보증금의 합이 93%다. ② 낙찰가 선을 위로 끌어 손실이 0이 되는 지점을 찾는다. (최고액 + 보증금)보다 조금 더 높아야 한다. ③ 원금을 0으로 내린다. 선순위가 없으면 같은 낙찰가에서 보증금을 거의 다 받는다. ④ 낙찰가 선을 끝까지 내린다. 선순위 몫이 먼저 채워지고 보증금은 통째로 사라진다. (보수적으로 채권최고액 전부를 선순위 빚으로 보았고 경매 비용은 시세의 1%로 두었다. 소액임차인 최우선변제와 세금은 넣지 않았다.)</div>
     </div>
 
     <p>그래프에서 본 것은 순서의 힘이다. 같은 낙찰가라도 내 앞에 선 빚이 크면 내 몫이 먼저 깎인다. 그래서 세입자가 계산할 숫자는 전세가율 하나가 아니라 <b>(선순위 채권최고액 + 내 보증금) ÷ 시세</b>다. 이 비율이 높을수록 집값이 조금만 내려도, 또는 경매에서 시세보다 싸게 팔리기만 해도 보증금이 깎인다. 경매에서 집은 대개 시세보다 낮은 값에 팔리고, 빌라처럼 거래가 적은 집은 그 차이가 더 크다. 이 비율이 어느 선을 넘으면 위험한지는 집의 종류와 시장에 따라 다르지만, 뒤에서 볼 보증기관의 기준(90%)이 하나의 참고선이 된다.</p>
@@ -181,7 +179,7 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>순위 타임라인: 같은 날이면 누가 먼저인가</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="tl-cv"></canvas><span class="hint">세 표식을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="순위 타임라인: 같은 날이면 누가 먼저인가"></canvas><span class="hint">세 표식을 좌우로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">대항력이 생기는 때</span><span class="v" id="tl-o-a">—</span></div>
@@ -213,10 +211,10 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>최우선변제의 절벽</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">아래 손잡이로 보증금을 정한다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="최우선변제의 절벽"></canvas><span class="hint">아래 손잡이로 보증금을 정한다</span></div>
         <div class="sim-controls">
           <div class="seg" id="st-reg"><button data-value="seoul" class="on">서울</button><button data-value="metro">과밀억제권역 등</button><button data-value="city">광역시 등</button><button data-value="other">그 밖</button></div>
-          <label class="ctrl"><span>경매 배당 금액 <output id="st-s-out"></output></span><input type="range" id="st-s" min="0.4" max="3" step="0.1" value="2"></label>
+          <label class="ctrl" for="st-s"><span>경매 배당 금액 <output id="st-s-out"></output></span><input type="range" id="st-s" min="0.4" max="3" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -244,13 +242,13 @@
     <div class="sim" id="sim-hug">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>보증 가입 요건 점검기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hug-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hug-cv" role="img" aria-label="보증 가입 요건 점검기"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="hug-type"><button data-value="apt" class="on">아파트(시세)</button><button data-value="villa">빌라(공시가격)</button></div>
           <div class="seg" id="hug-reg"><button data-value="metro" class="on">수도권</button><button data-value="other">그 밖</button></div>
-          <label class="ctrl"><span id="hug-v-lbl">시세 <output id="hug-v-out"></output></span><input type="range" id="hug-v" min="1" max="20" step="0.1" value="6.2"></label>
-          <label class="ctrl"><span>선순위 채권(최고액) <output id="hug-s-out"></output></span><input type="range" id="hug-s" min="0" max="5" step="0.1" value="0"></label>
-          <label class="ctrl"><span>보증금 <output id="hug-d-out"></output></span><input type="range" id="hug-d" min="0.5" max="10" step="0.1" value="4.2"></label>
+          <label class="ctrl" for="hug-v"><span id="hug-v-lbl">시세 <output id="hug-v-out"></output></span><input type="range" id="hug-v" min="1" max="20" step="0.1" value="6.2"></label>
+          <label class="ctrl" for="hug-s"><span>선순위 채권(최고액) <output id="hug-s-out"></output></span><input type="range" id="hug-s" min="0" max="5" step="0.1" value="0"></label>
+          <label class="ctrl" for="hug-d"><span>보증금 <output id="hug-d-out"></output></span><input type="range" id="hug-d" min="0.5" max="10" step="0.1" value="4.2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -370,10 +368,10 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>하늘네 보증금 종합 점검</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">곡선 위 손잡이를 끌어 집값 하락을 정한다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="하늘네 보증금 종합 점검"></canvas><span class="hint">곡선 위 손잡이를 끌어 집값 하락을 정한다</span></div>
         <div class="sim-controls">
           <div class="seg" id="case-opt"><button data-value="now" class="on">지금 4억</button><button data-value="renew">갱신 4.2억</button><button data-value="half">반전세 2억</button></div>
-          <label class="ctrl"><span>경매 낙찰가율 <output id="case-a-out"></output></span><input type="range" id="case-a" min="60" max="100" step="1" value="80"></label>
+          <label class="ctrl" for="case-a"><span>경매 낙찰가율 <output id="case-a-out"></output></span><input type="range" id="case-a" min="60" max="100" step="1" value="80"></label>
           <label class="check"><input type="checkbox" id="case-m"> 갱신 계약 뒤 집주인이 근저당(최고액 1억 2,000만원) 설정</label>
         </div>
       </div>

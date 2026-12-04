@@ -61,8 +61,6 @@
   .exp-list b { display: block; }
   .exp-list span { color: var(--text-dim); font-size: 15px; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -144,23 +142,23 @@
         </div>
       </div>
       <div class="lab-grid">
-        <div class="sim-view"><canvas id="fam-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fam-cv" role="img" aria-label="우리 가족 입력"></canvas></div>
         <div class="sim-controls">
           <div class="lab-sub">본인</div>
-          <label class="ctrl"><span>나이 <output id="fam-a1-out"></output></span><input type="range" id="fam-a1" min="20" max="75" step="1" value="32"></label>
-          <label class="ctrl"><span>월 실수령 <output id="fam-n1-out"></output></span><input type="range" id="fam-n1" min="0" max="1000" step="10" value="330"></label>
+          <label class="ctrl" for="fam-a1"><span>나이 <output id="fam-a1-out"></output></span><input type="range" id="fam-a1" min="20" max="75" step="1" value="32"></label>
+          <label class="ctrl" for="fam-n1"><span>월 실수령 <output id="fam-n1-out"></output></span><input type="range" id="fam-n1" min="0" max="1000" step="10" value="330"></label>
           <div class="lab-row"><span class="cap">성별</span><div class="seg" id="fam-s1"><button data-value="m" class="on">남</button><button data-value="f">여</button></div></div>
           <div class="lab-sub">배우자</div>
           <label class="check"><input type="checkbox" id="fam-sp" checked> 배우자가 있다</label>
-          <label class="ctrl"><span>나이 <output id="fam-a2-out"></output></span><input type="range" id="fam-a2" min="20" max="75" step="1" value="31"></label>
-          <label class="ctrl"><span>월 실수령 <output id="fam-n2-out"></output></span><input type="range" id="fam-n2" min="0" max="1000" step="10" value="260"></label>
+          <label class="ctrl" for="fam-a2"><span>나이 <output id="fam-a2-out"></output></span><input type="range" id="fam-a2" min="20" max="75" step="1" value="31"></label>
+          <label class="ctrl" for="fam-n2"><span>월 실수령 <output id="fam-n2-out"></output></span><input type="range" id="fam-n2" min="0" max="1000" step="10" value="260"></label>
           <div class="lab-row"><span class="cap">성별</span><div class="seg" id="fam-s2"><button data-value="m">남</button><button data-value="f" class="on">여</button></div></div>
           <div class="lab-sub">자녀와 살림</div>
-          <label class="ctrl"><span>자녀 수 <output id="fam-k-out"></output></span><input type="range" id="fam-k" min="0" max="3" step="1" value="0"></label>
-          <label class="ctrl"><span>막내 나이 <output id="fam-ky-out"></output></span><input type="range" id="fam-ky" min="0" max="20" step="1" value="0"></label>
-          <label class="ctrl"><span>월 생활비 <output id="fam-c-out"></output></span><input type="range" id="fam-c" min="50" max="1000" step="10" value="360"></label>
-          <label class="ctrl"><span>갚을 빚 <output id="fam-d-out"></output></span><input type="range" id="fam-d" min="0" max="100000" step="500" value="20000"></label>
-          <label class="ctrl"><span>바로 쓸 수 있는 예금 <output id="fam-as-out"></output></span><input type="range" id="fam-as" min="0" max="50000" step="100" value="3000"></label>
+          <label class="ctrl" for="fam-k"><span>자녀 수 <output id="fam-k-out"></output></span><input type="range" id="fam-k" min="0" max="3" step="1" value="0"></label>
+          <label class="ctrl" for="fam-ky"><span>막내 나이 <output id="fam-ky-out"></output></span><input type="range" id="fam-ky" min="0" max="20" step="1" value="0"></label>
+          <label class="ctrl" for="fam-c"><span>월 생활비 <output id="fam-c-out"></output></span><input type="range" id="fam-c" min="50" max="1000" step="10" value="360"></label>
+          <label class="ctrl" for="fam-d"><span>갚을 빚 <output id="fam-d-out"></output></span><input type="range" id="fam-d" min="0" max="100000" step="500" value="20000"></label>
+          <label class="ctrl" for="fam-as"><span>바로 쓸 수 있는 예금 <output id="fam-as-out"></output></span><input type="range" id="fam-as" min="0" max="50000" step="100" value="3000"></label>
         </div>
       </div>
       <div class="sim-readout lab-read">
@@ -194,19 +192,19 @@
         <div class="seg" id="gap-liab"><button data-value="0">0개</button><button data-value="1">1개</button><button data-value="2" class="on">2개</button></div>
       </div>
       <div class="lab-grid">
-        <div class="sim-view"><canvas id="gap-cv"></canvas></div>
+        <div class="sim-view"><canvas id="gap-cv" role="img" aria-label="필요 보장 vs 지금 보장"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>사망 보장 <output id="gap-de-out"></output></span><input type="range" id="gap-de" min="0" max="50000" step="1000" value="10000"></label>
-          <label class="ctrl"><span>암 진단비 <output id="gap-ca-out"></output></span><input type="range" id="gap-ca" min="0" max="15000" step="500" value="3000"></label>
-          <label class="ctrl"><span>뇌 진단비 <output id="gap-ce-out"></output></span><input type="range" id="gap-ce" min="0" max="10000" step="500" value="1000"></label>
+          <label class="ctrl" for="gap-de"><span>사망 보장 <output id="gap-de-out"></output></span><input type="range" id="gap-de" min="0" max="50000" step="1000" value="10000"></label>
+          <label class="ctrl" for="gap-ca"><span>암 진단비 <output id="gap-ca-out"></output></span><input type="range" id="gap-ca" min="0" max="15000" step="500" value="3000"></label>
+          <label class="ctrl" for="gap-ce"><span>뇌 진단비 <output id="gap-ce-out"></output></span><input type="range" id="gap-ce" min="0" max="10000" step="500" value="1000"></label>
           <div class="lab-row"><span class="cap">뇌 범위</span><div class="seg" id="gap-cs"><button data-value="hem" class="on">뇌출혈만</button><button data-value="cere">뇌혈관질환</button></div></div>
-          <label class="ctrl"><span>심장 진단비 <output id="gap-he-out"></output></span><input type="range" id="gap-he" min="0" max="10000" step="500" value="1000"></label>
+          <label class="ctrl" for="gap-he"><span>심장 진단비 <output id="gap-he-out"></output></span><input type="range" id="gap-he" min="0" max="10000" step="500" value="1000"></label>
           <div class="lab-row"><span class="cap">심장 범위</span><div class="seg" id="gap-hs"><button data-value="ami" class="on">급성심근경색만</button><button data-value="isch">허혈성심장질환</button></div></div>
           <div class="lab-row"><span class="cap">실손</span><div class="seg" id="gap-si"><button data-value="0">없음</button><button data-value="1">1세대</button><button data-value="2" class="on">2세대</button><button data-value="3">3세대</button><button data-value="4">4세대</button></div></div>
           <label class="check"><input type="checkbox" id="gap-dr" checked> 운전한다</label>
           <label class="check"><input type="checkbox" id="gap-dv" checked> 운전자보험이 있다</label>
-          <label class="ctrl"><span>지금 월 보험료(실손·자동차 제외) <output id="gap-pr-out"></output></span><input type="range" id="gap-pr" min="0" max="100" step="1" value="18"></label>
-          <label class="ctrl"><span>그 보험료를 더 낼 기간 <output id="gap-pl-out"></output></span><input type="range" id="gap-pl" min="0" max="40" step="1" value="20"></label>
+          <label class="ctrl" for="gap-pr"><span>지금 월 보험료(실손·자동차 제외) <output id="gap-pr-out"></output></span><input type="range" id="gap-pr" min="0" max="100" step="1" value="18"></label>
+          <label class="ctrl" for="gap-pl"><span>그 보험료를 더 낼 기간 <output id="gap-pl-out"></output></span><input type="range" id="gap-pl" min="0" max="40" step="1" value="20"></label>
         </div>
       </div>
       <div class="sim-readout lab-read">
@@ -245,12 +243,12 @@
         <div class="seg" id="lf-view"><button data-value="month" class="on">월 보험료</button><button data-value="cum">누적 총액</button></div>
       </div>
       <div class="lab-grid">
-        <div class="sim-view"><canvas id="lf-cv"></canvas></div>
+        <div class="sim-view"><canvas id="lf-cv" role="img" aria-label="평생 보험료: 갱신과 비갱신, 누적 총액"></canvas></div>
         <div class="sim-controls">
           <div class="lab-row"><span class="cap">진단비 보강</span><div class="seg" id="lf-type"><button data-value="renew" class="on">갱신형(20년)</button><button data-value="level">비갱신형(20년납)</button></div></div>
           <div class="lab-row"><span class="cap">실손</span><div class="seg" id="lf-si"><button data-value="keep" class="on">지금 세대 유지</button><button data-value="to4">4세대 전환</button></div></div>
           <div class="lab-row"><span class="cap">어느 나이까지</span><div class="seg" id="lf-until"><button data-value="65">65세</button><button data-value="80" class="on">80세</button><button data-value="100">100세</button></div></div>
-          <label class="ctrl"><span>실손 추가 인상(연) <output id="lf-tr-out"></output></span><input type="range" id="lf-tr" min="0" max="8" step="0.5" value="0"></label>
+          <label class="ctrl" for="lf-tr"><span>실손 추가 인상(연) <output id="lf-tr-out"></output></span><input type="range" id="lf-tr" min="0" max="8" step="0.5" value="0"></label>
         </div>
       </div>
       <div class="legend" id="lf-leg"></div>
@@ -312,7 +310,7 @@
         <div class="seg" id="mc-view"><button data-value="worst" class="on">가장 힘든 한 해</button><button data-value="sum">기간 합계</button></div>
       </div>
       <div class="lab-grid">
-        <div class="sim-view"><canvas id="mc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="mc-cv" role="img" aria-label="1,000번의 인생: 보험 없음 vs 보장"></canvas></div>
         <div class="sim-controls">
           <div class="lab-row"><span class="cap">기간</span><div class="seg" id="mc-h"><button data-value="10">10년</button><button data-value="20">20년</button><button data-value="30" class="on">30년</button></div></div>
           <div class="lab-row"><span class="cap">인생 수</span><div class="seg" id="mc-n"><button data-value="200">200번</button><button data-value="1000" class="on">1,000번</button></div></div>

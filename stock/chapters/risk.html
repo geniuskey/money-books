@@ -43,8 +43,6 @@
   .rk-time { font-family: var(--mono); font-size: 13px; color: var(--text); }
   figure.diagram svg { max-width: 520px; margin: 0 auto; }
 </style>
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="stock"></script>
 </head>
@@ -76,9 +74,9 @@
     <div class="sim" id="sim-same">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>같은 변동성, 다른 고통: 나쁜 날의 순서</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sa-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sa-cv" role="img" aria-label="같은 변동성, 다른 고통: 나쁜 날의 순서"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>나쁜 날이 몰린 정도 <output id="sa-k-out"></output></span><input type="range" id="sa-k" min="0" max="1" step="0.05" value="0"></label>
+          <label class="ctrl" for="sa-k"><span>나쁜 날이 몰린 정도 <output id="sa-k-out"></output></span><input type="range" id="sa-k" min="0" max="1" step="0.05" value="0"></label>
           <div class="btn-row"><button class="btn" id="sa-re">다른 2년 뽑기</button></div>
           <p class="sim-note" style="margin:0;padding:0;border:0">점선은 몰림 0%일 때의 경로다. 수익률 504개는 하나도 바뀌지 않고 순서만 바뀐다.</p>
         </div>
@@ -134,7 +132,7 @@
     <div class="sim" id="sim-dd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>수중 그래프: 고점, 저점, 회복</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dd-cv"></canvas><span class="hint">끌어서 날짜를 고른다</span></div>
+        <div class="sim-view"><canvas id="dd-cv" role="img" aria-label="수중 그래프: 고점, 저점, 회복"></canvas><span class="hint">끌어서 날짜를 고른다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="dd-s"><button data-value="index" class="on">지수</button><button data-value="hanbit">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
@@ -158,7 +156,7 @@
     <div class="sim" id="sim-race">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>세 가지 자로 줄 세우기: 10년 재생</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="rc-cv" role="img" aria-label="세 가지 자로 줄 세우기: 10년 재생"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>줄 세우는 기준</span>
             <div class="seg" id="rc-by"><button data-value="vol" class="on">변동성</button><button data-value="mdd">최대 낙폭</button><button data-value="uw">수중 기간</button></div>
@@ -214,9 +212,9 @@
     <div class="sim" id="sim-dc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위험 분해: 시장 몫과 고유 몫</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="위험 분해: 시장 몫과 고유 몫"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>시장(지수) 변동성 <output id="dc-m-out"></output></span><input type="range" id="dc-m" min="0.08" max="0.5" step="0.01" value="0.18"></label>
+          <label class="ctrl" for="dc-m"><span>시장(지수) 변동성 <output id="dc-m-out"></output></span><input type="range" id="dc-m" min="0.08" max="0.5" step="0.01" value="0.18"></label>
           <div class="ctrl"><span>막대 길이</span>
             <div class="seg" id="dc-v"><button data-value="vol" class="on">변동성</button><button data-value="share">분산 비중</button></div>
           </div>
@@ -243,9 +241,9 @@
     <div class="sim" id="sim-n">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>몇 종목이면 충분한가: 300종목에서 n개 뽑기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ns-cv"></canvas><span class="hint">곡선을 끌어 n을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="ns-cv" role="img" aria-label="몇 종목이면 충분한가: 300종목에서 n개 뽑기"></canvas><span class="hint">곡선을 끌어 n을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>종목 수 n <output id="ns-n-out"></output></span><input type="range" id="ns-n" min="1" max="50" step="1" value="1"></label>
+          <label class="ctrl" for="ns-n"><span>종목 수 n <output id="ns-n-out"></output></span><input type="range" id="ns-n" min="1" max="50" step="1" value="1"></label>
           <div class="btn-row"><button class="btn" id="ns-re">다른 종목 뽑기</button></div>
         </div>
       </div>
@@ -272,9 +270,9 @@
     <div class="sim" id="sim-r2">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>두 종목과 반반 섞기: 상관계수 ρ</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="r2-cv"></canvas></div>
+        <div class="sim-view"><canvas id="r2-cv" role="img" aria-label="두 종목과 반반 섞기: 상관계수 ρ"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>상관계수 ρ <output id="r2-r-out"></output></span><input type="range" id="r2-r" min="-1" max="1" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="r2-r"><span>상관계수 ρ <output id="r2-r-out"></output></span><input type="range" id="r2-r" min="-1" max="1" step="0.05" value="0.3"></label>
           <div class="btn-row"><button class="btn" id="r2-re">다른 2년 뽑기</button></div>
           <div class="legend"><span><i style="background:var(--accent)"></i>종목 A</span><span><i style="background:var(--accent-2)"></i>종목 B</span><span><i style="background:var(--text)"></i>반반</span></div>
         </div>
@@ -293,7 +291,7 @@
     <div class="sim" id="sim-sc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>점 구름 끌기: 상관계수의 모양</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="점 구름 끌기: 상관계수의 모양"></canvas><span class="hint">손잡이를 위아래로 끈다</span></div>
       </div>
       <div class="sim-readout">
         <div class="stat"><span class="k">상관계수 ρ</span><span class="v" id="sc-o-r">—</span></div>
@@ -325,7 +323,7 @@
     <div class="sim" id="sim-cr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위기의 상관: 분산 효과가 사라지는 순간</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cr-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cr-cv" role="img" aria-label="위기의 상관: 분산 효과가 사라지는 순간"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>위기의 모습</span>
             <div class="seg" id="cr-m"><button data-value="apart">따로따로</button><button data-value="together" class="on">한꺼번에</button></div>
@@ -358,7 +356,7 @@
     <div class="sim" id="sim-bt">
       <div class="sim-head"><span class="sim-tag">GAME</span><h3>베타 맞히기: 점 구름에 직선 긋기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bt-cv"></canvas><span class="hint">손잡이를 끌어 기울기를 정한다</span></div>
+        <div class="sim-view"><canvas id="bt-cv" role="img" aria-label="베타 맞히기: 점 구름에 직선 긋기"></canvas><span class="hint">손잡이를 끌어 기울기를 정한다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>종목</span>
             <div class="seg" id="bt-s"><button data-value="hanbit" class="on">한빛</button><button data-value="nuri">누리</button><button data-value="byeol">별빛</button><button data-value="daon">다온</button><button data-value="moa">모아</button></div>
@@ -381,9 +379,9 @@
     <div class="sim" id="sim-sh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>시장이 한 달에 X% 움직이면: 베타와 고유 위험</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sh-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sh-cv" role="img" aria-label="시장이 한 달에 X% 움직이면: 베타와 고유 위험"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>지수의 한 달 수익률 <output id="sh-m-out"></output></span><input type="range" id="sh-m" min="-0.3" max="0.3" step="0.01" value="-0.1"></label>
+          <label class="ctrl" for="sh-m"><span>지수의 한 달 수익률 <output id="sh-m-out"></output></span><input type="range" id="sh-m" min="-0.3" max="0.3" step="0.01" value="-0.1"></label>
           <label class="check"><input type="checkbox" id="sh-e" checked> 고유 위험 범위(±1σ) 보기</label>
         </div>
       </div>
@@ -405,10 +403,10 @@
     <div class="sim" id="sim-ft">
       <div class="sim-head"><span class="sim-tag">LAB</span><h3>1,000일 실험: 정규분포 vs 두꺼운 꼬리</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ft-cv"></canvas></div>
+        <div class="sim-view"><canvas id="ft-cv" role="img" aria-label="1,000일 실험: 정규분포 vs 두꺼운 꼬리"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연 변동성 <output id="ft-s-out"></output></span><input type="range" id="ft-s" min="0.12" max="0.6" step="0.02" value="0.24"></label>
-          <label class="ctrl"><span>꼬리 자유도 <output id="ft-d-out"></output></span><input type="range" id="ft-d" min="3" max="30" step="1" value="4"></label>
+          <label class="ctrl" for="ft-s"><span>연 변동성 <output id="ft-s-out"></output></span><input type="range" id="ft-s" min="0.12" max="0.6" step="0.02" value="0.24"></label>
+          <label class="ctrl" for="ft-d"><span>꼬리 자유도 <output id="ft-d-out"></output></span><input type="range" id="ft-d" min="3" max="30" step="1" value="4"></label>
           <div class="btn-row"><button class="btn primary" id="ft-go">1,000일 굴리기</button></div>
         </div>
       </div>
@@ -451,12 +449,12 @@
     <div class="sim" id="sim-vr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>VaR와 CVaR: 히스토그램의 왼쪽 끝</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vr-cv"></canvas><span class="hint">VaR 선을 끈다</span></div>
+        <div class="sim-view"><canvas id="vr-cv" role="img" aria-label="VaR와 CVaR: 히스토그램의 왼쪽 끝"></canvas><span class="hint">VaR 선을 끈다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>데이터</span>
             <div class="seg" id="vr-s"><button data-value="index" class="on">지수</button><button data-value="hanbit">한빛</button><button data-value="byeol">별빛</button></div>
           </div>
-          <label class="ctrl"><span>신뢰수준 <output id="vr-c-out"></output></span><input type="range" id="vr-c" min="0.9" max="0.995" step="0.005" value="0.95"></label>
+          <label class="ctrl" for="vr-c"><span>신뢰수준 <output id="vr-c-out"></output></span><input type="range" id="vr-c" min="0.9" max="0.995" step="0.005" value="0.95"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -479,7 +477,7 @@
     <div class="sim" id="sim-fa">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>300종목의 10년: 한 종목을 고른다는 것</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fa-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fa-cv" role="img" aria-label="300종목의 10년: 한 종목을 고른다는 것"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>바구니 크기</span>
             <div class="seg" id="fa-k"><button data-value="1" class="on">1종목</button><button data-value="5">5종목</button><button data-value="30">30종목</button></div>
@@ -511,7 +509,7 @@
     <div class="sim" id="sim-sv">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>내 감내선 찾기: 질문 여섯 개</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sv-cv"></canvas><span class="hint">기준선을 끌 수 있다</span></div>
+        <div class="sim-view"><canvas id="sv-cv" role="img" aria-label="내 감내선 찾기: 질문 여섯 개"></canvas><span class="hint">기준선을 끌 수 있다</span></div>
         <div class="sim-controls">
           <div class="ctrl"><span>1. 1,000만원이 700만원이 되면</span>
             <div class="seg" id="sv-q1"><button data-value="-0.1">다 판다</button><button data-value="-0.2">일부 판다</button><button data-value="-0.3" class="on">그대로 둔다</button><button data-value="-0.45">더 산다</button></div>
@@ -552,12 +550,12 @@
     <div class="sim" id="sim-hg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결: 한빛 몰빵 vs 다섯 종목 균등 vs 지수</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hg-cv" role="img" aria-label="한결: 한빛 몰빵 vs 다섯 종목 균등 vs 지수"></canvas></div>
         <div class="sim-controls">
           <div class="ctrl"><span>다섯 종목 균등의 방식</span>
             <div class="seg" id="hg-eq"><button data-value="rb" class="on">매달 20%씩 맞춤</button><button data-value="bh">처음 그대로</button></div>
           </div>
-          <label class="ctrl"><span>주식에 넣는 비율 <output id="hg-w-out"></output></span><input type="range" id="hg-w" min="0.3" max="1" step="0.05" value="1"></label>
+          <label class="ctrl" for="hg-w"><span>주식에 넣는 비율 <output id="hg-w-out"></output></span><input type="range" id="hg-w" min="0.3" max="1" step="0.05" value="1"></label>
           <div class="btn-row"><button class="btn primary" id="hg-play">재생</button><button class="btn" id="hg-end">끝으로</button></div>
           <div class="ctrl"><span>지금</span><span class="rk-time" id="hg-now">—</span></div>
         </div>

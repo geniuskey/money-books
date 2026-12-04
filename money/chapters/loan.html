@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/money.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="money"></script>
 </head>
@@ -104,12 +102,12 @@
     <div class="sim" id="sim-sched">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>상환 스케줄: 매달 내는 돈의 이자와 원금</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sc-cv"></canvas><span class="hint">막대 위를 짚어 회차 내역을 본다</span></div>
+        <div class="sim-view"><canvas id="sc-cv" role="img" aria-label="상환 스케줄: 매달 내는 돈의 이자와 원금"></canvas><span class="hint">막대 위를 짚어 회차 내역을 본다</span></div>
         <div class="sim-controls">
           <div class="seg" id="sc-type"><button data-value="annuity" class="on">원리금균등</button><button data-value="linear">원금균등</button><button data-value="bullet">만기일시</button><button data-value="grace">거치 2년</button></div>
-          <label class="ctrl"><span>빌린 돈 <output id="sc-p-out"></output></span><input type="range" id="sc-p" min="10000000" max="2000000000" step="10000000" value="300000000"></label>
-          <label class="ctrl"><span>연 금리 <output id="sc-r-out"></output></span><input type="range" id="sc-r" min="1" max="10" step="0.1" value="4"></label>
-          <label class="ctrl"><span>기간 <output id="sc-n-out"></output></span><input type="range" id="sc-n" min="5" max="40" step="1" value="30"></label>
+          <label class="ctrl" for="sc-p"><span>빌린 돈 <output id="sc-p-out"></output></span><input type="range" id="sc-p" min="10000000" max="2000000000" step="10000000" value="300000000"></label>
+          <label class="ctrl" for="sc-r"><span>연 금리 <output id="sc-r-out"></output></span><input type="range" id="sc-r" min="1" max="10" step="0.1" value="4"></label>
+          <label class="ctrl" for="sc-n"><span>기간 <output id="sc-n-out"></output></span><input type="range" id="sc-n" min="5" max="40" step="1" value="30"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--bad)"></i>이자</span><span><i style="background:var(--accent)"></i>원금</span></div>
@@ -133,9 +131,9 @@
     <div class="sim" id="sim-why">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>30년이 흐르는 동안: 잔액과 한 달 상환액의 구성</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="wy-cv"></canvas><span class="hint">그래프를 끌어 시점을 옮긴다</span></div>
+        <div class="sim-view"><canvas id="wy-cv" role="img" aria-label="30년이 흐르는 동안: 잔액과 한 달 상환액의 구성"></canvas><span class="hint">그래프를 끌어 시점을 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연 금리 <output id="wy-r-out"></output></span><input type="range" id="wy-r" min="1" max="10" step="0.1" value="4"></label>
+          <label class="ctrl" for="wy-r"><span>연 금리 <output id="wy-r-out"></output></span><input type="range" id="wy-r" min="1" max="10" step="0.1" value="4"></label>
           <div class="btn-row"><button class="btn primary" id="wy-play">멈춤</button><button class="btn" id="wy-re">처음부터</button></div>
         </div>
       </div>
@@ -160,10 +158,10 @@
     <div class="sim" id="sim-three">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>원리금균등 · 원금균등 · 만기일시 겹쳐 보기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="th-cv"></canvas><span class="hint">세로 점선을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="th-cv" role="img" aria-label="원리금균등 · 원금균등 · 만기일시 겹쳐 보기"></canvas><span class="hint">세로 점선을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="th-view"><button data-value="bal" class="on">남은 잔액</button><button data-value="int">누적 이자</button><button data-value="paid">누적 납입</button></div>
-          <label class="ctrl"><span>연 금리 <output id="th-r-out"></output></span><input type="range" id="th-r" min="1" max="10" step="0.1" value="4"></label>
+          <label class="ctrl" for="th-r"><span>연 금리 <output id="th-r-out"></output></span><input type="range" id="th-r" min="1" max="10" step="0.1" value="4"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>원리금균등</span><span><i style="background:var(--accent-2)"></i>원금균등</span><span><i style="background:var(--blue)"></i>만기일시</span></div>
@@ -236,10 +234,10 @@
     <div class="sim" id="sim-onepct">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 1%p가 바꾸는 월 상환액과 총이자</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="op-cv"></canvas><span class="hint">아래 축의 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="op-cv" role="img" aria-label="금리 1%p가 바꾸는 월 상환액과 총이자"></canvas><span class="hint">아래 축의 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>빌린 돈 <output id="op-p-out"></output></span><input type="range" id="op-p" min="50000000" max="2000000000" step="10000000" value="300000000"></label>
-          <label class="ctrl"><span>기간 <output id="op-n-out"></output></span><input type="range" id="op-n" min="5" max="40" step="1" value="30"></label>
+          <label class="ctrl" for="op-p"><span>빌린 돈 <output id="op-p-out"></output></span><input type="range" id="op-p" min="50000000" max="2000000000" step="10000000" value="300000000"></label>
+          <label class="ctrl" for="op-n"><span>기간 <output id="op-n-out"></output></span><input type="range" id="op-n" min="5" max="40" step="1" value="30"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -259,10 +257,10 @@
     <div class="sim" id="sim-path">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리의 길을 그리면 상환액이 따라간다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pa-cv"></canvas><span class="hint">위 그래프에 금리 경로를 그린다</span></div>
+        <div class="sim-view"><canvas id="pa-cv" role="img" aria-label="금리의 길을 그리면 상환액이 따라간다"></canvas><span class="hint">위 그래프에 금리 경로를 그린다</span></div>
         <div class="sim-controls">
           <div class="seg" id="pa-mode"><button data-value="var" class="on">변동금리</button><button data-value="mix">혼합(5년 고정)</button></div>
-          <label class="ctrl"><span>고정금리 <output id="pa-fix-out"></output></span><input type="range" id="pa-fix" min="2" max="8" step="0.1" value="4.5"></label>
+          <label class="ctrl" for="pa-fix"><span>고정금리 <output id="pa-fix-out"></output></span><input type="range" id="pa-fix" min="2" max="8" step="0.1" value="4.5"></label>
           <div class="btn-row"><button class="btn sm" id="pa-flat">평탄</button><button class="btn sm" id="pa-up">급등</button><button class="btn sm" id="pa-down">하락</button><button class="btn sm" id="pa-rand">무작위</button></div>
         </div>
       </div>
@@ -291,10 +289,10 @@
     <div class="sim" id="sim-prepay">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>목돈을 언제, 어떻게 넣을까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pp-cv"></canvas><span class="hint">동전을 좌우로 끌어 시점을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="pp-cv" role="img" aria-label="목돈을 언제, 어떻게 넣을까"></canvas><span class="hint">동전을 좌우로 끌어 시점을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="pp-mode"><button data-value="short" class="on">기간 단축</button><button data-value="cut">월 납입 감소</button></div>
-          <label class="ctrl"><span>중도상환 금액 <output id="pp-a-out"></output></span><input type="range" id="pp-a" min="0" max="150000000" step="5000000" value="50000000"></label>
+          <label class="ctrl" for="pp-a"><span>중도상환 금액 <output id="pp-a-out"></output></span><input type="range" id="pp-a" min="0" max="150000000" step="5000000" value="50000000"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -318,9 +316,9 @@
     <div class="sim" id="sim-term">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>대출 기간의 트레이드오프 곡선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tm-cv"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
+        <div class="sim-view"><canvas id="tm-cv" role="img" aria-label="대출 기간의 트레이드오프 곡선"></canvas><span class="hint">곡선 위 손잡이를 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연 금리 <output id="tm-r-out"></output></span><input type="range" id="tm-r" min="1" max="10" step="0.1" value="4"></label>
+          <label class="ctrl" for="tm-r"><span>연 금리 <output id="tm-r-out"></output></span><input type="range" id="tm-r" min="1" max="10" step="0.1" value="4"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -378,11 +376,11 @@
     <div class="sim" id="sim-dsr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>DSR 게이지: 내 소득으로 빌릴 수 있는 돈</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ds-cv"></canvas><span class="hint">바늘을 끌어 원하는 대출액을 정한다</span></div>
+        <div class="sim-view"><canvas id="ds-cv" role="img" aria-label="DSR 게이지: 내 소득으로 빌릴 수 있는 돈"></canvas><span class="hint">바늘을 끌어 원하는 대출액을 정한다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연소득 <output id="ds-inc-out"></output></span><input type="range" id="ds-inc" min="20000000" max="500000000" step="1000000" value="36000000"></label>
-          <label class="ctrl"><span>새 대출 금리 <output id="ds-r-out"></output></span><input type="range" id="ds-r" min="2" max="8" step="0.1" value="4"></label>
-          <label class="ctrl"><span>기존 대출 연 원리금 <output id="ds-oth-out"></output></span><input type="range" id="ds-oth" min="0" max="100000000" step="500000" value="0"></label>
+          <label class="ctrl" for="ds-inc"><span>연소득 <output id="ds-inc-out"></output></span><input type="range" id="ds-inc" min="20000000" max="500000000" step="1000000" value="36000000"></label>
+          <label class="ctrl" for="ds-r"><span>새 대출 금리 <output id="ds-r-out"></output></span><input type="range" id="ds-r" min="2" max="8" step="0.1" value="4"></label>
+          <label class="ctrl" for="ds-oth"><span>기존 대출 연 원리금 <output id="ds-oth-out"></output></span><input type="range" id="ds-oth" min="0" max="100000000" step="500000" value="0"></label>
           <div class="seg" id="ds-n"><button data-value="120">10년</button><button data-value="240">20년</button><button data-value="360" class="on">30년</button><button data-value="480">40년</button></div>
           <label class="check"><input type="checkbox" id="ds-st"> 스트레스 금리 +1.5%p</label>
           <div class="btn-row"><button class="btn" id="ds-max">한도까지 채우기</button></div>
@@ -409,11 +407,11 @@
     <div class="sim" id="sim-vs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>대출 상환(확정) vs 투자(불확실)</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="vs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="vs-cv" role="img" aria-label="대출 상환(확정) vs 투자(불확실)"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="vs-asset"><button data-value="cash">예금</button><button data-value="bond">채권</button><button data-value="stock" class="on">세계 주식</button></div>
-          <label class="ctrl"><span>대출 금리 <output id="vs-lr-out"></output></span><input type="range" id="vs-lr" min="1" max="10" step="0.1" value="4.5"></label>
-          <label class="ctrl"><span>기간 <output id="vs-y-out"></output></span><input type="range" id="vs-y" min="1" max="20" step="1" value="10"></label>
+          <label class="ctrl" for="vs-lr"><span>대출 금리 <output id="vs-lr-out"></output></span><input type="range" id="vs-lr" min="1" max="10" step="0.1" value="4.5"></label>
+          <label class="ctrl" for="vs-y"><span>기간 <output id="vs-y-out"></output></span><input type="range" id="vs-y" min="1" max="20" step="1" value="10"></label>
           <label class="check"><input type="checkbox" id="vs-tax" checked> 수익에 세금 15.4% 반영</label>
           <div class="btn-row"><button class="btn" id="vs-seed">다른 미래 뽑기</button></div>
         </div>
@@ -454,10 +452,10 @@
     <div class="sim" id="sim-hg">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한결: 학자금을 빨리 갚을까, 그 돈을 모을까</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hg-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hg-cv" role="img" aria-label="한결: 학자금을 빨리 갚을까, 그 돈을 모을까"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>매달 추가로 쓰는 돈 <output id="hg-x-out"></output></span><input type="range" id="hg-x" min="0" max="200000" step="10000" value="100000"></label>
-          <label class="ctrl"><span>저축 세후 이율 <output id="hg-s-out"></output></span><input type="range" id="hg-s" min="0.5" max="5" step="0.1" value="2.5"></label>
+          <label class="ctrl" for="hg-x"><span>매달 추가로 쓰는 돈 <output id="hg-x-out"></output></span><input type="range" id="hg-x" min="0" max="200000" step="10000" value="100000"></label>
+          <label class="ctrl" for="hg-s"><span>저축 세후 이율 <output id="hg-s-out"></output></span><input type="range" id="hg-s" min="0.5" max="5" step="0.1" value="2.5"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--accent-2)"></i>갚기 먼저: 통장</span><span><i style="background:var(--accent)"></i>모으기 먼저: 통장</span><span>점선: 같은 색의 남은 학자금</span></div>

@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/tax.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="tax"></script>
 </head>
@@ -98,7 +96,7 @@
     <div class="sim" id="sim-net">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>손익 통산: 손실도 쓸모가 있다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="net-cv"></canvas><span class="hint">막대 끝을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="net-cv" role="img" aria-label="손익 통산: 손실도 쓸모가 있다"></canvas><span class="hint">막대 끝을 위아래로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="net-t"><button data-value="general" class="on">일반형</button><button data-value="low">서민형</button></div>
           <div class="btn-row"><button class="btn" id="net-re">처음 값으로</button></div>
@@ -124,7 +122,7 @@
     <div class="sim" id="sim-free">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>한도를 넘으면 기울기가 꺾인다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="free-cv"></canvas><span class="hint">손잡이를 끌어 순이익을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="free-cv" role="img" aria-label="한도를 넘으면 기울기가 꺾인다"></canvas><span class="hint">손잡이를 끌어 순이익을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="free-t"><button data-value="general" class="on">일반형</button><button data-value="low">서민형</button></div>
         </div>
@@ -174,10 +172,10 @@
     <div class="sim" id="sim-dom">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>무엇을 담느냐가 ISA의 값을 정한다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dom-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dom-cv" role="img" aria-label="무엇을 담느냐가 ISA의 값을 정한다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>국내주식형 손익 <output id="dom-d-out"></output></span><input type="range" id="dom-d" min="-500" max="1500" step="10" value="600"></label>
-          <label class="ctrl"><span>해외지수·채권형 등 손익 <output id="dom-o-out"></output></span><input type="range" id="dom-o" min="0" max="1500" step="10" value="250"></label>
+          <label class="ctrl" for="dom-d"><span>국내주식형 손익 <output id="dom-d-out"></output></span><input type="range" id="dom-d" min="-500" max="1500" step="10" value="600"></label>
+          <label class="ctrl" for="dom-o"><span>해외지수·채권형 등 손익 <output id="dom-o-out"></output></span><input type="range" id="dom-o" min="0" max="1500" step="10" value="250"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -200,10 +198,10 @@
     <div class="sim" id="sim-yrs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>의무 기간 하루 전의 절벽</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="yrs-cv"></canvas><span class="hint">손잡이를 끌어 해지 시점을 고른다</span></div>
+        <div class="sim-view"><canvas id="yrs-cv" role="img" aria-label="의무 기간 하루 전의 절벽"></canvas><span class="hint">손잡이를 끌어 해지 시점을 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>해마다 넣는 돈 <output id="yrs-a-out"></output></span><input type="range" id="yrs-a" min="100" max="2000" step="50" value="600"></label>
-          <label class="ctrl"><span>연 수익률(가정) <output id="yrs-r-out"></output></span><input type="range" id="yrs-r" min="0" max="10" step="0.5" value="5"></label>
+          <label class="ctrl" for="yrs-a"><span>해마다 넣는 돈 <output id="yrs-a-out"></output></span><input type="range" id="yrs-a" min="100" max="2000" step="50" value="600"></label>
+          <label class="ctrl" for="yrs-r"><span>연 수익률(가정) <output id="yrs-r-out"></output></span><input type="range" id="yrs-r" min="0" max="10" step="0.5" value="5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -258,7 +256,7 @@
     <div class="sim" id="sim-tr">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>전환 금액과 추가 세액공제</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tr-cv"></canvas><span class="hint">손잡이를 끌어 전환 금액을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="tr-cv" role="img" aria-label="전환 금액과 추가 세액공제"></canvas><span class="hint">손잡이를 끌어 전환 금액을 바꾼다</span></div>
         <div class="sim-controls">
           <div class="seg" id="tr-g"><button data-value="low" class="on">총급여 기준 이하</button><button data-value="high">기준 초과</button></div>
         </div>

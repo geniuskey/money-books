@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/insure.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="insure"></script>
 </head>
@@ -86,10 +84,10 @@
     <div class="sim" id="sim-nl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>자연보험료를 평준보험료로 바꾸면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="nl-cv" role="img" aria-label="자연보험료를 평준보험료로 바꾸면"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="nl-kind"><button data-value="cancer" class="on">암 진단 3,000만</button><button data-value="death">사망 1억(80세까지)</button></div>
-          <label class="ctrl"><span>가입 나이 <output id="nl-a-out"></output></span><input type="range" id="nl-a" min="20" max="65" step="1" value="32"></label>
+          <label class="ctrl" for="nl-a"><span>가입 나이 <output id="nl-a-out"></output></span><input type="range" id="nl-a" min="20" max="65" step="1" value="32"></label>
           <div class="btn-row"><button class="btn primary" id="nl-play">멈춤</button><button class="btn" id="nl-end">끝까지</button></div>
         </div>
       </div>
@@ -113,11 +111,11 @@
     <div class="sim" id="sim-st">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갱신 보험료 계단과 비갱신 평준선</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint" style="top:8px;bottom:auto">손잡이로 나이를 끈다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="갱신 보험료 계단과 비갱신 평준선"></canvas><span class="hint" style="top:8px;bottom:auto">손잡이로 나이를 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="st-kind"><button data-value="cancer" class="on">암 진단 3,000만(100세)</button><button data-value="death">사망 1억(80세)</button></div>
           <div class="seg" id="st-per"><button data-value="10">10년 갱신</button><button data-value="20" class="on">20년 갱신</button></div>
-          <label class="ctrl"><span>가입 나이 <output id="st-a-out"></output></span><input type="range" id="st-a" min="20" max="60" step="1" value="26"></label>
+          <label class="ctrl" for="st-a"><span>가입 나이 <output id="st-a-out"></output></span><input type="range" id="st-a" min="20" max="60" step="1" value="26"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -145,11 +143,11 @@
     <div class="sim" id="sim-cx">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갱신형 vs 비갱신형, 누적 보험료</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cx-cv"></canvas><span class="hint" style="top:8px;bottom:auto">세로선을 끌어 계약이 끝나는 나이를 고른다</span></div>
+        <div class="sim-view"><canvas id="cx-cv" role="img" aria-label="갱신형 vs 비갱신형, 누적 보험료"></canvas><span class="hint" style="top:8px;bottom:auto">세로선을 끌어 계약이 끝나는 나이를 고른다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가입 나이 <output id="cx-a-out"></output></span><input type="range" id="cx-a" min="20" max="60" step="1" value="32"></label>
+          <label class="ctrl" for="cx-a"><span>가입 나이 <output id="cx-a-out"></output></span><input type="range" id="cx-a" min="20" max="60" step="1" value="32"></label>
           <div class="seg" id="cx-per"><button data-value="10">10년 갱신</button><button data-value="20" class="on">20년 갱신</button></div>
-          <label class="ctrl"><span>갱신 때 위험률·의료비 추세(연) <output id="cx-t-out"></output></span><input type="range" id="cx-t" min="0" max="6" step="0.5" value="2"></label>
+          <label class="ctrl" for="cx-t"><span>갱신 때 위험률·의료비 추세(연) <output id="cx-t-out"></output></span><input type="range" id="cx-t" min="0" max="6" step="0.5" value="2"></label>
         </div>
       </div>
       <div class="legend"><span><i style="background:var(--bad)"></i>갱신형 누적</span><span><i style="background:var(--accent)"></i>비갱신형(20년납) 누적</span></div>
@@ -180,12 +178,12 @@
     <div class="sim" id="sim-dc">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>갱신 인상 분해: 나이 · 위험률 추세 · 손해율</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="dc-cv"></canvas></div>
+        <div class="sim-view"><canvas id="dc-cv" role="img" aria-label="갱신 인상 분해: 나이 · 위험률 추세 · 손해율"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="dc-prod"><button data-value="cancer" class="on">암 진단(20년 갱신)</button><button data-value="silson">실손(1년 갱신)</button></div>
-          <label class="ctrl"><span>지금 나이 <output id="dc-a-out"></output></span><input type="range" id="dc-a" min="20" max="65" step="1" value="26"></label>
-          <label class="ctrl"><span>위험률·의료비 추세(연) <output id="dc-g-out"></output></span><input type="range" id="dc-g" min="0" max="8" step="0.5" value="2"></label>
-          <label class="ctrl"><span>손해율에 따른 조정 <output id="dc-l-out"></output></span><input type="range" id="dc-l" min="-10" max="30" step="1" value="0"></label>
+          <label class="ctrl" for="dc-a"><span>지금 나이 <output id="dc-a-out"></output></span><input type="range" id="dc-a" min="20" max="65" step="1" value="26"></label>
+          <label class="ctrl" for="dc-g"><span>위험률·의료비 추세(연) <output id="dc-g-out"></output></span><input type="range" id="dc-g" min="0" max="8" step="0.5" value="2"></label>
+          <label class="ctrl" for="dc-l"><span>손해율에 따른 조정 <output id="dc-l-out"></output></span><input type="range" id="dc-l" min="-10" max="30" step="1" value="0"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -241,9 +239,9 @@
     <div class="sim" id="sim-nh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>예정해지율과 무해지 할인, 그리고 9년째 해지의 대가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="nh-cv"></canvas><span class="hint" style="top:8px;bottom:auto">세로선을 끈다</span></div>
+        <div class="sim-view"><canvas id="nh-cv" role="img" aria-label="예정해지율과 무해지 할인, 그리고 9년째 해지의 대가"></canvas><span class="hint" style="top:8px;bottom:auto">세로선을 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>예정해지율(연) <output id="nh-l-out"></output></span><input type="range" id="nh-l" min="0" max="10" step="0.5" value="4"></label>
+          <label class="ctrl" for="nh-l"><span>예정해지율(연) <output id="nh-l-out"></output></span><input type="range" id="nh-l" min="0" max="10" step="0.5" value="4"></label>
           <div class="seg" id="nh-prod"><button data-value="cancer" class="on">암 3,000만(20년납)</button><button data-value="whole">종신 1억(20년납)</button></div>
           <div class="seg" id="nh-ref"><button data-value="0" class="on">무해지</button><button data-value="0.5">저해지 50%</button></div>
           <div class="btn-row"><button class="btn" id="nh-pause">일시정지</button></div>
@@ -306,10 +304,10 @@
     <div class="sim" id="sim-py">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>납입기간별 총액 vs 기대 현재가치</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="py-cv"></canvas></div>
+        <div class="sim-view"><canvas id="py-cv" role="img" aria-label="납입기간별 총액 vs 기대 현재가치"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="py-sel"><button data-value="10">10년납</button><button data-value="20" class="on">20년납</button><button data-value="30">30년납</button><button data-value="68">전기납</button></div>
-          <label class="ctrl"><span>내 돈의 할인율(연) <output id="py-r-out"></output></span><input type="range" id="py-r" min="0" max="6" step="0.25" value="2.5"></label>
+          <label class="ctrl" for="py-r"><span>내 돈의 할인율(연) <output id="py-r-out"></output></span><input type="range" id="py-r" min="0" max="6" step="0.25" value="2.5"></label>
           <label class="check"><input type="checkbox" id="py-w" checked> 납입면제 반영(암·뇌혈관·허혈성심장 진단 시)</label>
         </div>
       </div>
@@ -646,7 +644,8 @@
       const inc = m.fin - m.now;
       IB.stat("dc-o-p", IB.wonAxis(m.now) + " → " + IB.wonAxis(m.fin));
       IB.stat("dc-o-r", tone(inc > 0 ? "bad-t" : "ok-t", (inc >= 0 ? "+" : "") + Math.round((inc / m.now) * 100) + "%"));
-      IB.stat("dc-o-a", inc > 0 ? Math.round(((m.aged - m.now) / inc) * 100) + "%" : "—");
+      // 손해율 인하가 추세를 넘어서면 나이 몫이 인상분보다 커져 100%를 넘으므로 비율을 보이지 않는다
+      IB.stat("dc-o-a", inc > 0 && m.fin >= m.aged ? Math.round(((m.aged - m.now) / inc) * 100) + "%" : "—");
     }, { aspect: 0.58, minHeight: 290, maxHeight: 380 });
   })();
 

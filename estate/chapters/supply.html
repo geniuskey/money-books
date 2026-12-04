@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -99,10 +97,10 @@
     <div class="sim" id="sim-tl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>착공을 언제 하느냐, 입주는 언제 떨어지느냐</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="tl-cv"></canvas><span class="hint">아래 띠의 손잡이를 끌어 착공 시점을 옮긴다</span></div>
+        <div class="sim-view"><canvas id="tl-cv" role="img" aria-label="착공을 언제 하느냐, 입주는 언제 떨어지느냐"></canvas><span class="hint">아래 띠의 손잡이를 끌어 착공 시점을 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>인허가 → 착공 <output id="tl-p-out"></output></span><input type="range" id="tl-p" min="0.5" max="3" step="0.5" value="1.5"></label>
-          <label class="ctrl"><span>공사 기간(착공 → 입주) <output id="tl-b-out"></output></span><input type="range" id="tl-b" min="2" max="4.5" step="0.5" value="3"></label>
+          <label class="ctrl" for="tl-p"><span>인허가 → 착공 <output id="tl-p-out"></output></span><input type="range" id="tl-p" min="0.5" max="3" step="0.5" value="1.5"></label>
+          <label class="ctrl" for="tl-b"><span>공사 기간(착공 → 입주) <output id="tl-b-out"></output></span><input type="range" id="tl-b" min="2" max="4.5" step="0.5" value="3"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -161,11 +159,11 @@
     <div class="sim" id="sim-hh">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>가구와 멸실: 얼마나 지어야 제자리인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="hh-cv"></canvas></div>
+        <div class="sim-view"><canvas id="hh-cv" role="img" aria-label="가구와 멸실: 얼마나 지어야 제자리인가"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가구 증가(연) <output id="hh-g-out"></output></span><input type="range" id="hh-g" min="0" max="2.5" step="0.1" value="1"></label>
-          <label class="ctrl"><span>멸실(재고 대비, 연) <output id="hh-d-out"></output></span><input type="range" id="hh-d" min="0" max="1.5" step="0.1" value="0.3"></label>
-          <label class="ctrl"><span>준공(재고 대비, 연) <output id="hh-c-out"></output></span><input type="range" id="hh-c" min="0" max="4" step="0.1" value="1.2"></label>
+          <label class="ctrl" for="hh-g"><span>가구 증가(연) <output id="hh-g-out"></output></span><input type="range" id="hh-g" min="0" max="2.5" step="0.1" value="1"></label>
+          <label class="ctrl" for="hh-d"><span>멸실(재고 대비, 연) <output id="hh-d-out"></output></span><input type="range" id="hh-d" min="0" max="1.5" step="0.1" value="0.3"></label>
+          <label class="ctrl" for="hh-c"><span>준공(재고 대비, 연) <output id="hh-c-out"></output></span><input type="range" id="hh-c" min="0" max="4" step="0.1" value="1.2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -194,10 +192,10 @@
     <div class="sim" id="sim-cw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>거미집 모형: 시차와 반응 세기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cw-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cw-cv" role="img" aria-label="거미집 모형: 시차와 반응 세기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>공급 반응 세기 k <output id="cw-k-out"></output></span><input type="range" id="cw-k" min="0.2" max="1.6" step="0.05" value="0.8"></label>
-          <label class="ctrl"><span>착공 → 준공 시차 L <output id="cw-l-out"></output></span><input type="range" id="cw-l" min="1" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="cw-k"><span>공급 반응 세기 k <output id="cw-k-out"></output></span><input type="range" id="cw-k" min="0.2" max="1.6" step="0.05" value="0.8"></label>
+          <label class="ctrl" for="cw-l"><span>착공 → 준공 시차 L <output id="cw-l-out"></output></span><input type="range" id="cw-l" min="1" max="6" step="0.5" value="3"></label>
           <div class="seg" id="cw-s"><button data-value="1" class="on">수요 +15%</button><button data-value="-1">수요 −15%</button></div>
         </div>
       </div>
@@ -206,7 +204,7 @@
         <div class="stat"><span class="k">흔들림(후반 10년 ÷ 초반 10년)</span><span class="v" id="cw-o-a">—</span></div>
         <div class="stat"><span class="k">판정</span><span class="v" id="cw-o-v">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(k 0.8, 시차 3년)에서 가격은 수요 충격으로 15% 뛰었다가, 3년 뒤 준공이 몰리면서 내려가고, 몇 번 오르내리며 차츰 잦아든다. ② k를 1.0에 맞춘다. 파도가 줄지 않고 같은 폭으로 계속된다. ③ k를 1.2 넘게 올린다. 파도가 점점 커지고 1.5를 넘으면 가격이 바닥과 천장을 오가며 무너진다. 공급이 가격에 너무 민감하면 시장이 스스로 안정을 찾지 못한다. ④ k를 0.8에 두고 시차를 6년으로 늘린다. 파도의 주기가 길어지고 잦아드는 데도 오래 걸린다. (교육용 모형. 가격 편차는 균형 대비, 착공·준공은 정상 물량 대비 편차다. 금리·대출 규제·기대는 넣지 않았다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(k 0.8, 시차 3년)에서 가격은 수요 충격으로 15% 뛰었다가, 3년 뒤 준공이 몰리면서 내려가고, 몇 번 오르내리며 차츰 잦아든다. ② k를 1.0에 맞춘다. 파도가 줄지 않고 같은 폭으로 계속된다. ③ k를 1.2 넘게 올린다. 파도가 점점 커지고 1.4에 이르면 가격이 바닥과 천장을 오가며 무너진다. 공급이 가격에 너무 민감하면 시장이 스스로 안정을 찾지 못한다. ④ k를 0.8에 두고 시차를 6년으로 늘린다. 파도의 주기가 길어지고 잦아드는 데도 오래 걸린다. (교육용 모형. 가격 편차는 균형 대비, 착공·준공은 정상 물량 대비 편차다. 금리·대출 규제·기대는 넣지 않았다.)</div>
     </div>
 
     <p>그래프에서 본 것을 정리한다. 공급의 시차는 그 자체로 가격의 오르내림을 만든다. 누가 실수하지 않아도, 모두가 합리적으로 지금 가격을 보고 결정해도 파도가 생긴다. 파도의 주기는 시차의 약 두 배다. 착공부터 준공까지 3년이면 6~7년 주기의 파도가 생긴다. 파도가 잦아드느냐 커지느냐는 공급이 가격에 얼마나 민감한지(\(k\))에 달렸다. \(k\)가 1보다 작으면 잦아들고, 1보다 크면 커진다.</p>
@@ -225,9 +223,9 @@
     <div class="sim" id="sim-sp">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>거미줄이 감기느냐 풀리느냐</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas><span class="hint">공급 곡선 위의 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="거미줄이 감기느냐 풀리느냐"></canvas><span class="hint">공급 곡선 위의 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>처음 가격 충격 <output id="sp-s-out"></output></span><input type="range" id="sp-s" min="0.1" max="0.5" step="0.05" value="0.3"></label>
+          <label class="ctrl" for="sp-s"><span>처음 가격 충격 <output id="sp-s-out"></output></span><input type="range" id="sp-s" min="0.1" max="0.5" step="0.05" value="0.3"></label>
           <div class="btn-row"><button class="btn primary" id="sp-go">다시 그리기</button></div>
         </div>
       </div>
@@ -284,10 +282,10 @@
     <div class="sim" id="sim-jo">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>입주장이 내 만기에 겹치면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="jo-cv"></canvas><span class="hint">아래의 주황 손잡이를 끌어 입주 시점을 옮긴다</span></div>
+        <div class="sim-view"><canvas id="jo-cv" role="img" aria-label="입주장이 내 만기에 겹치면"></canvas><span class="hint">아래의 주황 손잡이를 끌어 입주 시점을 옮긴다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>입주 물량(생활권 재고 대비) <output id="jo-m-out"></output></span><input type="range" id="jo-m" min="1" max="10" step="0.5" value="4"></label>
-          <label class="ctrl"><span>그중 전세로 나오는 비율 <output id="jo-s-out"></output></span><input type="range" id="jo-s" min="20" max="90" step="5" value="60"></label>
+          <label class="ctrl" for="jo-m"><span>입주 물량(생활권 재고 대비) <output id="jo-m-out"></output></span><input type="range" id="jo-m" min="1" max="10" step="0.5" value="4"></label>
+          <label class="ctrl" for="jo-s"><span>그중 전세로 나오는 비율 <output id="jo-s-out"></output></span><input type="range" id="jo-s" min="20" max="90" step="5" value="60"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -319,11 +317,11 @@
     <div class="sim" id="sim-pl">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>공급 대책 100호의 시간표</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="pl-cv"></canvas></div>
+        <div class="sim-view"><canvas id="pl-cv" role="img" aria-label="공급 대책 100호의 시간표"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>발표 → 인허가(평균) <output id="pl-p-out"></output></span><input type="range" id="pl-p" min="0.5" max="5" step="0.5" value="2"></label>
-          <label class="ctrl"><span>착공 → 입주 <output id="pl-b-out"></output></span><input type="range" id="pl-b" min="2" max="4" step="0.5" value="3"></label>
-          <label class="ctrl"><span>늦어지거나 무산되는 사업 <output id="pl-d-out"></output></span><input type="range" id="pl-d" min="0" max="60" step="5" value="20"></label>
+          <label class="ctrl" for="pl-p"><span>발표 → 인허가(평균) <output id="pl-p-out"></output></span><input type="range" id="pl-p" min="0.5" max="5" step="0.5" value="2"></label>
+          <label class="ctrl" for="pl-b"><span>착공 → 입주 <output id="pl-b-out"></output></span><input type="range" id="pl-b" min="2" max="4" step="0.5" value="3"></label>
+          <label class="ctrl" for="pl-d"><span>늦어지거나 무산되는 사업 <output id="pl-d-out"></output></span><input type="range" id="pl-d" min="0" max="60" step="5" value="20"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -383,10 +381,10 @@
     <div class="sim" id="sim-case">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>B시 인근 입주 물량과 2027년 4월의 전세가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="case-cv"></canvas><span class="hint">막대를 위아래로 끌어 반기별 입주 물량을 바꾼다</span></div>
+        <div class="sim-view"><canvas id="case-cv" role="img" aria-label="B시 인근 입주 물량과 2027년 4월의 전세가"></canvas><span class="hint">막대를 위아래로 끌어 반기별 입주 물량을 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>가격 신호 → 입주 시차 <output id="case-l-out"></output></span><input type="range" id="case-l" min="4.5" max="6.5" step="0.5" value="5.5"></label>
-          <label class="ctrl"><span>생활권이 소화하는 물량(반기) <output id="case-a-out"></output></span><input type="range" id="case-a" min="500" max="3500" step="100" value="1500"></label>
+          <label class="ctrl" for="case-l"><span>가격 신호 → 입주 시차 <output id="case-l-out"></output></span><input type="range" id="case-l" min="4.5" max="6.5" step="0.5" value="5.5"></label>
+          <label class="ctrl" for="case-a"><span>생활권이 소화하는 물량(반기) <output id="case-a-out"></output></span><input type="range" id="case-a" min="500" max="3500" step="100" value="1500"></label>
           <div class="btn-row"><button class="btn" id="case-re">모형 물량으로 되돌리기</button></div>
         </div>
       </div>

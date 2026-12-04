@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/econ.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="economics"></script>
 </head>
@@ -112,10 +110,10 @@
     <div class="sim" id="sim-fisher">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>통장의 숫자와 장바구니: 실질금리 계산기</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fi-cv"></canvas></div>
+        <div class="sim-view"><canvas id="fi-cv" role="img" aria-label="통장의 숫자와 장바구니: 실질금리 계산기"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>명목 예금금리 <output id="fi-i-out"></output></span><input type="range" id="fi-i" min="0" max="8" step="0.01" value="3.08"></label>
-          <label class="ctrl"><span>물가상승률 <output id="fi-p-out"></output></span><input type="range" id="fi-p" min="0" max="8" step="0.1" value="2.9"></label>
+          <label class="ctrl" for="fi-i"><span>명목 예금금리 <output id="fi-i-out"></output></span><input type="range" id="fi-i" min="0" max="8" step="0.01" value="3.08"></label>
+          <label class="ctrl" for="fi-p"><span>물가상승률 <output id="fi-p-out"></output></span><input type="range" id="fi-p" min="0" max="8" step="0.1" value="2.9"></label>
           <label class="check"><input type="checkbox" id="fi-tax" checked> 이자소득세 15.4% 떼고 보기</label>
         </div>
       </div>
@@ -142,9 +140,9 @@
     <div class="sim" id="sim-seesaw">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리를 끌면 채권 가격이 움직인다: 만기 3년·10년·30년</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="bs-cv"></canvas><span class="hint">세로선을 좌우로 끌어 시장금리를 바꾼다</span></div>
+        <div class="sim-view"><canvas id="bs-cv" role="img" aria-label="금리를 끌면 채권 가격이 움직인다: 만기 3년·10년·30년"></canvas><span class="hint">세로선을 좌우로 끌어 시장금리를 바꾼다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>표면금리(쿠폰) <output id="bs-c-out"></output></span><input type="range" id="bs-c" min="0" max="8" step="0.25" value="3"></label>
+          <label class="ctrl" for="bs-c"><span>표면금리(쿠폰) <output id="bs-c-out"></output></span><input type="range" id="bs-c" min="0" max="8" step="0.25" value="3"></label>
           <div class="btn-row"><button class="btn" id="bs-up">금리 +1%p</button><button class="btn" id="bs-dn">금리 −1%p</button><button class="btn" id="bs-re">쿠폰과 같게</button></div>
         </div>
       </div>
@@ -196,7 +194,7 @@
     <div class="sim" id="sim-curve">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>수익률 곡선 그리기: 점을 끌어 시장의 예상을 바꾼다</h3></div>
       <div class="sim-body">
-        <div class="sim-view"><canvas id="yc-cv"></canvas><span class="hint">점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="yc-cv" role="img" aria-label="수익률 곡선 그리기: 점을 끌어 시장의 예상을 바꾼다"></canvas><span class="hint">점을 위아래로 끈다</span></div>
       </div>
       <div class="sim-controls" style="padding:0 16px 12px">
         <div class="seg" id="yc-pre"><button data-value="now" class="on">2026-10-07</button><button data-value="steep">가파름</button><button data-value="flat">평탄</button><button data-value="inv">역전</button></div>
@@ -221,11 +219,11 @@
     <div class="sim" id="sim-spread">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>위험의 값: 부도 확률이 회사채 금리를 끌어올린다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="cs-cv"></canvas></div>
+        <div class="sim-view"><canvas id="cs-cv" role="img" aria-label="위험의 값: 부도 확률이 회사채 금리를 끌어올린다"></canvas></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>연간 부도 확률 <output id="cs-p-out"></output></span><input type="range" id="cs-p" min="0" max="20" step="0.1" value="0.3"></label>
-          <label class="ctrl"><span>부도 때 회수율 <output id="cs-r-out"></output></span><input type="range" id="cs-r" min="0" max="80" step="5" value="40"></label>
-          <label class="ctrl"><span>위험 회피(프리미엄) <output id="cs-m-out"></output></span><input type="range" id="cs-m" min="0" max="3" step="0.05" value="0.35"></label>
+          <label class="ctrl" for="cs-p"><span>연간 부도 확률 <output id="cs-p-out"></output></span><input type="range" id="cs-p" min="0" max="20" step="0.1" value="0.3"></label>
+          <label class="ctrl" for="cs-r"><span>부도 때 회수율 <output id="cs-r-out"></output></span><input type="range" id="cs-r" min="0" max="80" step="5" value="40"></label>
+          <label class="ctrl" for="cs-m"><span>위험 회피(프리미엄) <output id="cs-m-out"></output></span><input type="range" id="cs-m" min="0" max="3" step="0.05" value="0.35"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -275,9 +273,9 @@
     <div class="sim" id="sim-fixvar">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>고정형이냐 변동형이냐: 5년 동안의 지표금리 길을 그려 본다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="fv-cv"></canvas><span class="hint">6개월마다의 점을 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="fv-cv" role="img" aria-label="고정형이냐 변동형이냐: 5년 동안의 지표금리 길을 그려 본다"></canvas><span class="hint">6개월마다의 점을 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>대출 원금 <output id="fv-a-out"></output></span><input type="range" id="fv-a" min="1" max="6" step="0.5" value="3"></label>
+          <label class="ctrl" for="fv-a"><span>대출 원금 <output id="fv-a-out"></output></span><input type="range" id="fv-a" min="1" max="6" step="0.5" value="3"></label>
           <div class="seg" id="fv-pre"><button data-value="flat" class="on">그대로</button><button data-value="up">완만히 오름</button><button data-value="down">내림</button><button data-value="spike">급등</button></div>
         </div>
       </div>
@@ -310,14 +308,14 @@
     <div class="sim" id="sim-stairs">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>금리 계단: 다섯 조각을 쌓아 1억원 대출의 월 상환액을 본다</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="금리 계단: 다섯 조각을 쌓아 1억원 대출의 월 상환액을 본다"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="st-type"><button data-value="var" class="on">변동형(코픽스)</button><button data-value="fix">5년 주기형(금융채)</button></div>
-          <label class="ctrl"><span>기준금리 <output id="st-b-out"></output></span><input type="range" id="st-b" min="0" max="7" step="0.25" value="3"></label>
-          <label class="ctrl"><span>기간 프리미엄 <output id="st-t-out"></output></span><input type="range" id="st-t" min="-1.5" max="2.5" step="0.05" value="0.05"></label>
-          <label class="ctrl"><span>은행 신용 스프레드 <output id="st-c-out"></output></span><input type="range" id="st-c" min="0" max="2" step="0.01" value="0.13"></label>
-          <label class="ctrl"><span>가산금리 <output id="st-m-out"></output></span><input type="range" id="st-m" min="0" max="4" step="0.05" value="1.6"></label>
-          <label class="ctrl"><span>우대금리 <output id="st-d-out"></output></span><input type="range" id="st-d" min="0" max="2" step="0.05" value="0.5"></label>
+          <label class="ctrl" for="st-b"><span>기준금리 <output id="st-b-out"></output></span><input type="range" id="st-b" min="0" max="7" step="0.25" value="3"></label>
+          <label class="ctrl" for="st-t"><span>기간 프리미엄 <output id="st-t-out"></output></span><input type="range" id="st-t" min="-1.5" max="2.5" step="0.05" value="0.05"></label>
+          <label class="ctrl" for="st-c"><span>은행 신용 스프레드 <output id="st-c-out"></output></span><input type="range" id="st-c" min="0" max="2" step="0.01" value="0.13"></label>
+          <label class="ctrl" for="st-m"><span>가산금리 <output id="st-m-out"></output></span><input type="range" id="st-m" min="0" max="4" step="0.05" value="1.6"></label>
+          <label class="ctrl" for="st-d"><span>우대금리 <output id="st-d-out"></output></span><input type="range" id="st-d" min="0" max="2" step="0.05" value="0.5"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -680,7 +678,7 @@
     var r1 = cofixJun + add, L = C.home.loan;
     var i0 = L * r0 / 12, i1 = L * r1 / 12;
     var buy = EC.payment(1e8, K.mortgageRateJun, 30).level;
-    document.getElementById("case-calc").innerHTML = "지우의 전세대출 1억 4,000만원은 신규 코픽스에 연동된 6개월 변동금리라고 가정한다. 4월 재산정 때 적용된 금리는 연 " + pc(r0) + "였다. 그때 쓰인 지표는 3월분 신규 코픽스 2.81%였으니, 은행이 붙인 가산금리에서 우대금리를 뺀 몫은 약 " + (add * 100).toFixed(2) + "%p다. 7월 15일 공시된 6월분 코픽스는 3.05%였다. 오늘 재산정한다면 금리는 약 " + pc(r1) + ", 월 이자는 " + EB.won(i0) + "에서 " + EB.won(i1) + "로 <b>" + EB.won(i1 - i0) + "</b>쯤 늘어나는 셈이다. 실제로 바뀌는 날은 다음 재산정일인 10월이고, 그때 적용될 코픽스는 아직 모른다. 지우는 헤드라인의 4.36%로도 계산해 보았다. 1억원을 30년 원리금균등으로 빌리면 월 " + EB.won(buy) + "이다. 3년 안에 집을 산다면 이 숫자가 지우의 월 저축 여력 " + EB.won(C.monthlySaving) + "과 마주 서게 된다.";
+    document.getElementById("case-calc").innerHTML = "지우의 전세대출 1억 4,000만원은 신규 코픽스에 연동된 6개월 변동금리라고 가정한다. 4월 재산정 때 적용된 금리는 연 " + pc(r0) + "였다. 그때 쓰인 지표는 3월분 신규 코픽스 2.81%였으니, 은행이 붙인 가산금리에서 우대금리를 뺀 몫은 약 " + (add * 100).toFixed(2) + "%p다. 7월 15일 공시된 6월분 코픽스는 3.05%였다. 오늘 재산정한다면 금리는 약 " + pc(r1) + ", 월 이자는 " + EB.won(i0) + "에서 " + EB.won(i1) + "으로 <b>" + EB.won(i1 - i0) + "</b>쯤 늘어나는 셈이다. 실제로 바뀌는 날은 다음 재산정일인 10월이고, 그때 적용될 코픽스는 아직 모른다. 지우는 헤드라인의 4.36%로도 계산해 보았다. 1억원을 30년 원리금균등으로 빌리면 월 " + EB.won(buy) + "이다. 3년 안에 집을 산다면 이 숫자가 지우의 월 저축 여력 " + EB.won(C.monthlySaving) + "과 마주 서게 된다.";
     document.getElementById("case-life").textContent = "지금 내는 금리는 4월에 정해진 " + pc(r0) + ". 6월 코픽스로 다시 정한다면 월 이자가 약 " + EB.won(i1 - i0) + " 늘어난다(이 책의 가정으로 계산). 변하는 날은 10월 재산정일이다.";
   })();
 })();

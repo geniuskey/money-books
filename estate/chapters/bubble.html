@@ -30,8 +30,6 @@
 <script src="../js/common.js"></script>
 <script src="../js/estate.js"></script>
 <!--head:end-->
-<!-- Cloudflare Web Analytics -->
-<!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="../../shared/css/book-shell.css">
 <script defer src="../../shared/js/book-shell.js" data-book="estate"></script>
 </head>
@@ -93,10 +91,10 @@
     <div class="sim" id="sim-herd">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>추격 매수가 만드는 거품</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="herd-cv"></canvas><span class="hint">점선의 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="herd-cv" role="img" aria-label="추격 매수가 만드는 거품"></canvas><span class="hint">점선의 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>기대 강도(추격) <output id="herd-a-out"></output></span><input type="range" id="herd-a" min="0" max="1.15" step="0.05" value="0.95"></label>
-          <label class="ctrl"><span>대출 여력(가치 대비 낼 수 있는 값) <output id="herd-c-out"></output></span><input type="range" id="herd-c" min="10" max="80" step="5" value="40"></label>
+          <label class="ctrl" for="herd-a"><span>기대 강도(추격) <output id="herd-a-out"></output></span><input type="range" id="herd-a" min="0" max="1.15" step="0.05" value="0.95"></label>
+          <label class="ctrl" for="herd-c"><span>대출 여력(가치 대비 낼 수 있는 값) <output id="herd-c-out"></output></span><input type="range" id="herd-c" min="10" max="80" step="5" value="40"></label>
           <div class="btn-row"><button class="btn" id="herd-play">다시 재생</button></div>
         </div>
       </div>
@@ -127,10 +125,10 @@
     <div class="sim" id="sim-ceil">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>사람들이 낼 수 있는 값의 천장</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ceil-cv"></canvas><span class="hint">곡선 위 손잡이를 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ceil-cv" role="img" aria-label="사람들이 낼 수 있는 값의 천장"></canvas><span class="hint">곡선 위 손잡이를 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ceil-rule"><button data-value="dsr" class="on">DSR 40% + LTV 70%</button><button data-value="ltv70">LTV 70%만</button><button data-value="ltv90">LTV 90%만</button></div>
-          <label class="ctrl"><span>자기 돈 <output id="ceil-e-out"></output></span><input type="range" id="ceil-e" min="1" max="4" step="0.1" value="2"></label>
+          <label class="ctrl" for="ceil-e"><span>자기 돈 <output id="ceil-e-out"></output></span><input type="range" id="ceil-e" min="1" max="4" step="0.1" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -192,10 +190,10 @@
     <div class="sim" id="sim-spiral">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>빚 구조가 정하는 하락의 깊이</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="sp-cv"></canvas></div>
+        <div class="sim-view"><canvas id="sp-cv" role="img" aria-label="빚 구조가 정하는 하락의 깊이"></canvas></div>
         <div class="sim-controls">
           <div class="seg" id="sp-reg"><button data-value="us" class="on">높은 LTV·변동금리·비소구</button><button data-value="gap">전세 갭투자 많음</button><button data-value="dsr">DSR 규제·낮은 LTV</button></div>
-          <label class="ctrl"><span>금리 상승 폭 <output id="sp-r-out"></output></span><input type="range" id="sp-r" min="0" max="4" step="0.25" value="2.5"></label>
+          <label class="ctrl" for="sp-r"><span>금리 상승 폭 <output id="sp-r-out"></output></span><input type="range" id="sp-r" min="0" max="4" step="0.25" value="2.5"></label>
           <div class="btn-row"><button class="btn primary" id="sp-go">다시 돌리기</button></div>
         </div>
       </div>
@@ -271,10 +269,10 @@
     <div class="sim" id="sim-rec">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>본전까지 몇 년인가</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="rec-cv"></canvas><span class="hint">바닥의 손잡이를 위아래로 끈다</span></div>
+        <div class="sim-view"><canvas id="rec-cv" role="img" aria-label="본전까지 몇 년인가"></canvas><span class="hint">바닥의 손잡이를 위아래로 끈다</span></div>
         <div class="sim-controls">
-          <label class="ctrl"><span>회복기 집값 상승률(연) <output id="rec-g-out"></output></span><input type="range" id="rec-g" min="0" max="8" step="0.5" value="3"></label>
-          <label class="ctrl"><span>물가상승률(연) <output id="rec-i-out"></output></span><input type="range" id="rec-i" min="0" max="4" step="0.5" value="2"></label>
+          <label class="ctrl" for="rec-g"><span>회복기 집값 상승률(연) <output id="rec-g-out"></output></span><input type="range" id="rec-g" min="0" max="8" step="0.5" value="3"></label>
+          <label class="ctrl" for="rec-i"><span>물가상승률(연) <output id="rec-i-out"></output></span><input type="range" id="rec-i" min="0" max="4" step="0.5" value="2"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -317,7 +315,7 @@
     <div class="sim" id="sim-check">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>과열·냉각 점검 계기판</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="ck-cv"></canvas><span class="hint">바늘(동그라미)을 좌우로 끈다</span></div>
+        <div class="sim-view"><canvas id="ck-cv" role="img" aria-label="과열·냉각 점검 계기판"></canvas><span class="hint">바늘(동그라미)을 좌우로 끈다</span></div>
         <div class="sim-controls">
           <div class="seg" id="ck-pre"><button data-value="case" class="on">하늘네 B시(가상)</button><button data-value="hot">과열 예시(가상)</button><button data-value="cold">냉각 예시(가상)</button></div>
         </div>
@@ -350,11 +348,11 @@
     <div class="sim" id="sim-stress">
       <div class="sim-head"><span class="sim-tag">SIMULATOR</span><h3>스트레스 테스트: 하늘네가 C아파트를 산다면</h3></div>
       <div class="sim-body side">
-        <div class="sim-view"><canvas id="st-cv"></canvas><span class="hint">위 그래프의 손잡이를 끌어 하락률을 고른다</span></div>
+        <div class="sim-view"><canvas id="st-cv" role="img" aria-label="스트레스 테스트: 하늘네가 C아파트를 산다면"></canvas><span class="hint">위 그래프의 손잡이를 끌어 하락률을 고른다</span></div>
         <div class="sim-controls">
           <div class="seg" id="st-loan"><button data-value="380" class="on">대출 3.8억</button><button data-value="430">대출 4.3억</button></div>
-          <label class="ctrl"><span>대출 금리 <output id="st-r-out"></output></span><input type="range" id="st-r" min="3" max="9" step="0.25" value="6"></label>
-          <label class="ctrl"><span>한 사람 소득 공백 <output id="st-g-out"></output></span><input type="range" id="st-g" min="0" max="18" step="1" value="6"></label>
+          <label class="ctrl" for="st-r"><span>대출 금리 <output id="st-r-out"></output></span><input type="range" id="st-r" min="3" max="9" step="0.25" value="6"></label>
+          <label class="ctrl" for="st-g"><span>한 사람 소득 공백 <output id="st-g-out"></output></span><input type="range" id="st-g" min="0" max="18" step="1" value="6"></label>
         </div>
       </div>
       <div class="sim-readout">
@@ -365,7 +363,7 @@
         <div class="stat"><span class="k">공백 뒤 비상금</span><span class="v" id="st-o-c">—</span></div>
         <div class="stat"><span class="k">판정</span><span class="v" id="st-o-v" style="font-size:15px;font-family:var(--font)">—</span></div>
       </div>
-      <div class="sim-note">해볼 것: ① 기본값(대출 3.8억, 금리 6%, 소득 공백 6개월)에서 손잡이를 20% 하락에 둔다. 자기자본의 절반 넘게 사라지지만 월 여유는 남고, 6개월 공백 뒤에도 비상금이 1,000만원 넘게 남는다. 팔지 않고 버틸 수 있다. ② 손잡이를 39% 근처까지 끈다. 자기자본이 0이 되고, 그 아래로는 팔아도 빚을 다 못 갚는다. ③ 금리를 9%로, 소득 공백을 18개월로 끝까지 민다. 집값이 그대로여도 비상금이 바닥나 '팔아야 할 위험'이 된다. 무너뜨리는 것은 가격보다 현금흐름이다. ④ 대출 4.3억을 고른다. 비상금은 커지지만 월 상환이 늘고, 자기자본이 0이 되는 하락은 31% 남짓으로 당겨진다. (이 책의 엔진으로 계산: 6억 2,000만원, 30년 원리금균등(RE.payment), 생활비는 전세대출 이자를 뺀 월 약 337만원, 보유세는 1주택 교육용 계산, 소득 공백은 재원의 월 실수령 310만원이 끊기는 경우. 비상금은 순자산 2억 8,000만원에서 자기 돈과 매수 비용을 뺀 나머지. 팔 때는 중개보수와 이사비를 뺐다.)</div>
+      <div class="sim-note">해볼 것: ① 기본값(대출 3.8억, 금리 6%, 소득 공백 6개월)에서 손잡이를 20% 하락에 둔다. 자기자본의 절반 넘게 사라지지만 월 여유는 남고, 6개월 공백 뒤에도 비상금이 1,000만원 넘게 남는다. 팔지 않고 버틸 수 있다. ② 손잡이를 39% 근처까지 끈다. 자기자본이 0이 되고, 그 아래로는 팔아도 빚을 다 못 갚는다. ③ 금리를 9%로, 소득 공백을 18개월로 끝까지 민다. 집값이 그대로여도 비상금이 바닥나 '팔아야 할 위험'이 된다. 무너뜨리는 것은 가격보다 현금흐름이다. ④ 대출 4.3억을 고른다. 비상금은 커지지만 월 상환이 늘고, 자기자본이 0이 되는 하락은 약 31%로 당겨진다. (이 책의 엔진으로 계산: 6억 2,000만원, 30년 원리금균등(RE.payment), 생활비는 전세대출 이자를 뺀 월 약 337만원, 보유세는 1주택 교육용 계산, 소득 공백은 재원의 월 실수령 310만원이 끊기는 경우. 비상금은 순자산 2억 8,000만원에서 자기 돈과 매수 비용을 뺀 나머지. 팔 때는 중개보수와 이사비를 뺐다.)</div>
     </div>
 
     <p>스트레스 테스트는 "얼마나 내릴까"라는 맞힐 수 없는 질문을 "얼마까지 내려도 괜찮은가"라는 계산할 수 있는 질문으로 바꾼다. 같은 집이라도 대출이 크면 견딜 수 있는 하락이 작아지고, 비상금이 크면 견딜 수 있는 기간이 길어진다. 정답은 없다. 집값 −20%에 금리 6%까지만 견디겠다는 가구도 있고, −40%와 금리 8%까지 견디고 싶은 가구도 있다. 중요한 것은 그 선을 사기 전에 정하고, 그 선을 넘는 조건(가격, 대출 규모)은 처음부터 고르지 않는 것이다.</p>
