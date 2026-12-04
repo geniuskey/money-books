@@ -15,16 +15,16 @@ for(const [r,g,pb,part] of [[.03,.04,-.01,'104%'],[.04,.04,0,'시작 비율 유�
 let additionalChecks=0;
 const close=(actual,expected)=>{assert(Math.abs(actual-expected)<1e-8*Math.max(1,Math.abs(expected)));additionalChecks++;};
 const fx=read('chapters/fx.html'),forward=fx.match(/var F = E0[^;]+;/)[0],krw=fx.match(/var krw = PR[^;]+;/)[0],usd=fx.match(/var usd = function \(s\) \{[^}]+\};/)[0];
-for(const ik of [0,.03,.07])for(const iu of [0,.04,.07])for(const H1 of [false,true])for(const spot of [1100,1338.5,1600]){
- const c={E0:1338.5,PR:1e8,ik,iu,hedge:{checked:H1}};vm.runInNewContext(forward+krw+usd,c);
+for(const ik of [0,.03,.07])for(const iu of [0,.04,.07])for(const H1 of [false,true])for(const spot of [1100,1321.3,1600]){
+ const c={E0:1321.3,PR:1e8,ik,iu,hedge:{checked:H1}};vm.runInNewContext(forward+krw+usd,c);
  const proceeds=c.usd(spot);close(c.krw,1e8*(1+ik));
- close(proceeds,H1?1e8*(1+ik):1e8/1338.5*(1+iu)*spot);
+ close(proceeds,H1?1e8*(1+ik):1e8/1321.3*(1+iu)*spot);
  if(H1)close(c.usd(1100),c.usd(1600));
 }
 const credit={};vm.runInNewContext(read('chapters/rates.html').match(/function spread\(pd, rec, m\) \{[^}]+\}/)[0],credit);
-close(100*(EC.KR.bond3y+credit.spread(.2,.2,.0035)),24.311);
-close(100*(EC.KR.bond3y+credit.spread(.2,.4,.0035)),19.311);
-close(100*(EC.KR.bond3y+credit.spread(.15,.4,.0035)),14.899235294117647);
+close(100*(EC.KR.bond3y+credit.spread(.2,.2,.0035)),24.116);
+close(100*(EC.KR.bond3y+credit.spread(.2,.4,.0035)),19.116);
+close(100*(EC.KR.bond3y+credit.spread(.15,.4,.0035)),14.704235294117647);
 // Growth, price deflation, and real-interest arithmetic use distinct compounded identities.
 for(const g of [-.05,0,.001,.012,.05]){let level=1;for(let q=0;q<4;q++)level*=1+g;close(EC.annualize(g),level-1);}
 for(const n of [0,.03,.1])for(const pi of [0,.02,.05])close((1+EC.fisher(n,pi))*(1+pi),1+n);
