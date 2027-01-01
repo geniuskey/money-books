@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Chapter","LearningResource"],"@id":"https://money.euiyun.com/tax/chapters/deduction.html#chapter","name":"소득공제: 신용카드와 주택자금","headline":"소득공제: 신용카드와 주택자금 · TaxBook","description":"신용카드 등 소득공제는 총급여의 일정 비율(문턱)을 넘은 사용액에만, 공제율이 낮은 결제 수단부터 문턱을 채운 뒤 한도 안에서 붙는다. 결제 수단별 공제율, 자녀 수별 한도, 추가한도, 청약저축·전세대출·주택담보대출 공제를 시뮬레이터로 만지고, 소득공제의 값이 한계세율로 정해진다는 것을 확인한다.","url":"https://money.euiyun.com/tax/chapters/deduction.html","position":4,"inLanguage":"ko","isAccessibleForFree":true,"learningResourceType":"인터랙티브 교재","educationalLevel":"일반 성인","image":"https://money.euiyun.com/tax/og.png","dateModified":"2026-10-09","isPartOf":{"@type":"Book","@id":"https://money.euiyun.com/tax/#book","name":"TaxBook · 숫자를 직접 바꾸며 배우는 세금 교과서","url":"https://money.euiyun.com/tax/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TaxBook","item":"https://money.euiyun.com/tax/"},{"@type":"ListItem","position":2,"name":"4. 소득공제: 신용카드와 주택자금","item":"https://money.euiyun.com/tax/chapters/deduction.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Chapter","LearningResource"],"@id":"https://money.euiyun.com/tax/chapters/deduction.html#chapter","name":"소득공제: 신용카드와 주택자금","headline":"소득공제: 신용카드와 주택자금 · TaxBook","description":"신용카드 등 소득공제는 총급여의 일정 비율(문턱)을 넘은 사용액에만, 공제율이 낮은 결제 수단부터 문턱을 채운 뒤 한도 안에서 붙는다. 결제 수단별 공제율, 자녀 수별 한도, 추가한도, 청약저축·전세대출·주택담보대출 공제를 시뮬레이터로 만지고, 소득공제의 값이 한계세율로 정해진다는 것을 확인한다.","url":"https://money.euiyun.com/tax/chapters/deduction.html","position":4,"inLanguage":"ko","isAccessibleForFree":true,"learningResourceType":"인터랙티브 교재","educationalLevel":"일반 성인","image":"https://money.euiyun.com/tax/og.png","dateModified":"2027-01-01","isPartOf":{"@type":"Book","@id":"https://money.euiyun.com/tax/#book","name":"TaxBook · 숫자를 직접 바꾸며 배우는 세금 교과서","url":"https://money.euiyun.com/tax/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TaxBook","item":"https://money.euiyun.com/tax/"},{"@type":"ListItem","position":2,"name":"4. 소득공제: 신용카드와 주택자금","item":"https://money.euiyun.com/tax/chapters/deduction.html"}]}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -127,7 +127,7 @@
           <tr><td>현금영수증</td><td class="num"><span data-t="card.rates.cash" data-f="pct"></span></td><td>소득공제용으로 발급받은 것</td></tr>
           <tr><td>도서·신문·공연·박물관·미술관·영화관람료·수영장·체력단련장</td><td class="num"><span data-t="card.rates.culture" data-f="pct"></span></td><td>총급여 <span data-t="card.cultureGrossMax"></span> 이하만. 넘으면 일반 사용분으로 본다</td></tr>
           <tr><td>전통시장</td><td class="num"><span data-t="card.rates.market" data-f="pct"></span></td><td></td></tr>
-          <tr><td>대중교통</td><td class="num"><span data-t="card.rates.transit" data-f="pct"></span></td><td><span data-t="year" data-f="raw"></span>년 귀속에는 유지(아래 개정안 참고)</td></tr>
+          <tr><td>대중교통</td><td class="num"><span data-t="card.rates.transit" data-f="pct"></span></td><td><span data-t="year" data-f="raw"></span>년 귀속에는 유지(2027년 사용분부터 폐지, 아래 상자)</td></tr>
         </tbody>
       </table>
     </div>
@@ -227,8 +227,8 @@
     <p>기본한도에 닿은 사람도 전통시장, 대중교통, 도서·공연 등에서 쓴 몫이 있으면 공제가 더 늘 수 있다. 계산 순서는 이렇다. 모든 결제 수단의 공제를 합해 기본한도까지 먼저 인정하고, 넘친 몫 가운데 추가 대상(전통시장·대중교통·도서공연 등)에서 나온 공제를 추가한도까지 더한다. 추가 대상 사용분이 없으면 추가한도는 비어 있는 칸일 뿐이다. 다온처럼 기본한도 아래에 있는 사람에게는 추가한도가 아직 쓸 일이 없다.</p>
 
     <div class="callout deep">
-      <strong>대중교통 우대 폐지 추진(확정 전)</strong>
-      2026년 8월 정부가 발표한 2026 세법개정안에는 대중교통 사용분의 <span data-t="card.rates.transit" data-f="pct"></span> 우대 공제율을 없애고 일반 공제율(신용카드·체크카드 등 결제 수단별)을 적용하며 추가한도 대상에서도 빼는 안이 들어 있다. 대신 교통비 재정지원으로 바꾼다는 설명이다. 도서·공연 등의 총급여 요건을 없애고 추가한도를 줄이는 안도 함께 나왔는데, 한도 수치는 보도마다 달라 확인이 필요하다. 모두 2027년 이후 과세기간을 대상으로 한 <b>정부안</b>이며 2026년 10월 현재 국회 심사 중인 <b>확정 전</b> 내용이다. 이 책의 계산은 현행 <span data-t="label"></span> 값을 쓴다.
+      <strong>대중교통 우대는 2026년 사용분까지다</strong>
+      2026년 12월 22일 공포된 조특법 개정으로, 2027년 1월 1일 이후 쓰는 대중교통 요금에는 <span data-t="card.rates.transit" data-f="pct"></span> 우대가 없어진다. 결제 수단에 따라 신용카드 15%, 체크카드·현금영수증 30%를 적용하고 추가한도 대상에서도 빠진다. 도서·공연·체육시설 등은 총급여 요건이 없어져 누구나 공제받지만, 추가한도는 전통시장과 합쳐 200만원(총급여 7,000만원 이하) 또는 100만원(초과)으로 줄어든다. <b>2027년 초에 하는 연말정산은 2026년 사용분을 정산하므로 이 변화와 관계가 없다.</b> 이 책의 계산은 <span data-t="label"></span> 값을 쓴다.
     </div>
   </section>
 
@@ -362,7 +362,7 @@
     <h2>기준 연도와 바뀌는 것</h2>
     <div class="callout warn">
       <strong>세법은 해마다 바뀐다. 이 장의 값은 <span data-t="label"></span>이다</strong>
-      카드 공제율·문턱·한도, 청약저축 요건, 주택자금 공제 한도는 해마다 개정 대상이다. <span data-t="year" data-f="raw"></span>년에는 자녀 수별 기본한도 상향이 새로 생겼고, 수영장·체력단련장 이용료가 도서·공연 등에 들어간 뒤 처음으로 1년 전체에 적용된다. 2026 세법개정안의 대중교통 우대 폐지, 도서·공연 요건·한도 조정, 청약저축 공제 상시화는 모두 <b>추진 중·확정 전</b>이다. 이 장의 계산은 교육용 모델이며, 실제 공제액은 국세청 홈택스의 연말정산 미리보기·간소화 자료와 회사 급여 담당자에게 확인한다.
+      카드 공제율·문턱·한도, 청약저축 요건, 주택자금 공제 한도는 해마다 개정 대상이다. <span data-t="year" data-f="raw"></span>년에는 자녀 수별 기본한도 상향이 새로 생겼고, 수영장·체력단련장 이용료가 도서·공연 등에 들어간 뒤 처음으로 1년 전체에 적용된다. 대중교통 우대 폐지와 도서·공연 요건·한도 조정은 2026년 12월 공포되어 <b>2027년 사용분부터</b> 적용된다. 청약저축 공제를 상시화하는 정부안의 통과 내용은 확인이 필요하다. 이 장의 계산은 교육용 모델이며, 실제 공제액은 국세청 홈택스의 연말정산 미리보기·간소화 자료와 회사 급여 담당자에게 확인한다.
     </div>
   </section>
 

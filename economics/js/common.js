@@ -691,7 +691,7 @@
     const foot = document.createElement("footer");
     foot.className = "eb-foot";
     foot.innerHTML = `EconomicsBook — 경제 뉴스 읽는 인터랙티브 교과서 · 통계 수치는 장마다 밝힌 기준 시점의 공식 발표값이며 이후 수정·갱신될 수 있습니다. 시뮬레이터는 원리를 보여 주는 교육용 모델이며 경기·금리·환율·주가·집값 전망이 아닙니다. 투자 자문이 아닙니다.<br>
-      © 2026 geniuskey 및 EconomicsBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
+      © 2027 geniuskey 및 EconomicsBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
     const feedbackLink = document.createElement("a");
     feedbackLink.href = feedbackUrl;
     feedbackLink.target = "_blank";

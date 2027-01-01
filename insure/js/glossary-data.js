@@ -148,7 +148,7 @@ window.BOOK_GLOSSARY = {
     {"ko":"지인 영업","en":"Warm-market selling","abbr":"","def":"가족·친구 등 아는 사람에게 보험을 파는 영업. 신뢰를 쓰는 만큼 분석 없는 가입과 해지로 이어지기 쉽다.","chapters":["agent"],"category":"s"},
     {"ko":"모집수수료","en":"Commission","abbr":"","def":"보험 계약을 모집한 대가로 설계사·대리점이 받는 돈. 보험료 속 사업비에서 나온다.","chapters":["commission"],"category":"s"},
     {"ko":"1200% 룰","en":"1200% rule","abbr":"","def":"계약 첫해에 지급하는 모집수수료(시책 포함)를 월 보험료의 12배 안으로 제한하는 규제.","chapters":["commission"],"category":"j"},
-    {"ko":"수수료 분급","en":"Commission spreading","abbr":"","def":"모집수수료를 계약 초기에 몰아 주지 않고 여러 해에 나눠 주는 방식. 2026년 기준 개편이 추진 중이며 세부 내용은 확정 전이다.","chapters":["commission"],"category":"j"},
+    {"ko":"수수료 분급","en":"Commission spreading","abbr":"","def":"모집수수료를 계약 초기에 몰아 주지 않고 여러 해에 나눠 주는 방식. 보장성보험은 2027년 1월부터 4년, 2029년부터 7년에 나눠 준다.","chapters":["commission"],"category":"j"},
     {"ko":"시책","en":"Sales incentive","abbr":"","def":"보험사가 특정 기간·상품 판매를 늘리려고 수수료 외에 얹어 주는 추가 보상. 판매 압박의 원인이 되기도 한다.","chapters":["commission"],"category":"s"},
     {"ko":"환수","en":"Clawback","abbr":"","def":"계약이 일찍 해지되면 이미 받은 수수료를 돌려내는 것. 보통 1~2년 차 해지에 적용된다.","chapters":["commission"],"category":"s"},
     {"ko":"유지율","en":"Persistency rate","abbr":"","def":"일정 회차(13회차, 25회차 등)까지 해지되지 않고 남아 있는 계약의 비율. 판매 품질의 지표다.","chapters":["commission"],"category":"s"},

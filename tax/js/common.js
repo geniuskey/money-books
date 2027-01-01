@@ -30,11 +30,11 @@
     { slug: "isa",       num: "09", part: 1, title: "ISA: 비과세 바구니",           desc: "손익 통산, 비과세 한도와 9.9% 분리과세, 의무 기간, 만기 후 연금계좌 전환.", tags: ["투자", "sim"] },
     { slug: "pension",   num: "10", part: 1, title: "연금저축과 IRP",              desc: "세액공제 13.2%·16.5%, 과세이연, 연금소득세 3.3~5.5%, 연 1,500만원 기준, 중도 인출의 16.5%.", tags: ["투자", "sim"] },
     { slug: "stock",     num: "11", part: 1, title: "주식과 ETF",                  desc: "국내 주식 증권거래세와 대주주, 해외 주식 양도소득세 22%와 250만원 공제, ETF의 과세 방식, 손익 통산.", tags: ["투자", "sim"] },
-    { slug: "crypto",    num: "12", part: 1, title: "가상자산",                    desc: "2027년 시행 예정인 가상자산 소득 과세. 250만원 공제, 22% 분리과세, 취득가액 의제와 아직 정해지지 않은 것.", tags: ["투자", "sim"] },
+    { slug: "crypto",    num: "12", part: 1, title: "가상자산",                    desc: "2029년으로 미뤄진 가상자산 소득 과세. 250만원 공제, 22% 분리과세, 손실 3년 이월, 취득가액 의제와 아직 정해지지 않은 것.", tags: ["투자", "sim"] },
     { slug: "gift",      num: "13", part: 2, title: "증여세",                      desc: "받는 사람이 내는 세금. 증여재산공제와 10년 합산, 혼인·출산 공제, 누진세율 10~50%, 신고세액공제.", tags: ["상속·증여", "sim"] },
     { slug: "inherit",   num: "14", part: 2, title: "상속세",                      desc: "남긴 재산 전체에 매기는 세금. 일괄공제와 배우자공제, 금융재산·동거주택 공제, 사전증여 합산, 신고와 납부.", tags: ["상속·증여", "sim"] },
     { slug: "transfer",  num: "15", part: 2, title: "상속이냐 증여냐",              desc: "10년 단위로 나누어 주기, 사전증여와 상속 합산, 부동산과 현금, 세금만으로 결정하면 안 되는 것.", tags: ["상속·증여", "sim"] },
-    { slug: "revision",  num: "16",          title: "올해 바뀐 세법",              desc: "기준 연도의 세법 개정 요약. 무엇이 바뀌었고 이 책의 어느 장, 어느 시뮬레이터에 반영됐는가. 추진 중인 개정안.", tags: ["개정", "sim"] },
+    { slug: "revision",  num: "16",          title: "올해 바뀐 세법",              desc: "기준 연도의 세법 개정 요약. 무엇이 바뀌었고 이 책의 어느 장, 어느 시뮬레이터에 반영됐는가. 2027년부터 바뀌는 것.", tags: ["개정", "sim"] },
     { slug: "glossary",  num: "17",          title: "용어집 & 종합 퀴즈",           desc: "세금 용어를 검색하고 종합 퀴즈로 점검하자.", tags: ["정리"] },
   ];
   const TB = (window.TB = {});
@@ -690,7 +690,7 @@ const LOGO = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><li
     const foot = document.createElement("footer");
     foot.className = "eb-foot";
     foot.innerHTML = `TaxBook — 숫자를 직접 바꾸며 배우는 인터랙티브 세금 교과서 · 세법 수치는 <span data-t="label"></span> 교육용 값이며 해마다 바뀝니다. 계산은 교육용 단순화 모델의 결과입니다. 세무·법률·투자 자문이 아니며, 실제 신고는 국세청 홈택스와 전문가에게 확인하세요.<br>
-      © 2026 geniuskey 및 TaxBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
+      © 2027 geniuskey 및 TaxBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
     const feedbackLink = document.createElement("a");
     feedbackLink.href = feedbackUrl;
     feedbackLink.target = "_blank";

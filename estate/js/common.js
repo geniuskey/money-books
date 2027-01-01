@@ -699,7 +699,7 @@
     const foot = document.createElement("footer");
     foot.className = "eb-foot";
     foot.innerHTML = `EstateBook — 집값과 전세를 숫자로 푸는 인터랙티브 부동산 교과서 · 제도 수치는 2026년 기준 교육용 대표값이며 해마다 바뀝니다. 계산은 교육용 모델의 결과입니다. 특정 지역·단지·상품을 권하지 않으며 투자·세무·법률 자문이 아닙니다.<br>
-      © 2026 geniuskey 및 EstateBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
+      © 2027 geniuskey 및 EstateBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
     const feedbackLink = document.createElement("a");
     feedbackLink.href = feedbackUrl;
     feedbackLink.target = "_blank";

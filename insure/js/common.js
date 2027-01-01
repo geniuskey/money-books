@@ -693,7 +693,7 @@
     const foot = document.createElement("footer");
     foot.className = "ib-foot";
     foot.innerHTML = `InsureBook — 보험의 원리와 구조를 만져 보며 배우는 인터랙티브 교과서 · 수치는 교육용 근사 모델이며 특정 상품을 권하지 않고, 보험 상담·법률 자문이 아닙니다.<br>
-      © 2026 geniuskey 및 InsureBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
+      © 2027 geniuskey 및 InsureBook 기여자 · 콘텐츠 <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 코드 <a href="${root}LICENSE-MIT">MIT</a> · <a href="${root}LICENSE.md">라이선스 안내</a>`;
     const feedbackLink = document.createElement("a");
     feedbackLink.href = feedbackUrl;
     feedbackLink.target = "_blank";

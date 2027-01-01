@@ -53,15 +53,15 @@ window.BOOK_GLOSSARY = {
     {"ko":"연봉","en":"Annual salary","abbr":"","def":"1년 동안 받기로 약속한 세전 임금 총액. 통장에 들어오는 돈은 여기서 보험료와 세금을 뺀 금액이다.","chapters":["income"]},
     {"ko":"실수령액","en":"Take-home pay","abbr":"","def":"월급에서 4대 보험료와 소득세·지방소득세를 뗀 뒤 통장에 실제로 들어오는 돈.","chapters":["income"]},
     {"ko":"4대 보험","en":"Four social insurances","abbr":"","def":"국민연금, 건강보험(장기요양 포함), 고용보험, 산재보험. 산재보험은 회사만 내고, 나머지는 회사와 근로자가 나누어 낸다.","chapters":["income"]},
-    {"ko":"건강보험료","en":"Health insurance premium","abbr":"","def":"병원비를 함께 나누는 사회보험료. 2026년 기준 보수의 약 {healthTotal}를 회사와 근로자가 반씩, 근로자는 {health}를 낸다.","chapters":["income"]},
-    {"ko":"장기요양보험료","en":"Long-term care insurance","abbr":"","def":"노인 돌봄 비용을 위한 보험료. 2026년 기준 건강보험료에 약 {ltc}를 곱해 함께 걷는다.","chapters":["income"]},
-    {"ko":"고용보험료","en":"Employment insurance","abbr":"","def":"실업급여와 직업훈련의 재원이 되는 보험료. 2026년 기준 근로자 몫은 보수의 {emp}다.","chapters":["income"]},
+    {"ko":"건강보험료","en":"Health insurance premium","abbr":"","def":"병원비를 함께 나누는 사회보험료. 2027년 기준 보수의 약 {healthTotal}를 회사와 근로자가 반씩, 근로자는 {health}를 낸다.","chapters":["income"]},
+    {"ko":"장기요양보험료","en":"Long-term care insurance","abbr":"","def":"노인 돌봄 비용을 위한 보험료. 2027년 기준 건강보험료에 약 {ltc}를 곱해 함께 걷는다.","chapters":["income"]},
+    {"ko":"고용보험료","en":"Employment insurance","abbr":"","def":"실업급여와 직업훈련의 재원이 되는 보험료. 2027년 기준 근로자 몫은 보수의 {emp}다.","chapters":["income"]},
     {"ko":"원천징수","en":"Withholding tax","abbr":"","def":"회사가 월급을 줄 때 세금을 미리 떼어 대신 내는 것. 매달 떼는 금액은 간이세액표로 정한다.","chapters":["income"]},
     {"ko":"연말정산","en":"Year-end tax settlement","abbr":"","def":"한 해 동안 원천징수한 세금과 실제로 낼 세금을 맞춰 보고 차액을 돌려주거나 더 걷는 절차. 13월의 월급과 세금 폭탄이 여기서 갈린다.","chapters":["income"]},
     {"ko":"근로소득공제","en":"Earned income deduction","abbr":"","def":"총급여에서 일하는 데 드는 비용을 감안해 일정 금액을 빼 주는 공제. 급여가 클수록 공제 비율이 작아진다.","chapters":["income"]},
     {"ko":"과세표준","en":"Tax base","abbr":"","def":"세율을 곱하는 대상 금액. 소득에서 각종 소득공제를 뺀 값이다.","chapters":["income"]},
     {"ko":"비과세 소득","en":"Tax-exempt income","abbr":"","def":"세금을 매기지 않는 소득. 월 20만원까지의 식대가 대표적이다.","chapters":["income"]},
-    {"ko":"최저임금","en":"Minimum wage","abbr":"","def":"법으로 정한 시간당 최저 임금. 2026년 기준 시급 {minWage}, 주휴 포함 월 209시간으로 환산하면 {minMonthly}다.","chapters":["income"]},
+    {"ko":"최저임금","en":"Minimum wage","abbr":"","def":"법으로 정한 시간당 최저 임금. 2027년 기준 시급 {minWage}, 주휴 포함 월 209시간으로 환산하면 {minMonthly}다.","chapters":["income"]},
     {"ko":"주휴수당","en":"Weekly holiday allowance","abbr":"","def":"주 15시간 이상 일하고 정한 근로일을 채우면 받는 하루치 유급 휴일 임금. 시급을 월급으로 바꿀 때 209시간을 쓰는 이유다.","chapters":["income"]},
     {"ko":"총급여","en":"Gross pay","abbr":"","def":"1년 동안 받은 근로소득에서 비과세 소득을 뺀 금액. 근로소득공제와 각종 공제 한도의 기준이 된다.","chapters":["income"]},
     {"ko":"예산","en":"Budget","abbr":"","def":"들어올 돈을 어디에 얼마나 쓸지 미리 정한 계획. 기록(가계부)은 과거를, 예산은 미래를 다룬다.","chapters":["budget"]},
@@ -206,7 +206,7 @@ window.BOOK_GLOSSARY = {
     {"ko":"갱신형과 비갱신형","en":"Renewable vs level premium","abbr":"","def":"갱신형은 몇 년마다 나이와 손해율에 따라 보험료가 다시 정해지고, 비갱신형은 처음 보험료가 끝까지 유지된다.","chapters":["insurance"]},
     {"ko":"해지환급금","en":"Surrender value","abbr":"","def":"보험을 중간에 해지할 때 돌려받는 돈. 초기에는 낸 보험료보다 훨씬 적다.","chapters":["insurance"]},
     {"ko":"고지의무","en":"Duty of disclosure","abbr":"","def":"가입할 때 건강 상태 등 중요한 사실을 보험사에 알려야 하는 의무. 어기면 보험금을 받지 못할 수 있다.","chapters":["insurance"]},
-    {"ko":"국민연금","en":"National Pension","abbr":"NPS","def":"소득의 일부를 내고 노후에 평생 연금을 받는 공적 연금. 2026년 기준 보험료율 {npsTotal} 중 근로자가 {nps}를 내고, {npsAge}부터 받는다.","chapters":["pension"]},
+    {"ko":"국민연금","en":"National Pension","abbr":"NPS","def":"소득의 일부를 내고 노후에 평생 연금을 받는 공적 연금. 2027년 기준 보험료율 {npsTotal} 중 근로자가 {nps}를 내고, {npsAge}부터 받는다.","chapters":["pension"]},
     {"ko":"소득대체율","en":"Replacement rate","abbr":"","def":"은퇴 뒤 받는 연금이 은퇴 전 소득의 몇 %인지 나타낸 비율.","chapters":["pension"]},
     {"ko":"퇴직금","en":"Severance pay","abbr":"","def":"1년 이상 일한 근로자가 퇴직할 때 받는 돈. 근속 1년마다 30일분 평균임금이다.","chapters":["pension"]},
     {"ko":"퇴직연금","en":"Retirement pension","abbr":"","def":"회사가 퇴직급여를 외부 금융회사에 적립해 두는 제도. DB형과 DC형이 있다.","chapters":["pension"]},
@@ -232,14 +232,14 @@ window.BOOK_GLOSSARY = {
 };
 
 (function () {
-  const KR = MN.KR;
+  const KR = MN.KR, K27 = MN.KR27;  // 보험료율·최저임금은 2027년, 나머지는 MN.KR
   const pc = (x, d) => MB.pct(x, d == null ? 3 : d);
   const FILL = {
-    minWage: KR.minWage.toLocaleString("ko-KR") + "원",
-    minMonthly: MN.minMonthly().toLocaleString("ko-KR") + "원",
-    nps: pc(KR.nps), npsTotal: pc(KR.npsTotal),
-    health: pc(KR.health), healthTotal: pc(KR.health * 2),
-    ltc: pc(KR.ltc), emp: pc(KR.emp),
+    minWage: K27.minWage.toLocaleString("ko-KR") + "원",
+    minMonthly: MN.minMonthly(2027).toLocaleString("ko-KR") + "원",
+    nps: pc(K27.nps), npsTotal: pc(K27.npsTotal),
+    health: pc(K27.health), healthTotal: pc(K27.health * 2),
+    ltc: pc(K27.ltc, 2), emp: pc(K27.emp),
     intTax: pc(KR.interestTax), protect: MB.won(KR.depositProtect),
     maxRate: pc(KR.maxRate), dsr: pc(KR.dsr), finTh: MB.won(KR.finIncomeThreshold),
     isaFree: MB.won(KR.isa.free), isaFreeLow: MB.won(KR.isa.freeLow), isaRate: pc(KR.isa.rate), isaYear: MB.won(KR.isa.yearLimit),

@@ -54,6 +54,18 @@
     },
   };
 
+  /* ------------------------------------------------------------ 2027년 보험료율·최저임금
+     한결의 이야기와 세금 계산은 2026년이 기준이라 MN.KR은 그대로 둔다.
+     기준소득월액 상·하한은 2027-06-30까지의 값이고, 7월 값은 아직 발표 전이다(MN.KR의 현재 값을 쓴다). */
+  MN.KR27 = {
+    year: 2027,
+    minWage: 10700,              // 최저시급(원), 월 209시간 2,236,300원
+    nps: 0.05, npsTotal: 0.10,   // 국민연금 10%(각 5%)
+    health: 0.03595,             // 건강보험 7.19% 동결
+    ltc: 0.9994 / 7.19,          // 장기요양보험: 소득의 0.9994%(표시 약 13.90%)
+    emp: 0.01,                   // 고용보험 실업급여분 2.0%의 절반
+  };
+
   /* ------------------------------------------------------------ 기본 수학 */
   MN.round = (x, unit = 1) => Math.round(x / unit) * unit;
   /** 10원 미만 절사(급여 공제액 관행) */
@@ -157,11 +169,13 @@
     return Math.min(c, lim);
   };
   /** 4대 보험(월, 근로자 몫). month: 2026년 적용 월, 기본값은 하반기(7월). */
-  MN.insurance = function (base, { month = 7 } = {}) {
-    if (!Number.isInteger(month) || month < 1 || month > 12) throw new RangeError("month must be a month in 2026 (1–12)");
-    const K = MN.KR;
-    const floor = month <= 6 ? K.npsFloorFirstHalf : K.npsFloor;
-    const cap = month <= 6 ? K.npsCapFirstHalf : K.npsCap;
+  MN.insurance = function (base, { month = 7, year = 2026 } = {}) {
+    if (!Number.isInteger(month) || month < 1 || month > 12) throw new RangeError("month must be a month (1–12)");
+    if (year !== 2026 && year !== 2027) throw new RangeError("year must be 2026 or 2027");
+    const first = year === 2026 && month <= 6;
+    const floor = first ? MN.KR.npsFloorFirstHalf : MN.KR.npsFloor;
+    const cap = first ? MN.KR.npsCapFirstHalf : MN.KR.npsCap;
+    const K = year === 2027 ? MN.KR27 : MN.KR;
     const nps = MN.floor10(Math.min(Math.max(Math.floor(base / 1000) * 1000, floor), cap) * K.nps);
     const health = MN.floor10(base * K.health);
     const ltc = MN.floor10(health * K.ltc);
@@ -170,7 +184,7 @@
   };
   /**
    * 연봉 → 월 실수령액(단순화한 연간 정산 기준. 실제 원천징수는 간이세액표라 몇천 원 다르다).
-   * month는 2026년 적용 월(기본 7월). 연간 금액은 해당 월 조건을 12개월로 환산한 근사다.
+   * year는 보험료율의 연도(기본 2026, 2027 가능. 세금은 2026년 세법). month는 적용 월(기본 7월). 연간 금액은 해당 월 조건을 12개월로 환산한 근사다.
    *   MN.payroll(36e6, { nontax: 200000(월 비과세 식대), family: 1(본인 포함 공제 인원), extraDeduction(연 추가 소득공제), extraCredit(연 추가 세액공제) })
    *   → { monthly:{gross, nontax, nps, health, ltc, emp, tax, local, deductions, net},
    *       annual:{gross, taxable, earnedDed, earnedIncome, base, calcTax, credit, finalTax, local, net},
@@ -179,7 +193,7 @@
   MN.payroll = function (salary, o = {}) {
     const nontax = o.nontax == null ? 200000 : o.nontax, family = o.family || 1;
     const grossM = salary / 12, baseM = Math.max(0, grossM - nontax);
-    const ins = MN.insurance(baseM, { month: o.month == null ? 7 : o.month });
+    const ins = MN.insurance(baseM, { month: o.month == null ? 7 : o.month, year: o.year });
     const taxable = baseM * 12;
     const earnedDed = MN.earnedDeduction(taxable);
     const earnedIncome = taxable - earnedDed;
@@ -200,7 +214,7 @@
   };
   function K() { return MN.KR; }
   /** 최저임금 월 환산 */
-  MN.minMonthly = () => MN.KR.minWage * MN.KR.workHoursMonth;
+  MN.minMonthly = (year) => (year === 2027 ? MN.KR27 : MN.KR).minWage * MN.KR.workHoursMonth;
 
   /* ------------------------------------------------------------ 저축 */
   /** 정기예금(단리, 만기 일시 지급). → { interest, tax, net, total } */

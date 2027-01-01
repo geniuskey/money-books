@@ -50,3 +50,9 @@ for (const month of [1, 7]) for (let base = 100001; base <= 9000000; base += 791
 assert.equal(MN.insurance(2800999).nps, 133000);
 assert.equal(MN.insurance(125000).ltc, 590);
 console.log({ insuranceCases });
+
+// 2027 rates: NPS 5%, health 3.595%, LTC 0.9994/7.19, employment insurance 1%. 2026 stays the default.
+assert.deepEqual({ ...MN.insurance(2800000, { year: 2027, month: 1 }) }, { nps: 140000, health: 100660, ltc: 13990, emp: 28000, total: 282650 });
+assert.equal(MN.minMonthly(2027), 2236300);
+assert.equal(MN.minMonthly(), 2156880);
+assert.throws(() => MN.insurance(1e6, { year: 2028 }), /year/);
